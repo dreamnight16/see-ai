@@ -1,3 +1,9 @@
+export interface ExerciseCheck {
+  /** 与 lib/exercise-checks.ts 里的行为检查一一对应。 */
+  id: string;
+  label: string;
+}
+
 export interface Exercise {
   id: string;
   lessonId: string;
@@ -6,8 +12,11 @@ export interface Exercise {
   templateCode: string;
   expectedBehavior: string;
   hints: string[];
-  checkType: 'exact' | 'contains' | 'ai';
-  checkPatterns: string[];
+  /**
+   * 检查项全部由 runExerciseChecks 在沙箱 iframe 中执行。
+   * 判定依据是运行后的计算样式、DOM 变化或连点行为，不再匹配源码关键词。
+   */
+  checks: ExerciseCheck[];
 }
 
 export const exercises: Exercise[] = [
@@ -45,14 +54,13 @@ export const exercises: Exercise[] = [
   <p>这是我的第一个网页。我正在学习如何用 AI 来编程。</p>
 </body>
 </html>`,
-    expectedBehavior: '修改 h1 的 color 属性，改成任意不同于 #333 的颜色',
+    expectedBehavior: 'h1 最终计算出的文字颜色不同于模板的 #333',
     hints: [
       '找到 <style> 标签里的 h1 { ... } 部分',
       'color 属性控制文字颜色，你可以用颜色名如 red, blue, green',
       '也可以用十六进制颜色码如 #e85d3a',
     ],
-    checkType: 'contains',
-    checkPatterns: ['h1', 'color'],
+    checks: [{ id: 'h1-color-changed', label: 'h1 的计算颜色已不同于模板 (#333)' }],
   },
   {
     id: 'ex-3-2',
@@ -84,14 +92,13 @@ export const exercises: Exercise[] = [
   </script>
 </body>
 </html>`,
-    expectedBehavior: '添加一个按钮元素和点击事件，点击后弹出 alert 或显示文本',
+    expectedBehavior: '按钮真实可点：点击后弹出提示，或页面上出现可观察的变化',
     hints: [
       '用 <button> 标签创建按钮',
       '给按钮添加 onclick 属性或使用 addEventListener',
       'alert("你的消息") 可以弹出提示框',
     ],
-    checkType: 'contains',
-    checkPatterns: ['button', 'click'],
+    checks: [{ id: 'button-click-observable', label: '点击按钮后出现提示或页面变化' }],
   },
   {
     id: 'ex-4-3',
@@ -133,14 +140,13 @@ export const exercises: Exercise[] = [
   </script>
 </body>
 </html>`,
-    expectedBehavior: '显示一个数字，旁边有按钮，点击按钮数字加 1',
+    expectedBehavior: '显示一个数字；点击同一个按钮两次，每次数字都严格加 1',
     hints: [
       '用 span 或 div 显示数字，给它一个 id',
       '用 document.getElementById 获取数字元素',
       '设置一个变量保存计数，每次点击 +1 并更新显示',
     ],
-    checkType: 'contains',
-    checkPatterns: ['getElementById', 'innerText'],
+    checks: [{ id: 'counter-increments', label: '同一个按钮连点两次，显示数字每次都加 1' }],
   },
   {
     id: 'ex-6-1',
@@ -186,14 +192,17 @@ export const exercises: Exercise[] = [
   </div>
 </body>
 </html>`,
-    expectedBehavior: '添加渐变背景、卡片圆角和阴影、头像样式，以及技能列表',
+    expectedBehavior: '页面有渐变背景；卡片有圆角和阴影；至少列出两项技能',
     hints: [
       '渐变背景用 background: linear-gradient(...) ',
       '卡片加 border-radius: 16px 和 box-shadow',
       '技能列表可以用 ul > li 或几个小标签',
     ],
-    checkType: 'contains',
-    checkPatterns: ['linear-gradient', 'border-radius', 'box-shadow'],
+    checks: [
+      { id: 'gradient-background', label: '页面背景计算出了渐变' },
+      { id: 'card-box-style', label: '卡片有大于 0 的圆角和非 none 的阴影' },
+      { id: 'skill-list', label: '列表里至少有两项技能' },
+    ],
   },
   {
     id: 'ex-6-2',
@@ -273,14 +282,13 @@ export const exercises: Exercise[] = [
   </script>
 </body>
 </html>`,
-    expectedBehavior: '输入文字点击添加后出现在列表中，点击删除可以移除',
+    expectedBehavior: '输入文字点击「添加」后出现在列表中，点击该项里的删除控件后从列表移除',
     hints: [
       '用 createElement("li") 创建列表项',
       '用 appendChild 把新项目加入列表',
       '删除按钮用 remove() 方法移除父元素',
     ],
-    checkType: 'contains',
-    checkPatterns: ['createElement', 'appendChild', 'remove'],
+    checks: [{ id: 'todo-add-remove', label: '添加的待办真实出现，点删除后从列表移除' }],
   },
   {
     id: 'ex-6-3',
@@ -356,14 +364,16 @@ export const exercises: Exercise[] = [
   </script>
 </body>
 </html>`,
-    expectedBehavior: '输入秒数点开始，数字每秒减 1，到 0 弹窗提示',
+    expectedBehavior: '输入 2 秒点开始，显示依次变为 1、0；点重置后回到 0',
     hints: [
       '使用 setInterval(fn, 1000) 每秒执行一次',
       '在 interval 回调里减少剩余秒数并更新显示',
       '到 0 时用 clearInterval 停止，用 alert 提示',
     ],
-    checkType: 'contains',
-    checkPatterns: ['setInterval', 'clearInterval'],
+    checks: [
+      { id: 'countdown-runs', label: '倒计时从 2 递减到 1，再递减到 0' },
+      { id: 'countdown-resets', label: '点重置后显示回到 0' },
+    ],
   },
 ];
 

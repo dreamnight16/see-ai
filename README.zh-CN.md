@@ -93,10 +93,28 @@ python scripts/trends/crawl.py       # 也可以 npm run trends
 - **提示词库 + 名词表**，可搜索、可复制
 - **每周热词**（`/trends`）：每周自动抓一次 AI 圈的新说法，只放候选词和出处，不放机器写的解释
 - **学习向导**，四道题推荐起点
+- **代码练习行为校验**：6 个动手练习、9 个检查点；在浏览器 sandbox 里实际运行学习者的代码，按计算样式、点击后的 DOM/alert、计数器和倒计时判定，不再只看关键词
+- **数学可视化**（`/visualizations`）：注意力权重、softmax 和加权求和在本地用真实矩阵计算
 - **游戏化**：XP、等级、连续天数、14 个徽章（现在真的会解锁了）
 - **学习仪表盘**：进度、热力图、能力雷达
 - **可选学习助手**：Claude、OpenAI、DeepSeek 等 OpenAI 兼容接口，支持备用模型
 - **PWA**：可安装，课程与练习离线可用
+
+### 代码练习怎样判通过
+
+六个课程配有代码练习，共 9 个检查点。页面把学习者的 HTML 和 JavaScript 放进隐藏的 `sandbox="allow-scripts"` iframe 运行，再观察结果：标题的计算颜色是否变了、按钮点击后是否有 alert 或 DOM 变化、同一个计数器按钮是否连点两次都加一、背景是否有渐变、卡片是否有圆角和阴影、技能列表是否至少两项、待办是否能通过真实控件添加和删除、倒计时是否从 2 走到 1 和 0、重置是否回到 0。
+
+检查函数在 `lib/exercise-checks.ts`，由 `lib/__tests__/exercise-checks.test.ts` 在 jsdom 里运行。同一个函数会被序列化进 iframe，浏览器和测试不维护两套实现。
+
+这是行为检查，不是代码质量评分：它不判断代码是否可读、是否无障碍，也不保证同样的代码在 sandbox 外能运行。只有这六个练习有自动检查，其余课程仍以正文和测验为主。
+
+### 注意力可视化
+
+`/visualizations` 有五个交互演示。前四个分别解释 Vibe Coding 流程、逐词生成、DOM 树和 CSS 盒模型；第五个用真实矩阵计算缩放点积注意力：`QKᵀ / √d_k`、数值稳定的 softmax、每行权重，以及用 `V` 做加权求和。可以切换两个手写示例、选择查询 token、用滑块改该查询向量的第一维；页面上的数字都由 `lib/attention.ts` 在本地重算，不请求接口，也没有训练好的模型。
+
+Q/K/V 是手工设定的教学矩阵，不是模型权重。softmax 的输出与独立 PyTorch 参考实现生成的夹具对拍，容差 `1e-6`；参考实现和被测实现不共享核心逻辑。
+
+控件是原生 `select`、`button` 和 `input[type=range]`，可用键盘操作；窄屏会纵向排列，表格必要时横向滚动。
 
 ---
 
@@ -138,9 +156,10 @@ AI_BASE_URL=https://api.deepseek.com/v1
 ## 开发
 
 ```bash
-npm run dev      # 开发服务器
-npm test         # 单元测试
-npm run lint     # ESLint
+npm run dev        # 开发服务器
+npm run typecheck  # tsc --noEmit
+npm test           # 单元测试
+npm run lint       # ESLint
 npm run build    # 生产构建
 ```
 
@@ -150,12 +169,15 @@ npm run build    # 生产构建
 app/
   page.tsx                  首页：轨道卡片 + 完整课程表
   lesson/[id]/page.tsx      课程页（正文 + 练习 + 测验 + 可选助手）
+  visualizations/           五个交互演示
   prompts/                  提示词库
   practice/                 提示词练习场
   glossary/                 名词表
   start/                    四道题的选路向导
   trends/                   每周热词（读 data/trends/latest.json）
 components/
+  visualizations/           流程、逐词生成、DOM 树、盒模型、注意力
+  exercise/CodeExercise.tsx 练习编辑器与 sandbox 运行器
   practice/PromptLab.tsx    练习场交互
   prompts/PromptLibrary.tsx 提示词库交互
   glossary/                 名词表交互
@@ -163,6 +185,8 @@ components/
 lib/
   tracks.ts                 十条轨道
   lessons.ts                76 节课的课程表
+  attention.ts              转置、矩阵乘、softmax、缩放点积注意力
+  exercise-checks.ts        六个代码练习的行为检查
   prompt-coach.ts           离线提示词评分引擎
   prompt-library.ts         45 条提示词，9 个分类
   glossary.ts               68 个术语，6 个分组
@@ -189,6 +213,14 @@ data/trends/                每周热词的产出（由定时任务提交）
 3. 跑 `npm test` —— `lib/__tests__/curriculum.test.ts` 会检查每一课都有正文、前置课程存在、轨道有效
 
 ---
+
+## 已知限制
+
+- 行为检查在浏览器 sandbox 里运行练习，只观察 DOM 和计算样式；它不评价代码质量、无障碍，也不保证同样的代码在 sandbox 外可用。
+- 只有六个练习有自动行为检查，其余课程是正文和测验。
+- 注意力演示使用手写矩阵，演示公式，不是训练好的模型，也不向模型发请求。
+- 测试跑在 jsdom 里，不是真实浏览器；浏览器布局、键盘操作和生产构建仍需要手动路由与渲染检查，`npm test` 不覆盖这些。
+- 热词爬虫依赖外部站点；数据源可能失效、限流或改版，报告会记录失败，但不会自动修复。
 
 ## 技术栈
 

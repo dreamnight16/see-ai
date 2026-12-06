@@ -1,116 +1,144 @@
 **Language:** **English** | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-Hant.md) | [日本語](README.ja.md)
 
-# 见 AI
+# See AI
 
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Next.js](https://img.shields.io/badge/Next.js-16-black)](https://nextjs.org/)
 [![CI](https://github.com/dreamnight16/see-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/dreamnight16/see-ai/actions/workflows/ci.yml)
 [![Try Online](https://socialistic.ai/api/embed/dreamcode-vibe-curriculum-6a796a?lang=en)](https://socialistic.ai/en/skill/dreamcode-vibe-curriculum-6a796a)
 
-一套面向非专业大学生的 AI 入门课。目标读者不是程序员，而是**手机里装着豆包、平时只会拿它闲聊**的那批人。
+An introductory AI course for university students outside computer science. The intended reader is not a programmer; it is someone who has a chat app on their phone and has mostly used it for casual conversation.
 
-整套课不讲模型原理。它只解决一件事：让只会跟 AI 聊天的人，第一次真正用它把一件正事干完——作业、论文、汇报、简历、社团、四六级，然后知道什么时候不该用它。
+The course does not teach model internals. It works on one practical outcome: helping a person who can chat with AI finish a real task once — coursework, a paper, a presentation, a résumé, a student club activity, an English exam — and recognise when AI is the wrong tool.
 
-后两条轨道专门用来跟上节奏：**AI 智能体**（从你问它答，到它自己动手干完）和**跟上浪潮**（推理模型、多模态、AI 搜索、视频生成、机器人，以及怎么分辨真技术和炒作）。
+Two tracks cover newer material: **AI agents** (from answering questions to carrying out a task) and **keeping up** (reasoning models, multimodality, AI search, video generation, robotics, and how to separate engineering from hype).
 
-> 原来的「梦夜的编程课」没有消失，它变成了其中一条轨道（AI 编程，22 节课），和另外九条并列。
+> The earlier “DreamNight’s coding course” still exists. It is now one track (AI coding, 22 lessons) alongside nine others.
 
 ---
 
-## 十条轨道，76 节课
+## Ten tracks, 76 lessons
 
-| 轨道 | 课程数 | 解决什么 |
+| Track | Lessons | What it covers |
 |------|--------|----------|
-| 认识 AI | 5 | 它到底是什么，能做什么，为什么有人说它没用 |
-| **大学里怎么用** | **8** | 作业、论文、期末、社团、汇报、简历、四六级 |
-| 用得靠谱 | 6 | 幻觉、核实、隐私、AI 诈骗、版权、什么时候别用 |
-| 进阶技巧 | 6 | 提示词四件套、给背景、先想再答、喂资料、工作流 |
-| **AI 智能体** | **6** | 智能体是什么、手机里哪个能用、工具调用与 MCP、自动化、它翻车时怎么办 |
-| **跟上浪潮** | **6** | 推理模型、多模态、AI 搜索与知识库、视频生成、机器人、怎么分辨炒作 |
-| 内容创作 | 6 | 画图、海报、配音、短视频、公众号、做小工具 |
-| 实习和办公 | 6 | 报告、表格公式、PPT、会议纪要、职场沟通 |
-| 日常生活 | 5 | 通知、行程、翻译、陪家人看病前整理、出门前的准备 |
-| AI 编程 | 22 | 从网页基础到发布上线，全程用自然语言推进 |
+| Understanding AI | 5 | What it is, what it can do, and why some people find it useless |
+| **Using AI at university** | **8** | Assignments, papers, exams, clubs, presentations, résumés, language exams |
+| Using it reliably | 6 | Hallucination, verification, privacy, AI scams, copyright, when not to use it |
+| Advanced prompting | 6 | Role, context, thinking first, supplied material, workflows |
+| **AI agents** | **6** | What an agent is, which phone apps have one, tool calls and MCP, automation, failure handling |
+| **Keeping up** | **6** | Reasoning models, multimodality, AI search and knowledge bases, video generation, robotics, hype detection |
+| Content creation | 6 | Images, posters, voice, short video, public accounts, small tools |
+| Internships and office work | 6 | Reports, spreadsheet formulas, slides, meeting notes, workplace communication |
+| Daily life | 5 | Notifications, itineraries, translation, preparing for a family hospital visit, packing |
+| AI coding | 22 | From web basics to deployment, driven by natural language |
 
-课程表定义在 `lib/lessons.ts`，轨道定义在 `lib/tracks.ts`，正文是 `content/lessons/<id>.md`。
+The lesson table lives in `lib/lessons.ts`, tracks in `lib/tracks.ts`, and lesson text in `content/lessons/<id>.md`.
 
 ---
 
-## 三个不依赖 AI 的功能
+## Three features that do not need an AI provider
 
-这是这一版的重点：**没有 API Key、不联网，也能把课学完、把提示词练会。**
+This is the main constraint of the current version: **the course, the prompt practice, and the glossary work without an API key or a network call.**
 
-### 提示词练习场 `/practice`
+### Prompt practice `/practice`
 
-十二个真实场景（停水通知、请假、出行安排、辅导作业、Excel 汇总、周报、海报、核实说法、客户信息，以及三个智能体场景：跑调研、做自动化、给会对外动手的任务立规矩）。你写一遍自己的提问，本地规则引擎立刻打分，并指出漏了哪几样。
+Twelve real scenarios (a water outage notice, leave request, travel plan, homework help, Excel summary, weekly report, poster, claim verification, customer information, and three agent scenarios: research, automation, and rules for an agent that acts externally). You write your own prompt, a local rule engine scores it immediately, and it names the parts you left out.
 
-打分逻辑在 `lib/prompt-coach.ts`，一共二十条探测器：受众、长度、语气、格式、背景、例子、多版本、让它先问你、要求它别乱编、隐私信息、含糊用词……纯规则，结果稳定，有测试盯着。
+The scoring logic is in `lib/prompt-coach.ts`. It has twenty detectors: audience, length, tone, format, context, examples, variants, asking the model to ask first, asking it not to invent, private information, vague wording, and so on. It is rule-based, deterministic, and covered by tests.
 
-### 提示词库 `/prompts`
+### Prompt library `/prompts`
 
-45 条可以直接复制去用的话术，九个分类（含「智能体」一类：让它先给计划、把丑话说在前面、让它自己验收、把重复的活写成说明书）。带方括号占位的地方换成你自己的情况。
+45 prompts in nine categories, including an “agents” category (ask for a plan first, state the constraints, ask the agent to verify its own work, turn a repeated task into instructions). Replace the text in square brackets with your own details.
 
-### AI 名词表 `/glossary`
+### AI glossary `/glossary`
 
-68 个术语，分成六组，其中一组是「新潮概念」——工具调用、computer use、多智能体、推理模型、世界模型、具身智能、上下文工程、端侧模型这些最近才冒出来的说法，每个都配大白话解释、一个生活里的比方，和一处容易被人忽悠的地方。
+68 terms in six groups. One group covers newer vocabulary: tool calls, computer use, multi-agent systems, reasoning models, world models, embodied AI, context engineering, and on-device models. Each entry has a plain-language explanation, an everyday analogy, and one common way to be misled.
 
-另外还有 `/start`：四道题帮你排出适合自己的学习顺序。
+There is also `/start`: four questions that produce a suggested learning order.
 
-### 每周热词 `/trends`
+### Weekly trends `/trends`
 
-每周一自动扫一遍 AI 圈的论文、模型和热榜，把反复出现的说法挑出来，提交回仓库。
+Every Monday a crawler scans papers, models, and trending lists for repeated AI terms, then commits the result to the repository.
 
-**一条硬规矩：爬虫不许写解释。** 它只产出「候选词 + 出现次数 + 出处链接」，页面上明确标着这些都是机器抓的、还没写解释。名词表里的每一条解释仍然由人写完再上线——机器写的东西没人核对过，放上去就是给读者添乱。
+**One rule: the crawler must not write explanations.** It only produces candidate terms, occurrence counts, and source links. The page labels them as machine-collected and not yet explained. Every glossary explanation is still written and reviewed by a person; unreviewed machine text is not published as an explanation.
 
-爬虫复用了作者另外两个仓库：
+The crawler reuses two other repositories:
 
-| 仓库 | 复用什么 |
+| Repository | What is reused |
 |------|----------|
-| [chinese-scraper-utils](https://github.com/dreamnight16/chinese-scraper-utils) | 微博/知乎/Hacker News 热榜抓取、UA 池、限速、稳定 ID；本仓库用它的 `register_scraper` 把 Hugging Face 每日论文和 arXiv 注册成同一种数据源 |
-| [weekly-hotspot](https://github.com/dreamnight16/weekly-hotspot) | 「多源抓取 → 去重 → 过滤 → 输出 JSON + Markdown 周报」这条流水线的骨架，以及每周定时提交的工作流写法 |
+| [chinese-scraper-utils](https://github.com/dreamnight16/chinese-scraper-utils) | Weibo/Zhihu/Hacker News collection, user-agent pool, rate limiting, stable IDs; this repository registers Hugging Face daily papers and arXiv as sources through its `register_scraper` |
+| [weekly-hotspot](https://github.com/dreamnight16/weekly-hotspot) | The “collect multiple sources → deduplicate → filter → emit JSON + Markdown report” pipeline, and the scheduled-commit workflow pattern |
 
-数据源五个：Hugging Face 每日论文、arXiv cs.AI、Hacker News、微博热搜、知乎热榜。任何一个源挂掉都只记录不中断，报告里会写清哪几个源这轮没抓到。
+There are five sources: Hugging Face daily papers, arXiv cs.AI, Hacker News, Weibo hot search, and Zhihu hot list. A failing source is recorded but does not stop the run; the report says which sources returned nothing that week.
 
 ```bash
 pip install -r scripts/trends/requirements.txt
-python -m pytest scripts/trends -q   # 20 个纯函数测试，不联网
-python scripts/trends/crawl.py       # 也可以 npm run trends
+python -m pytest scripts/trends -q   # 20 pure-function tests, no network
+python scripts/trends/crawl.py       # same as npm run trends
 ```
 
-输出三个文件：
+It writes three files:
 
-- `data/trends/latest.json` —— 网站读的那个
-- `data/trends/<YYYY-Www>.md` —— 给人看的周报，重点是"这周该给名词表补哪几个词"
-- `data/trends/seen.json` —— 每个词第一次出现的周次，只增不改
-
----
-
-## 功能一览
-
-- **76 节结构化课程**，10 条轨道，可跳着学，也可以按顺序走
-- **22 个章节测验**，考「会不会用」，不考名词背诵
-- **离线练习场**，纯规则反馈，不需要任何配置
-- **提示词库 + 名词表**，可搜索、可复制
-- **每周热词**（`/trends`）：每周自动抓一次 AI 圈的新说法，只放候选词和出处，不放机器写的解释
-- **学习向导**，四道题推荐起点
-- **游戏化**：XP、等级、连续天数、14 个徽章（现在真的会解锁了）
-- **学习仪表盘**：进度、热力图、能力雷达
-- **可选学习助手**：Claude、OpenAI、DeepSeek 等 OpenAI 兼容接口，支持备用模型
-- **PWA**：可安装，课程与练习离线可用
+- `data/trends/latest.json` — read by the site
+- `data/trends/<YYYY-Www>.md` — the human-readable weekly report, focused on which glossary terms to add
+- `data/trends/seen.json` — the first week each term appeared; append-only
 
 ---
 
-## 快速开始
+## What is included
+
+- **76 structured lessons** across 10 tracks; follow the order or jump around
+- **22 chapter quizzes** that ask how to use a tool, not how to recite terminology
+- **Offline prompt practice** with rule-based feedback and no configuration
+- **Prompt library and glossary**, both searchable and copyable
+- **Weekly trends** (`/trends`): one automated collection per week, with candidate terms and sources only
+- **Learning guide** with four questions
+- **Gamification**: XP, levels, streaks, and 14 badges
+- **Learning dashboard**: progress, activity heatmap, skill radar
+- **Optional learning assistant**: OpenAI-compatible providers such as Claude, OpenAI, and DeepSeek, with a fallback model
+- **PWA**: installable; course and exercise pages can be cached for offline use
+
+### Code exercises with behaviour checks
+
+Six lessons include an in-browser code exercise. In total they have nine checks. The page runs the learner’s HTML and JavaScript in a hidden `sandbox="allow-scripts"` iframe, then observes the result:
+
+- a heading’s computed colour changed
+- a button click does something observable (an alert, a DOM change, or visible text change)
+- the same counter button increments twice
+- the page background has a gradient
+- a card has a radius and a shadow
+- a skills list contains at least two items
+- a to-do item can be added and removed through the real controls
+- a countdown reaches 1 and then 0
+- reset returns the countdown to 0
+
+The checks live in `lib/exercise-checks.ts` and are run in jsdom by `lib/__tests__/exercise-checks.test.ts`. The same function is serialised into the iframe, so the browser and the tests do not use two different implementations.
+
+This is a behaviour check, not a code-quality grade. It cannot tell whether the code is readable, accessible, or correct outside the sandbox. The six exercises are the only ones with this kind of check; the other lessons use readings and quizzes.
+
+### Attention visualisation `/visualizations`
+
+The visualisation page has five interactive demonstrations. Four explain the vibe-coding flow, token-by-token generation, the DOM tree, and the CSS box model.
+
+The fifth computes attention from actual matrices. It shows scaled dot-product attention step by step: `QKᵀ / √d_k`, a numerically stable softmax, the row weights, and the weighted sum with `V`. You can switch between two hand-written examples, choose a query token, and move the first component of that query with a range input. Every number on the page is recomputed locally by `lib/attention.ts`; there is no API call and no trained model.
+
+The Q/K/V values are hand-set examples for teaching. They are not model weights, and the page does not claim to reproduce a trained model’s behaviour. The softmax implementation is checked against a fixture generated by an independent PyTorch reference in the separate `cpp-transformer` project, with a `1e-6` tolerance.
+
+The controls are native `select`, `button`, and `input[type=range]` elements, so they work with a keyboard. The layout stacks on narrow screens and tables scroll horizontally when needed.
+
+---
+
+## Quick start
 
 ```bash
 npm install
-cp .env.example .env   # 不配也能跑，学习助手会显示为不可用
+cp .env.example .env   # optional; without it the assistant is shown as unavailable
 npm run dev
 ```
 
-打开 http://localhost:3000。
+Open http://localhost:3000.
 
-> 完全不想碰命令行的同学，直接用在线版：https://learn.dreamnight.net.cn
+> If you do not want to use a terminal, the hosted version is at https://learn.dreamnight.net.cn.
 
 ### Docker
 
@@ -120,9 +148,9 @@ docker compose up -d
 
 ---
 
-## 可选：接入学习助手
+## Optional: learning assistant
 
-课程、练习、测验、提示词库、名词表都不需要 API Key。只有页面底部的「学习助手」需要：
+Lessons, exercises, quizzes, the prompt library, and the glossary do not need an API key. Only the assistant at the bottom of the page does:
 
 ```env
 AI_PROVIDER=openai-compatible
@@ -131,74 +159,88 @@ AI_API_KEY=sk-...
 AI_BASE_URL=https://api.deepseek.com/v1
 ```
 
-备用模型、鉴权 token、限流等选项见 `.env.example`。
+Fallback models, authentication tokens, rate limits, and other options are documented in `.env.example`.
 
 ---
 
-## 开发
+## Development
 
 ```bash
-npm run dev      # 开发服务器
-npm test         # 单元测试
-npm run lint     # ESLint
-npm run build    # 生产构建
+npm run dev        # development server
+npm run typecheck  # tsc --noEmit
+npm test           # unit tests (vitest)
+npm run lint       # ESLint
+npm run build      # production build
 ```
 
-### 关键目录
+### Key directories
 
 ```
 app/
-  page.tsx                  首页：轨道卡片 + 完整课程表
-  lesson/[id]/page.tsx      课程页（正文 + 练习 + 测验 + 可选助手）
-  prompts/                  提示词库
-  practice/                 提示词练习场
-  glossary/                 名词表
-  start/                    四道题的选路向导
-  trends/                   每周热词（读 data/trends/latest.json）
+  page.tsx                  home: track cards and the full lesson table
+  lesson/[id]/page.tsx      lesson page (text, exercise, quiz, optional assistant)
+  visualizations/           five interactive demonstrations
+  prompts/                  prompt library
+  practice/                 prompt practice
+  glossary/                 AI glossary
+  start/                    four-question learning guide
+  trends/                   weekly trends (reads data/trends/latest.json)
 components/
-  practice/PromptLab.tsx    练习场交互
-  prompts/PromptLibrary.tsx 提示词库交互
-  glossary/                 名词表交互
-  StartWizard.tsx           选路向导
+  visualizations/           flow, token stream, DOM tree, box model, attention
+  exercise/CodeExercise.tsx exercise editor and sandbox runner
+  practice/PromptLab.tsx    prompt practice interactions
+  prompts/PromptLibrary.tsx prompt library interactions
+  glossary/                 glossary interactions
+  StartWizard.tsx           learning guide
 lib/
-  tracks.ts                 十条轨道
-  lessons.ts                76 节课的课程表
-  prompt-coach.ts           离线提示词评分引擎
-  prompt-library.ts         45 条提示词，9 个分类
-  glossary.ts               68 个术语，6 个分组
-  practice-scenarios.ts     练习场场景
-  quiz-data.ts              老测验 + 新轨道测验汇总
-  quiz-data-ai.ts           20 个新轨道测验
-  achievements.ts           14 个徽章
-  adaptive.ts               学习建议
-  progress.ts               学习进度（schema v3）
-  trends.ts                 每周热词报告的读取与校验
-scripts/trends/             热词爬虫（Python）
-  crawl.py                  入口
-  sources.py                五个数据源，复用 chinese-scraper-utils
-  keywords.py               判断一条标题跟 AI 有没有关系
-  terms.py                  抽候选词、盯关注清单、跟名词表对账
-content/lessons/            76 篇课程正文
-data/trends/                每周热词的产出（由定时任务提交）
+  tracks.ts                 ten tracks
+  lessons.ts                the 76-lesson table
+  attention.ts              transpose, matmul, softmax, scaled dot-product attention
+  exercise-checks.ts        behaviour checks for the six code exercises
+  prompt-coach.ts           offline prompt scoring engine
+  prompt-library.ts         45 prompts in 9 categories
+  glossary.ts               68 terms in 6 groups
+  practice-scenarios.ts     practice scenarios
+  quiz-data.ts              older quizzes plus the track quiz index
+  quiz-data-ai.ts           20 quizzes for the newer tracks
+  achievements.ts           14 badges
+  adaptive.ts               learning recommendations
+  progress.ts               learning progress (schema v3)
+  trends.ts                 weekly trend report loading and validation
+scripts/trends/             trend crawler (Python)
+  crawl.py                  entry point
+  sources.py                five sources, reusing chinese-scraper-utils
+  keywords.py               decides whether a headline is AI-related
+  terms.py                  candidate extraction, watch list, glossary reconciliation
+content/lessons/            76 lesson texts
+data/trends/                weekly output committed by the scheduled job
 ```
 
-### 加一节课
+### Adding a lesson
 
-1. 在 `content/lessons/` 下写 `<id>.md`（不要写 H1，页面会渲染标题）
-2. 在 `lib/lessons.ts` 里加一行
-3. 跑 `npm test` —— `lib/__tests__/curriculum.test.ts` 会检查每一课都有正文、前置课程存在、轨道有效
+1. Write `content/lessons/<id>.md` (no H1; the page renders the title)
+2. Add a row in `lib/lessons.ts`
+3. Run `npm test`; `lib/__tests__/curriculum.test.ts` checks that every lesson has text, that prerequisites exist, and that the track is valid
 
 ---
 
-## 技术栈
+## Known limitations
 
-**网站**：Next.js 16 + React 19 + TypeScript（strict）· Tailwind CSS v4 · AI SDK（多模型）· Vitest · lucide-react · react-markdown
+- Behaviour checks run the exercise in a browser sandbox and inspect DOM/computed styles. They do not evaluate code quality, accessibility, or whether the same code works outside that sandbox.
+- Only six exercises have automated behaviour checks. The rest of the course is text and quizzes.
+- The attention demo uses hand-written matrices. It demonstrates the formula but is not a trained model and makes no request to one.
+- The test suite runs in jsdom, not a real browser. Browser layout, keyboard behaviour, and the production build still need the manual route and rendering checks described in the repository workflow; they are not covered by `npm test`.
+- The trends crawler depends on external sites. A source can disappear, rate-limit, or change markup; the report records failures but cannot repair them.
 
-**爬虫**：Python 3.11+ · chinese-scraper-utils · httpx · pytest。只在跑 `scripts/trends` 时需要 Python，网站本身不需要。
+## Tech stack
 
-## 部署
+**Site**: Next.js 16 + React 19 + TypeScript (strict) · Tailwind CSS v4 · AI SDK (multiple providers) · Vitest · lucide-react · react-markdown
 
-推送到 GitHub 后在 Vercel 导入即可，环境变量可选。也可以 `docker compose up -d`。
+**Crawler**: Python 3.11+ · chinese-scraper-utils · httpx · pytest. Python is only needed for `scripts/trends`; the site itself does not need it.
+
+## Deployment
+
+Push to GitHub and import the repository in Vercel; environment variables are optional. Docker Compose also works.
 
 ## License
 

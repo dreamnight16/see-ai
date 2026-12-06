@@ -2,7 +2,7 @@
   "name": "see-ai",
   "version": "0.3.2",
   "private": true,
-  "description": "AI literacy course for non-technical students — 64 lessons across 8 tracks, offline prompt practice, prompt library and glossary, with an optional AI helper",
+  "description": "AI literacy course for non-technical students — 76 lessons across 10 tracks, behavior-checked code exercises, offline prompt practice, prompt library and glossary, with an optional AI helper",
   "author": "DreamNight",
   "license": "MIT",
   "repository": {
@@ -28,6 +28,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
     "trends": "python scripts/trends/crawl.py",

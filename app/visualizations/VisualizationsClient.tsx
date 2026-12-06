@@ -4,6 +4,7 @@ import VibeCodingFlow from '@/components/visualizations/VibeCodingFlow';
 import TokenStream from '@/components/visualizations/TokenStream';
 import DomTree from '@/components/visualizations/DomTree';
 import BoxModelVisualizer from '@/components/visualizations/BoxModelVisualizer';
+import AttentionExplorer from '@/components/visualizations/AttentionExplorer';
 import ToolHeader from '@/components/shell/ToolHeader';
 
 const DEMOS = [
@@ -31,21 +32,27 @@ const DEMOS = [
     lead: '每个元素都是一个盒子：内容、内边距、边框、外边距，一层套一层。',
     node: <BoxModelVisualizer />,
   },
+  {
+    id: 'attention',
+    title: '注意力权重怎样算出来',
+    lead: '查询和键做点积、除以 √d、softmax 归一化，再用权重混合值向量。可以选查询、拖 Q 的分量，数字会重算。',
+    node: <AttentionExplorer />,
+  },
 ];
 
 export default function VisualizationsClient() {
   return (
     <div>
       <ToolHeader
-        kicker="可视化演示 · 四个概念"
+        kicker="可视化演示 · 五个概念"
         title="有些东西看一遍比读十遍清楚"
-        lead="这四个演示对应课程里的四个关键概念。每一个都可以暂停、重播，也可以只看静态结果——动画只是解释过程，不是理解的前提。"
+        lead="这五个演示对应课程里的关键概念。前四个可以暂停、重播，也可以只看静态结果；注意力演示直接改参数看数值变化。动画只是解释过程，不是理解的前提。"
         field="bg-violet text-on-color"
         facts={[
           { value: String(DEMOS.length), label: '个可交互演示' },
-          { value: '可暂停', label: '每个都能停在任意一步' },
+          { value: '本地计算', label: '注意力权重由页面实时算出' },
         ]}
-        footnote="所有演示都是本地 SVG 与 CSS 动画，不请求任何接口；开启「减少动态效果」时不会自动播放。"
+        footnote="所有演示都在本地运行，不请求任何接口；开启「减少动态效果」时动画不会自动播放，注意力表格仍可直接读数值。"
       />
 
       <div className="mx-auto max-w-[var(--see-shell)] space-y-[3px] px-[var(--see-gutter)] py-10">

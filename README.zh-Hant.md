@@ -93,10 +93,28 @@ python scripts/trends/crawl.py       # 也可以 npm run trends
 - **提示詞庫 + 名詞表**，可搜尋、可複製
 - **每週熱詞**（`/trends`）：每週自動抓一次 AI 圈的新說法，只放候選詞和出處，不放機器寫的解釋
 - **學習嚮導**，四道題推薦起點
+- **程式練習行為驗證**：6 個動手練習、9 個檢查點；在瀏覽器 sandbox 裡實際執行學習者的程式，按計算樣式、點擊後的 DOM/alert、計數器與倒數判定，不再只看關鍵詞
+- **數學視覺化**（`/visualizations`）：注意力權重、softmax 與加權求和都在本機用真實矩陣計算
 - **遊戲化**：XP、等級、連續天數、14 個徽章（現在真的會解鎖了）
 - **學習儀表板**：進度、熱力圖、能力雷達
 - **選用學習助手**：Claude、OpenAI、DeepSeek 等 OpenAI 相容介面，支援備用模型
 - **PWA**：可安裝，課程與練習離線可用
+
+### 程式練習怎樣判定通過
+
+六個課程配有程式練習，共 9 個檢查點。頁面把學習者的 HTML 與 JavaScript 放進隱藏的 `sandbox="allow-scripts"` iframe 執行，再觀察結果：標題的計算顏色是否改變、按鈕點擊後是否有 alert 或 DOM 變化、同一個計數器按鈕是否連點兩次都加一、背景是否有漸層、卡片是否有圓角與陰影、技能清單是否至少兩項、待辦是否能透過真實控件新增與刪除、倒數是否從 2 走到 1 和 0、重設是否回到 0。
+
+檢查函式在 `lib/exercise-checks.ts`，由 `lib/__tests__/exercise-checks.test.ts` 在 jsdom 裡執行。同一個函式會被序列化進 iframe，瀏覽器與測試不維護兩套實作。
+
+這是行為檢查，不是程式品質評分：它不判斷程式是否可讀、是否無障礙，也不保證同樣的程式在 sandbox 外能執行。只有這六個練習有自動檢查，其餘課程仍以正文與測驗為主。
+
+### 注意力視覺化
+
+`/visualizations` 有五個互動演示。前四個分別解釋 Vibe Coding 流程、逐詞生成、DOM 樹與 CSS 盒模型；第五個用真實矩陣計算縮放點積注意力：`QKᵀ / √d_k`、數值穩定的 softmax、每列權重，以及用 `V` 做加權求和。可以切換兩個手寫示例、選擇查詢 token、用滑桿改該查詢向量的第一維；頁面上的數字都由 `lib/attention.ts` 在本機重算，不請求介面，也沒有訓練好的模型。
+
+Q/K/V 是手工設定的教學矩陣，不是模型權重。softmax 的輸出與獨立 PyTorch 參考實作產生的 fixture 對拍，容差 `1e-6`；參考實作與被測實作不共享核心邏輯。
+
+控件是原生 `select`、`button` 與 `input[type=range]`，可用鍵盤操作；窄螢幕會縱向排列，表格必要時橫向捲動。
 
 ---
 
@@ -138,9 +156,10 @@ AI_BASE_URL=https://api.deepseek.com/v1
 ## 開發
 
 ```bash
-npm run dev      # 開發伺服器
-npm test         # 單元測試
-npm run lint     # ESLint
+npm run dev        # 開發伺服器
+npm run typecheck  # tsc --noEmit
+npm test           # 單元測試
+npm run lint       # ESLint
 npm run build    # 正式環境建置
 ```
 
@@ -150,12 +169,15 @@ npm run build    # 正式環境建置
 app/
   page.tsx                  首頁：軌道卡片 + 完整課程表
   lesson/[id]/page.tsx      課程頁（正文 + 練習 + 測驗 + 選用助手）
+  visualizations/           五個互動演示
   prompts/                  提示詞庫
   practice/                 提示詞練習場
   glossary/                 名詞表
   start/                    四道題的選路嚮導
   trends/                   每週熱詞（讀 data/trends/latest.json）
 components/
+  visualizations/           流程、逐詞生成、DOM 樹、盒模型、注意力
+  exercise/CodeExercise.tsx 練習編輯器與 sandbox 執行器
   practice/PromptLab.tsx    練習場互動
   prompts/PromptLibrary.tsx 提示詞庫互動
   glossary/                 名詞表互動
@@ -163,6 +185,8 @@ components/
 lib/
   tracks.ts                 十條軌道
   lessons.ts                76 節課的課程表
+  attention.ts              轉置、矩陣乘、softmax、縮放點積注意力
+  exercise-checks.ts        六個程式練習的行為檢查
   prompt-coach.ts           離線提示詞評分引擎
   prompt-library.ts         45 條提示詞，9 個分類
   glossary.ts               68 個術語，6 個分組
@@ -189,6 +213,14 @@ data/trends/                每週熱詞的產出（由定時任務提交）
 3. 跑 `npm test` —— `lib/__tests__/curriculum.test.ts` 會檢查每一課都有正文、前置課程存在、軌道有效
 
 ---
+
+## 已知限制
+
+- 行為檢查在瀏覽器 sandbox 裡執行練習，只觀察 DOM 與計算樣式；它不評價程式品質、無障礙，也不保證同樣的程式在 sandbox 外可用。
+- 只有六個練習有自動行為檢查，其餘課程是正文與測驗。
+- 注意力演示使用手寫矩陣，演示公式，不是訓練好的模型，也不向模型發請求。
+- 測試跑在 jsdom 裡，不是真實瀏覽器；瀏覽器版面、鍵盤操作與正式建置仍需要手動路由與渲染檢查，`npm test` 不覆蓋這些。
+- 熱詞爬蟲依賴外部網站；資料來源可能失效、限流或改版，報告會記錄失敗，但不會自動修復。
 
 ## 技術棧
 

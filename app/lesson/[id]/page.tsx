@@ -132,7 +132,7 @@ export default async function LessonPage({
               <SectionLabel
                 icon={<Flame className="h-4 w-4" aria-hidden="true" />}
                 title="动手练习"
-                note="改代码，完成练习目标。检查在你本机完成，不联网。"
+                note="改代码，完成练习目标。检查会在本机沙箱 iframe 里真实运行你的页面，不联网。"
                 field="bg-orange text-on-color"
               />
               <div className="mt-5">

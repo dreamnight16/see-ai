@@ -39,7 +39,7 @@ export default function ToolHeader({
       <div className="mx-auto grid max-w-[var(--see-shell)] gap-8 px-[var(--see-gutter)] py-10 lg:grid-cols-12 lg:gap-12 lg:py-14">
         <div className="lg:col-span-7">
           <p className="see-kicker text-teal-ink">{kicker}</p>
-          <h1 className="font-display mt-4 text-[clamp(1.9rem,4.2vw,2.9rem)] leading-[1.12]">
+          <h1 className="font-display mt-4 text-balance text-[clamp(1.9rem,4.2vw,2.9rem)] leading-[1.12]">
             {title}
           </h1>
           <p className="mt-5 max-w-[58ch] text-base leading-relaxed text-text-secondary">
