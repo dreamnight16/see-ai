@@ -15,6 +15,18 @@ Two tracks cover newer material: **AI agents** (from answering questions to carr
 
 > The earlier “DreamNight’s coding course” still exists. It is now one track (AI coding, 22 lessons) alongside nine others.
 
+![See AI home page with the course map and repository-backed counts](docs/readme/home.png)
+
+*The home page. Course counts are read from the repository data, not hard-coded.*
+
+![Prompt practice page with a selected scenario, the prompt editor and the check button](docs/readme/practice.png)
+
+*Prompt practice. Pick a scenario, write the prompt, then let the local rule engine check it.*
+
+![Attention visualisation with Q/K/V matrices, softmax weights and the weighted sum](docs/readme/attention.png)
+
+*Attention visualisation. The Q/K/V example, softmax weights and weighted sum are computed in the browser.*
+
 ---
 
 ## Ten tracks, 76 lessons
