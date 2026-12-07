@@ -40,9 +40,11 @@ function runInSandbox(code: string, exerciseId: string): Promise<ExerciseCheckRe
 
     function onMessage(event: MessageEvent) {
       if (event.source !== iframe.contentWindow) return;
-      const data = event.data as
-        | { source?: string; requestId?: string; results?: ExerciseCheckResult[] }
-        | null;
+      const data = event.data as {
+        source?: string;
+        requestId?: string;
+        results?: ExerciseCheckResult[];
+      } | null;
       if (!data || data.source !== 'see-ai-exercise-check' || data.requestId !== requestId) return;
       finish(Array.isArray(data.results) ? data.results : null);
     }
@@ -95,7 +97,9 @@ export default function CodeExercise({ exercise, onComplete }: CodeExerciseProps
       const output = await runInSandbox(code, exercise.id);
       if (runIdRef.current !== runId) return;
       if (!output) {
-        setCheckError(`检查没有返回结果。可能是脚本报错、页面卡住，或运行超过 ${CHECK_TIMEOUT_MS / 1000} 秒；先用「预览」确认页面本身能打开。`);
+        setCheckError(
+          `检查没有返回结果。可能是脚本报错、页面卡住，或运行超过 ${CHECK_TIMEOUT_MS / 1000} 秒；先用「预览」确认页面本身能打开。`,
+        );
         return;
       }
       const normalized: ExerciseCheckResult[] = exercise.checks.map((check) => ({
@@ -138,7 +142,9 @@ export default function CodeExercise({ exercise, onComplete }: CodeExerciseProps
   }
 
   const missing = results
-    ? exercise.checks.filter((check) => !results.some((item) => item.id === check.id && item.passed))
+    ? exercise.checks.filter(
+        (check) => !results.some((item) => item.id === check.id && item.passed),
+      )
     : [];
   const passedCount = results ? exercise.checks.length - missing.length : 0;
 
@@ -178,17 +184,17 @@ export default function CodeExercise({ exercise, onComplete }: CodeExerciseProps
             setCheckError(null);
           }}
           aria-label={exercise.title + ' 代码编辑区'}
-          className="dn-focus h-64 w-full resize-y border border-edge-strong bg-surface-alt p-4 font-mono text-sm"
+          className=" h-64 w-full resize-y border border-edge-strong bg-surface-alt p-4 font-mono text-sm"
           spellCheck={false}
         />
         {/* 常驻挂载、只切 opacity：未完成时对读屏隐藏且不拦鼠标。 */}
         <div
           aria-hidden={!completed}
-          className={`pointer-events-none absolute inset-0 flex items-center justify-center bg-emerald-tint/70 transition-opacity duration-[380ms] ease-[var(--dn-ease-in)] ${
+          className={`pointer-events-none absolute inset-0 flex items-center justify-center bg-emerald-tint/70 transition-opacity duration-[380ms] ease-[var(--motion-press)] ${
             completed ? 'opacity-100' : 'opacity-0'
           }`}
         >
-          <span className="dn-elevation-2 inline-flex items-center gap-2 bg-emerald px-4 py-3 font-semibold text-on-color">
+          <span className="shadow-[4px_4px_0_var(--sys-ink)] inline-flex items-center gap-2 bg-emerald px-4 py-3 font-semibold text-on-color">
             <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
             完成！
             <span className="text-xs font-normal">所有检查点都通过了</span>
@@ -199,7 +205,7 @@ export default function CodeExercise({ exercise, onComplete }: CodeExerciseProps
       <div className="flex flex-wrap items-center gap-2">
         <button
           onClick={handlePreview}
-          className="dn-focus dn-interactive inline-flex min-h-[44px] items-center gap-1.5 bg-teal px-3.5 text-sm font-semibold text-on-color"
+          className=" inline-flex min-h-[44px] items-center gap-1.5 bg-teal px-3.5 text-sm font-semibold text-on-color"
         >
           <Eye className="h-4 w-4" aria-hidden="true" />
           预览
@@ -208,7 +214,7 @@ export default function CodeExercise({ exercise, onComplete }: CodeExerciseProps
           onClick={() => void checkCompletion()}
           disabled={checking}
           aria-busy={checking}
-          className="dn-focus inline-flex min-h-[44px] items-center gap-1.5 border border-edge-strong px-3.5 text-sm text-text-primary transition-colors hover:bg-surface-alt disabled:cursor-wait disabled:opacity-60"
+          className=" inline-flex min-h-[44px] items-center gap-1.5 border border-edge-strong px-3.5 text-sm text-text-primary transition-colors hover:bg-surface-alt disabled:cursor-wait disabled:opacity-60"
         >
           <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
           {checking ? '运行检查…' : '检查'}
@@ -216,14 +222,14 @@ export default function CodeExercise({ exercise, onComplete }: CodeExerciseProps
         <button
           onClick={showNextHint}
           disabled={hintsRevealed >= exercise.hints.length}
-          className="dn-focus inline-flex min-h-[44px] items-center gap-1.5 border border-edge-strong px-3.5 text-sm text-text-primary transition-colors hover:border-amber hover:bg-amber-tint hover:text-amber-ink disabled:cursor-not-allowed disabled:opacity-40"
+          className=" inline-flex min-h-[44px] items-center gap-1.5 border border-edge-strong px-3.5 text-sm text-text-primary transition-colors hover:border-amber hover:bg-amber-tint hover:text-amber-ink disabled:cursor-not-allowed disabled:opacity-40"
         >
           <Lightbulb className="h-4 w-4" aria-hidden="true" />
           提示 {hintsRevealed > 0 && `(${hintsRevealed}/${exercise.hints.length})`}
         </button>
         <button
           onClick={reset}
-          className="dn-focus ml-auto inline-flex min-h-[44px] items-center gap-1.5 border border-edge-strong px-3.5 text-sm text-text-secondary transition-colors hover:bg-surface-alt hover:text-text-primary"
+          className=" ml-auto inline-flex min-h-[44px] items-center gap-1.5 border border-edge-strong px-3.5 text-sm text-text-secondary transition-colors hover:bg-surface-alt hover:text-text-primary"
         >
           <RotateCcw className="h-4 w-4" aria-hidden="true" />
           重置
@@ -257,7 +263,8 @@ export default function CodeExercise({ exercise, onComplete }: CodeExerciseProps
               ))}
             </ul>
             <p className="mt-1 text-xs text-text-secondary">
-              这些判定来自在沙箱里真实运行页面：计算样式、点击后的 DOM 变化和连续点击行为，不匹配源码关键词。
+              这些判定来自在沙箱里真实运行页面：计算样式、点击后的 DOM
+              变化和连续点击行为，不匹配源码关键词。
             </p>
           </div>
         </div>
@@ -291,7 +298,7 @@ export default function CodeExercise({ exercise, onComplete }: CodeExerciseProps
             </span>
             <button
               onClick={() => setShowPreview(false)}
-              className="dn-focus inline-flex min-h-[44px] items-center px-3 text-xs text-text-secondary transition-colors hover:bg-surface hover:text-text-primary"
+              className=" inline-flex min-h-[44px] items-center px-3 text-xs text-text-secondary transition-colors hover:bg-surface hover:text-text-primary"
             >
               收起
             </button>

@@ -8,7 +8,7 @@ import { useHydrated } from '@/hooks/useHydrated';
  * 0 档用 DNDL 的 Divider，保证空和有是最容易分辨的一对。
  * 每个格子都有 title 文本（日期 + XP），颜色不是唯一的信息。
  */
-const COLORS = ['#E1E9E7', '#DEEEED', '#ACD4D2', '#82BFBB', '#59AAA5'];
+const COLORS = ['#e6dcc5', '#d9e5dc', '#aecabf', '#789f93', '#2f6f63'];
 const LEVEL_LABELS = ['无记录', '少量', '一些', '较多', '最多'];
 
 export default function Heatmap() {
@@ -17,7 +17,7 @@ export default function Heatmap() {
   const hydrated = useHydrated();
   const { data } = useHeatmap(hydrated);
 
-  const weeks: typeof data[] = [];
+  const weeks: (typeof data)[] = [];
   for (let i = 0; i < data.length; i += 7) {
     weeks.push(data.slice(i, i + 7));
   }
@@ -32,8 +32,9 @@ export default function Heatmap() {
     <section className="card p-5">
       <h3 className="font-display text-lg">学习热力图</h3>
       <p className="mt-1 text-xs text-text-secondary">
-        最近 52 周。有记录的 <span className="tabular-nums font-semibold text-text-primary">{activeDays}</span> 天，
-        合计 <span className="tabular-nums font-semibold text-text-primary">{totalXp}</span> XP。
+        最近 52 周。有记录的{' '}
+        <span className="tabular-nums font-semibold text-text-primary">{activeDays}</span> 天， 合计{' '}
+        <span className="tabular-nums font-semibold text-text-primary">{totalXp}</span> XP。
       </p>
 
       {!hydrated && <div className="mt-4 h-[118px]" aria-hidden="true" />}
@@ -50,7 +51,7 @@ export default function Heatmap() {
               x={0}
               y={i * (CELL + GAP) + CELL - 2}
               fontSize="8"
-              fill="var(--dn-text-secondary)"
+              fill="var(--sys-muted)"
               textAnchor="start"
             >
               {label}

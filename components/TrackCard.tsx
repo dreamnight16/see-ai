@@ -41,8 +41,8 @@ interface TrackCardProps {
 /**
  * 一条轨道 = 一块品牌实色色块。
  *
- * 文字全部用 --dn-text-on-color；层级靠字号和字重拉开，不靠降低不透明度，
- * 因为透明度会直接吃掉对比度。整块可点击，键盘焦点由 .dn-focus 提供。
+ * 文字全部用 --sys-on-primary；层级靠字号和字重拉开，不靠降低不透明度，
+ * 因为透明度会直接吃掉对比度。整块可点击，键盘焦点由 . 提供。
  */
 export default function TrackCard({ track, index, startLessonId }: TrackCardProps) {
   const trackLessons = lessons.filter((l) => l.track === track.id);
@@ -53,28 +53,18 @@ export default function TrackCard({ track, index, startLessonId }: TrackCardProp
   const projectCount = trackLessons.filter((l) => l.type === 'project').length;
 
   const body = (
-    <article
-      className={
-        'dn-interactive flex h-full flex-col p-5 sm:p-6 ' + visual.field
-      }
-    >
+    <article className={' flex h-full flex-col p-5 sm:p-6 ' + visual.field}>
       <div className="flex items-start justify-between gap-4">
-        <span className="see-kicker tabular-nums">
-          {String(index + 1).padStart(2, '0')}
-        </span>
+        <span className="see-kicker tabular-nums">{String(index + 1).padStart(2, '0')}</span>
         <Icon className="h-7 w-7 shrink-0" aria-hidden="true" />
       </div>
 
-      <h3 className="font-display mt-10 text-3xl leading-[1.1] sm:text-[2rem]">
-        {track.name}
-      </h3>
+      <h3 className="font-display mt-10 text-3xl leading-[1.1] sm:text-[2rem]">{track.name}</h3>
       <p className="mt-2.5 text-sm font-semibold">{track.tagline}</p>
       <p className="mt-3 text-[13px] leading-relaxed">{track.description}</p>
 
       <div className="mt-auto pt-6">
-        <p className="text-xs">
-          写给：{track.audience}
-        </p>
+        <p className="text-xs">写给：{track.audience}</p>
         <p className="mt-1.5 text-xs tabular-nums">
           {trackLessons.length} 节课 · 约 {minutes} 分钟
           {projectCount > 0 ? ` · ${projectCount} 个实战` : ''}
@@ -88,7 +78,7 @@ export default function TrackCard({ track, index, startLessonId }: TrackCardProp
   return (
     <Link
       href={'/lesson/' + first}
-      className="dn-focus block h-full"
+      className=" block h-full"
       aria-label={`进入「${track.name}」轨道`}
     >
       {body}
@@ -107,20 +97,14 @@ export function TrackRow({ track }: { track: Track }) {
     <li className="border-b border-edge last:border-b-0">
       <Link
         href={first ? '/lesson/' + first : '/'}
-        className="dn-focus group flex min-h-[64px] items-center gap-4 px-4 py-3 hover:bg-surface-alt"
+        className=" group flex min-h-[64px] items-center gap-4 px-4 py-3 hover:bg-surface-alt"
       >
-        <span
-          className={
-            'flex h-10 w-10 shrink-0 items-center justify-center ' + visual.field
-          }
-        >
+        <span className={'flex h-10 w-10 shrink-0 items-center justify-center ' + visual.field}>
           <Icon className="h-5 w-5" aria-hidden="true" />
         </span>
         <span className="min-w-0 flex-1">
           <span className="block truncate text-[15px] font-semibold">{track.name}</span>
-          <span className="mt-0.5 block truncate text-xs text-text-secondary">
-            {track.tagline}
-          </span>
+          <span className="mt-0.5 block truncate text-xs text-text-secondary">{track.tagline}</span>
         </span>
         <span className="hidden shrink-0 text-xs tabular-nums text-text-secondary sm:block">
           {trackLessons.length} 节

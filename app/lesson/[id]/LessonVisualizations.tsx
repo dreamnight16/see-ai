@@ -7,28 +7,29 @@ import BoxModelVisualizer from '@/components/visualizations/BoxModelVisualizer';
 import { Eye } from 'lucide-react';
 
 // Map lesson IDs to their relevant visualizations
-const VIZ_MAP: Record<string, { title: string; description: string; component: React.ReactNode }> = {
-  '1-3': {
-    title: 'Vibe Coding 是怎么工作的',
-    description: '点击播放，看懂整个流程',
-    component: <VibeCodingFlow />,
-  },
-  '2-1': {
-    title: 'AI 如何理解你的需求',
-    description: '看 AI 怎么把你的一句话变成完整代码',
-    component: <TokenStream />,
-  },
-  '3-1': {
-    title: '浏览器如何理解 HTML',
-    description: '代码怎么变成网页结构',
-    component: <DomTree />,
-  },
-  '6-1': {
-    title: '每个元素都是一个盒子',
-    description: '理解 CSS 盒模型，布局不再难',
-    component: <BoxModelVisualizer />,
-  },
-};
+const VIZ_MAP: Record<string, { title: string; description: string; component: React.ReactNode }> =
+  {
+    '1-3': {
+      title: 'Vibe Coding 是怎么工作的',
+      description: '点击播放，看懂整个流程',
+      component: <VibeCodingFlow />,
+    },
+    '2-1': {
+      title: 'AI 如何理解你的需求',
+      description: '看 AI 怎么把你的一句话变成完整代码',
+      component: <TokenStream />,
+    },
+    '3-1': {
+      title: '浏览器如何理解 HTML',
+      description: '代码怎么变成网页结构',
+      component: <DomTree />,
+    },
+    '6-1': {
+      title: '每个元素都是一个盒子',
+      description: '理解 CSS 盒模型，布局不再难',
+      component: <BoxModelVisualizer />,
+    },
+  };
 
 interface LessonVisualizationsProps {
   lessonId: string;

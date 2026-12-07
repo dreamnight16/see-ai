@@ -1,5 +1,5 @@
-import Link from "next/link";
-import { Compass, Home, BookOpen } from "lucide-react";
+import Link from 'next/link';
+import { Compass, Home, BookOpen } from 'lucide-react';
 
 export default function NotFound() {
   return (
@@ -18,21 +18,21 @@ export default function NotFound() {
         <section className="card flex flex-col justify-center gap-3 p-6 sm:p-8 lg:col-span-7">
           <Link
             href="/"
-            className="dn-focus dn-interactive inline-flex min-h-[52px] items-center gap-2 bg-teal px-6 text-sm font-semibold text-on-color"
+            className=" inline-flex min-h-[52px] items-center gap-2 bg-teal px-6 text-sm font-semibold text-on-color"
           >
             <Home className="h-4 w-4" aria-hidden="true" />
             回课程表
           </Link>
           <Link
             href="/start"
-            className="dn-focus inline-flex min-h-[52px] items-center gap-2 border border-edge-strong px-6 text-sm font-semibold text-text-primary hover:bg-surface-alt"
+            className=" inline-flex min-h-[52px] items-center gap-2 border border-edge-strong px-6 text-sm font-semibold text-text-primary hover:bg-surface-alt"
           >
             <Compass className="h-4 w-4" aria-hidden="true" />
             我该从哪开始
           </Link>
           <Link
             href="/lesson/ai-1-1"
-            className="dn-focus inline-flex min-h-[52px] items-center gap-2 border border-edge-strong px-6 text-sm font-semibold text-text-primary hover:bg-surface-alt"
+            className=" inline-flex min-h-[52px] items-center gap-2 border border-edge-strong px-6 text-sm font-semibold text-text-primary hover:bg-surface-alt"
           >
             <BookOpen className="h-4 w-4" aria-hidden="true" />
             从第一课开始

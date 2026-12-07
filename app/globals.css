@@ -1,202 +1,161 @@
+@layer dndl;
 @import "tailwindcss";
 
-/* ═══════════════════════════════════════════════════════════════════════════
-   见 AI · DNDL 消费层
+/* 见 AI · DNDL 2.0 消费层
+   dndl.css / dndl.js 逐字节取自 dreamnight-design（版本见 public/vendor/dndl/VERSION）。
+   本文件只做产品角色覆盖与构图类，不复制、不改写品牌 token 数值。 */
 
-   品牌数值一律来自 public/vendor/dndl/（tokens.css → materials.css → motion.css，
-   由 app/layout.tsx 以 <link> 按序加载，逐字节未改动）。本文件只做三件事：
+:root[data-product="seeai"] {
+  --sys-bg: #f2ebdc;
+  --sys-surface: #fff9ec;
+  --sys-surface-2: #e6dcc5;
+  --sys-ink: #191a16;
+  --sys-muted: #5b6156;
+  --sys-line: rgba(25, 26, 22, 0.24);
+  --sys-line-strong: rgba(25, 26, 22, 0.6);
+  --sys-primary: #2b665a;
+  --sys-on-primary: #fff9ec;
+  --sys-secondary: #b8465c;
+  --sys-success: #2c6b4f;
+  --sys-warning: #8a6418;
+  --sys-danger: #a93a4e;
+  --sys-content-1: #2c567f;
+  --sys-content-2: #9e3f52;
+  --sys-content-3: #2e6b51;
+  --sys-content-4: #7d5c12;
+  --sys-content-5: #5a478c;
+  --sys-focus: #1e4fa3;
+  --x-procedural: 0;
 
-   1. 把 DNDL 的语义 token 映射到产品既有的工具类名（accent / success / …），
-      让全站组件不需要硬编码品牌色、字体、曲线与材质值。
-   2. 定义产品本地的「可读性派生墨色」（--see-*-ink）：品牌原色在浅色底上
-      做普通字号文字时对比度不足（teal 在白底只有 2.7:1），因此按 DNDL 处理
-      --dn-text-secondary 的同一思路派生出可读值。**品牌色板本身没有被修改。**
-   3. 产品本地的间距、断点与版心变量（--see-*），这些不是品牌 token。
-
-   几何：默认直角。所有圆角一律取 --dn-radius (0)。
-   ═══════════════════════════════════════════════════════════════════════════ */
-
-:root {
-  /* ── 可读性派生墨色 ──────────────────────────────────────────────────────
-     仅在 canvas(#F9FBFA) / surface(#FFFFFF) / 同色 20% 淡底上使用；
-     三处实测对比度均 ≥ 4.5:1。品牌实色色块上请改用 --dn-text-on-color。 */
-  --see-teal-ink: #34726E;    /* 5.35 / 5.56 / 4.65 */
-  --see-cyan-ink: #267194;    /* 5.22 / 5.42 / 4.66 */
-  --see-emerald-ink: #3E7456; /* 5.27 / 5.47 / 4.63 */
-  --see-violet-ink: #714BB4;  /* 6.00 / 6.24 / 5.17 */
-  --see-amber-ink: #8B631E;   /* 5.18 / 5.38 / 4.67 */
-  --see-orange-ink: #AD4A27;  /* 5.34 / 5.55 / 4.65 */
-  --see-steel-ink: #506C7C;   /* 5.35 / 5.56 / 4.63 */
-  --see-crimson-ink: #AF415A; /* 5.42 / 5.64 / 4.65 */
-
-  /* ── 品牌实色的浅色底 ────────────────────────────────────────────────────
-     只用于大面积低对比区块，其上文字一律用 --dn-text-primary。
-     不得用它们承载彩色小字——那正是 --see-*-ink 的职责。 */
-  --see-teal-tint: color-mix(in srgb, var(--dn-teal) 14%, var(--dn-surface));
-  --see-cyan-tint: color-mix(in srgb, var(--dn-cyan) 14%, var(--dn-surface));
-  --see-emerald-tint: color-mix(in srgb, var(--dn-emerald) 14%, var(--dn-surface));
-  --see-violet-tint: color-mix(in srgb, var(--dn-violet) 14%, var(--dn-surface));
-  --see-amber-tint: color-mix(in srgb, var(--dn-amber) 14%, var(--dn-surface));
-  --see-orange-tint: color-mix(in srgb, var(--dn-orange) 14%, var(--dn-surface));
-  --see-steel-tint: color-mix(in srgb, var(--dn-steel) 14%, var(--dn-surface));
-  --see-crimson-tint: color-mix(in srgb, var(--dn-crimson) 14%, var(--dn-surface));
-
-  /* 代码实色块：深色 Ink 底 + --dn-text-on-ink 文字 */
-  --see-code-bg: var(--dn-ink-primary);
-  --see-code-text: #E8F1EF;
-
-  /* ── 字体 ────────────────────────────────────────────────────────────────
-     DNDL 字体栈优先；自托管的 Noto 只作为回退链中的一环保留，
-     避免中文设备缺字体时掉到无衬线通用族。不联网下载字体。 */
-  --see-font: "Segoe UI", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei",
-    var(--font-noto-sans-sc), "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
-  --see-font-display: "Segoe UI Light", "Segoe UI", "PingFang SC", "HarmonyOS Sans SC",
-    var(--font-noto-sans-sc), "Noto Sans SC", sans-serif;
-  --see-font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace,
-    "Cascadia Code", Consolas, monospace;
-
-  /* ── 产品本地版式变量（不是品牌 token） ──────────────────────────────── */
-  --see-shell: 1120px;
-  --see-gutter: clamp(1rem, 4vw, 2.5rem);
-  --see-section: clamp(3rem, 6vw, 5.5rem);
-  --see-hairline: 1px;
-  --see-header-h: 64px;
+  --see-shell: 1180px;
+  --see-gutter: clamp(1.1rem, 4vw, 3.2rem);
+  --see-section: clamp(3.4rem, 8vw, 7rem);
+  --see-header-h: 62px;
+  --see-paper: var(--sys-bg);
+  --see-rule: 1.5px solid var(--sys-line-strong);
+  --see-elev: 6px 6px 0 var(--sys-ink);
 }
 
 @theme inline {
-  /* 品牌八色：直接引用 DNDL 原始值，不复制十六进制 */
-  --color-teal: var(--dn-teal);
-  --color-cyan: var(--dn-cyan);
-  --color-emerald: var(--dn-emerald);
-  --color-violet: var(--dn-violet);
-  --color-amber: var(--dn-amber);
-  --color-orange: var(--dn-orange);
-  --color-steel: var(--dn-steel);
-  --color-crimson: var(--dn-crimson);
+  --color-teal: var(--sys-primary);
+  --color-cyan: var(--sys-content-1);
+  --color-emerald: var(--sys-content-3);
+  --color-violet: var(--sys-content-5);
+  --color-amber: var(--sys-content-4);
+  --color-orange: var(--sys-content-2);
+  --color-steel: #4f5c55;
+  --color-crimson: var(--sys-danger);
 
-  --color-teal-tint: var(--see-teal-tint);
-  --color-cyan-tint: var(--see-cyan-tint);
-  --color-emerald-tint: var(--see-emerald-tint);
-  --color-violet-tint: var(--see-violet-tint);
-  --color-amber-tint: var(--see-amber-tint);
-  --color-orange-tint: var(--see-orange-tint);
-  --color-steel-tint: var(--see-steel-tint);
-  --color-crimson-tint: var(--see-crimson-tint);
+  --color-teal-tint: color-mix(in srgb, var(--sys-primary) 14%, var(--sys-surface));
+  --color-cyan-tint: color-mix(in srgb, var(--sys-content-1) 13%, var(--sys-surface));
+  --color-emerald-tint: color-mix(in srgb, var(--sys-content-3) 13%, var(--sys-surface));
+  --color-violet-tint: color-mix(in srgb, var(--sys-content-5) 12%, var(--sys-surface));
+  --color-amber-tint: color-mix(in srgb, var(--sys-content-4) 14%, var(--sys-surface));
+  --color-orange-tint: color-mix(in srgb, var(--sys-content-2) 12%, var(--sys-surface));
+  --color-steel-tint: color-mix(in srgb, #4f5c55 12%, var(--sys-surface));
+  --color-crimson-tint: color-mix(in srgb, var(--sys-danger) 12%, var(--sys-surface));
 
-  --color-teal-ink: var(--see-teal-ink);
-  --color-cyan-ink: var(--see-cyan-ink);
-  --color-emerald-ink: var(--see-emerald-ink);
-  --color-violet-ink: var(--see-violet-ink);
-  --color-amber-ink: var(--see-amber-ink);
-  --color-orange-ink: var(--see-orange-ink);
-  --color-steel-ink: var(--see-steel-ink);
-  --color-crimson-ink: var(--see-crimson-ink);
+  --color-teal-ink: var(--sys-primary);
+  --color-cyan-ink: var(--sys-content-1);
+  --color-emerald-ink: var(--sys-content-3);
+  --color-violet-ink: var(--sys-content-5);
+  --color-amber-ink: var(--sys-content-4);
+  --color-orange-ink: var(--sys-content-2);
+  --color-steel-ink: #414d47;
+  --color-crimson-ink: var(--sys-danger);
 
-  /* 语义别名：源码里既有的 accent / success / warning / info 保持不变，
-     指向 DNDL 品牌色。这样全部组件自动继承品牌色板。 */
-  --color-accent: var(--dn-teal);
-  --color-accent-soft: var(--see-teal-tint);
-  --color-accent-ink: var(--see-teal-ink);
-  --color-success: var(--dn-emerald);
-  --color-success-soft: var(--see-emerald-tint);
-  --color-success-ink: var(--see-emerald-ink);
-  --color-warning: var(--dn-amber);
-  --color-warning-soft: var(--see-amber-tint);
-  --color-warning-ink: var(--see-amber-ink);
-  --color-info: var(--dn-cyan);
-  --color-info-soft: var(--see-cyan-tint);
-  --color-info-ink: var(--see-cyan-ink);
+  --color-accent: var(--sys-primary);
+  --color-accent-soft: var(--color-teal-tint);
+  --color-accent-ink: var(--sys-primary);
+  --color-success: var(--sys-success);
+  --color-success-soft: var(--color-emerald-tint);
+  --color-success-ink: var(--sys-success);
+  --color-warning: var(--sys-warning);
+  --color-warning-soft: var(--color-amber-tint);
+  --color-warning-ink: var(--sys-warning);
+  --color-info: var(--sys-content-1);
+  --color-info-soft: var(--color-cyan-tint);
+  --color-info-ink: var(--sys-content-1);
 
-  /* 底与文字 */
-  --color-canvas: var(--dn-canvas);
-  --color-surface: var(--dn-surface);
-  --color-surface-alt: var(--see-steel-tint);
-  --color-surface-raised: var(--dn-divider);
-  --color-edge: var(--dn-divider);
-  --color-edge-strong: var(--dn-control-border);
-  --color-on-color: var(--dn-text-on-color);
-  --color-on-ink: var(--dn-text-on-ink);
-  --color-code: var(--see-code-bg);
+  --color-primary: var(--sys-primary);
+  --color-secondary: var(--sys-secondary);
+  --color-ink: var(--sys-ink);
+  --color-canvas: var(--sys-bg);
+  --color-surface: var(--sys-surface);
+  --color-surface-alt: var(--sys-surface-2);
+  --color-surface-raised: var(--sys-surface-2);
+  --color-edge: var(--sys-line);
+  --color-edge-strong: var(--sys-line-strong);
+  --color-on-color: var(--sys-on-primary);
+  --color-on-ink: var(--sys-on-primary);
+  --color-code: #141712;
 
-  --color-text-primary: var(--dn-text-primary);
-  --color-text-secondary: var(--dn-text-secondary);
-  --color-text-tertiary: var(--dn-text-secondary);
-  /* muted / faint 都解析到语义次要正文色：原始 --dn-ink-muted 在浅色底
-     只有 3.10:1，不得用于普通小字。层级改由字号与字重表达。 */
-  --color-muted: var(--dn-text-secondary);
-  --color-faint: var(--dn-text-secondary);
+  --color-text-primary: var(--sys-ink);
+  --color-text-secondary: var(--sys-muted);
+  --color-text-tertiary: var(--sys-muted);
+  --color-muted: var(--sys-muted);
+  --color-faint: var(--sys-muted);
 
-  /* 字体 */
-  --font-sans: var(--see-font);
-  --font-display: var(--see-font-display);
-  --font-mono: var(--see-font-mono);
-  --font-serif: var(--see-font-display);
+  --font-sans: var(--type-body);
+  --font-display: var(--type-jp);
+  --font-mono: var(--type-mono);
+  --font-serif: var(--type-jp);
 
-  /* 直角。rounded-full 保留给头像、状态点这类确有功能需要的圆形。 */
-  --radius-xs: var(--dn-radius);
-  --radius-sm: var(--dn-radius);
-  --radius-md: var(--dn-radius);
-  --radius-lg: var(--dn-radius);
-  --radius-xl: var(--dn-radius);
-  --radius-2xl: var(--dn-radius);
-  --radius-3xl: var(--dn-radius);
-  --radius-4xl: var(--dn-radius);
+  --radius-xs: var(--shape-1);
+  --radius-sm: var(--shape-2);
+  --radius-md: var(--shape-3);
+  --radius-lg: var(--shape-3);
+  --radius-xl: var(--shape-4);
+  --radius-2xl: var(--shape-4);
+  --radius-3xl: var(--shape-5);
+  --radius-4xl: var(--shape-5);
 
-  /* 阴影只解释层级；Level 0/1 无阴影。 */
-  --shadow-sm: var(--dn-shadow-1);
-  --shadow-md: var(--dn-shadow-2);
-  --shadow-lg: var(--dn-shadow-3);
-  --shadow-xl: var(--dn-shadow-4);
-  --shadow-2xl: var(--dn-shadow-4);
+  --shadow-sm: 2px 2px 0 var(--sys-ink);
+  --shadow-md: 4px 4px 0 var(--sys-ink);
+  --shadow-lg: 7px 7px 0 var(--sys-ink);
+  --shadow-xl: 10px 10px 0 var(--sys-ink);
+  --shadow-2xl: 12px 12px 0 var(--sys-ink);
 
-  /* 字号与字距：沿用 DNDL 的排版尺度 */
-  --text-hero: var(--dn-size-display);
-  --tracking-kicker: var(--dn-tracking-kicker);
+  --text-hero: var(--text-display);
 }
 
 @layer base {
   html {
-    font-family: var(--see-font);
+    background: var(--sys-bg);
     color-scheme: light;
     -webkit-text-size-adjust: 100%;
   }
 
   body {
-    background: var(--dn-canvas);
-    color: var(--dn-text-primary);
-    font-size: var(--dn-size-body);
-    line-height: var(--dn-leading-body);
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    background: var(--sys-bg);
+    color: var(--sys-ink);
+    font-family: var(--type-body);
+    font-size: var(--text-body);
+    line-height: 1.7;
   }
 
-  /* Tailwind v4 的 preflight 不再给 button 设 cursor:pointer，
-     导致按钮（如「直接回答 / 引导思考」的切换）看着不像能点。
-     在基础层补回来；disabled / aria-disabled 仍保持默认箭头。 */
+  h1, h2, h3, h4 {
+    font-family: var(--type-jp);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
   button:not(:disabled),
   [role='button']:not([aria-disabled='true']),
   summary {
     cursor: pointer;
   }
 
-  /* 焦点必须可见，且在实际背景上可辨识。 */
   :focus-visible {
-    outline: var(--dn-focus-width) solid var(--dn-focus);
-    outline-offset: var(--dn-focus-offset);
+    outline: 2.5px solid var(--sys-focus);
+    outline-offset: 3px;
   }
 
   ::selection {
-    background: var(--see-teal-tint);
-    color: var(--dn-text-primary);
+    background: color-mix(in srgb, var(--sys-primary) 24%, var(--sys-surface));
+    color: var(--sys-ink);
   }
-
-  ::-webkit-scrollbar { width: 10px; height: 10px; }
-  ::-webkit-scrollbar-track { background: var(--dn-canvas); }
-  ::-webkit-scrollbar-thumb {
-    background: var(--dn-steel);
-    border: 2px solid var(--dn-canvas);
-  }
-  ::-webkit-scrollbar-thumb:hover { background: var(--dn-text-secondary); }
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -208,91 +167,254 @@
 }
 
 @layer components {
-  /* ── 表面：直角、无阴影。阴影留给真正表达层级的场景。 ── */
-  .card {
-    background: var(--dn-surface);
-    border: var(--see-hairline) solid var(--dn-divider);
-    border-radius: var(--dn-radius);
+  .see-main {
+    min-height: 100svh;
+    padding-top: var(--see-header-h);
   }
 
-  /* 深色实色块（代码、终端）：用 on-ink 文字色。 */
-  .see-code {
-    background: var(--see-code-bg);
-    color: var(--see-code-text);
-    border-radius: var(--dn-radius);
+  .see-wrap {
+    width: min(100% - var(--see-gutter) * 2, var(--see-shell));
+    margin-inline: auto;
   }
 
-  /* Kicker：英文大写小字，品牌排版的一部分。 */
+  .see-skip {
+    position: fixed;
+    left: 12px;
+    top: 10px;
+    z-index: 90;
+    transform: translateY(-160%);
+    background: var(--sys-ink);
+    color: var(--sys-surface);
+    padding: 12px 18px;
+    font-weight: 800;
+    border-radius: var(--shape-petal);
+    text-decoration: none;
+  }
+  .see-skip:focus-visible { transform: translateY(0); }
+
+  .see-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 60;
+    height: var(--see-header-h);
+    background: var(--sys-bg);
+    border-bottom: var(--see-rule);
+  }
+
+  .see-header-in {
+    width: min(100% - var(--see-gutter) * 1.4, var(--see-shell));
+    height: 100%;
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .see-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 44px;
+    padding-right: 16px;
+    border-right: var(--see-rule);
+    color: var(--sys-ink);
+    text-decoration: none;
+  }
+
+  .see-mark-glyph {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    background: var(--sys-ink);
+    color: var(--sys-surface);
+    font-family: var(--type-jp);
+    font-weight: 900;
+    font-size: 20px;
+    border-radius: var(--shape-cut);
+  }
+
+  .see-nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 10px;
+    color: var(--sys-muted);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+  }
+  .see-nav-link:hover { color: var(--sys-ink); }
+  .see-nav-link[aria-current='page'] {
+    color: var(--sys-ink);
+    border-bottom-color: var(--sys-primary);
+  }
+
+  .see-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 0 18px;
+    border: 1.5px solid var(--sys-ink);
+    border-radius: var(--shape-petal);
+    background: var(--sys-primary);
+    color: var(--sys-on-primary);
+    font-family: var(--type-ui);
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 4px 4px 0 var(--sys-ink);
+    transition: transform var(--motion-press), box-shadow var(--motion-press);
+  }
+  .see-action:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0 var(--sys-ink);
+  }
+  .see-action:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--sys-ink);
+  }
+
+  .see-action-ghost {
+    background: var(--sys-surface);
+    color: var(--sys-ink);
+  }
+
+  .see-card {
+    background: var(--sys-surface);
+    border: var(--see-rule);
+    border-radius: var(--shape-3);
+    box-shadow: 5px 5px 0 var(--sys-ink);
+  }
+
+  .see-panel {
+    background: var(--sys-surface);
+    border: var(--see-rule);
+    border-radius: var(--shape-5) var(--shape-5) var(--shape-3) var(--shape-3);
+  }
+
   .see-kicker {
-    font-size: var(--dn-size-kicker);
-    font-weight: var(--dn-weight-kicker);
-    letter-spacing: var(--dn-tracking-kicker);
+    font-family: var(--type-mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
+    color: var(--sys-muted);
   }
 
-  /* 表达性标题：DNDL 的 Display 是 300 字重。 */
-  .font-display {
-    font-family: var(--see-font-display);
-    font-weight: var(--dn-weight-display);
-    letter-spacing: -0.011em;
+  .see-rule {
+    border: 0;
+    border-top: var(--see-rule);
+    margin: 0;
   }
 
-  /* ── 课程正文 ─────────────────────────────────────────────────────────── */
+  .see-section-title {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    padding-bottom: 12px;
+    border-bottom: var(--see-rule);
+  }
+
+  .see-index {
+    font-family: var(--type-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--sys-primary);
+  }
+
+  .see-note {
+    color: var(--sys-muted);
+    font-size: 13px;
+    line-height: 1.75;
+  }
+
+  .see-chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 0 12px;
+    border: 1.5px solid var(--sys-line-strong);
+    border-radius: var(--shape-petal);
+    background: transparent;
+    color: var(--sys-ink);
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .card {
+    background: var(--sys-surface);
+    border: var(--see-rule);
+    border-radius: var(--shape-3);
+  }
+
+  .see-code {
+    background: #141712;
+    color: #f4efdf;
+    border-radius: var(--shape-2);
+  }
+
+  .see-footer-link {
+    color: #fff9ec;
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 249, 236, 0.42);
+    text-underline-offset: 3px;
+    min-height: 32px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .see-footer-link:hover { text-decoration-color: #fff9ec; }
+
+  .see-link {
+    color: var(--sys-primary);
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+  }
+  .see-link:hover { text-decoration-thickness: 2.5px; }
+
   .prose {
-    font-family: var(--see-font);
-    font-size: 1.0625rem;
-    line-height: 1.85;
-    color: var(--dn-text-primary);
+    font-family: var(--type-body);
+    font-size: 1.06rem;
+    line-height: 1.9;
+    color: var(--sys-ink);
     max-width: 68ch;
   }
-
   .prose h1, .prose h2, .prose h3, .prose h4 {
-    font-family: var(--see-font-display);
-    font-weight: var(--dn-weight-display);
-    letter-spacing: -0.011em;
-    color: var(--dn-text-primary);
+    font-family: var(--type-jp);
+    font-weight: 900;
+    color: var(--sys-ink);
   }
-
   .prose h2 {
     margin-top: 2.4em;
     margin-bottom: 0.7em;
-    font-size: var(--dn-size-h2);
+    font-size: clamp(1.45rem, 3vw, 1.9rem);
     line-height: 1.25;
-    padding-top: 0.6em;
-    border-top: var(--see-hairline) solid var(--dn-divider);
+    padding-top: 0.7em;
+    border-top: var(--see-rule);
   }
-
   .prose h3 {
     margin-top: 1.8em;
     margin-bottom: 0.5em;
-    font-size: 1.25rem;
-    line-height: 1.35;
+    font-size: 1.26rem;
+    line-height: 1.4;
   }
-
   .prose h4 {
     margin-top: 1.5em;
     margin-bottom: 0.4em;
-    font-size: 1.0625rem;
-    font-weight: 600;
-    font-family: var(--see-font);
+    font-size: 1.06rem;
+    font-weight: 800;
   }
-
   .prose p { margin-bottom: 1.3em; }
-
-  /* Tailwind 的 preflight 把 ul/ol 的 list-style 和缩进清零了，
-     课程正文里大量用到分点列表，必须在这里补回来。 */
-  .prose ul, .prose ol {
-    margin: 0 0 1.3em;
-    padding-left: 1.4em;
-  }
+  .prose ul, .prose ol { margin: 0 0 1.3em; padding-left: 1.4em; }
   .prose ul { list-style: square; }
   .prose ol { list-style: decimal; }
   .prose li { margin-bottom: 0.45em; padding-left: 0.25em; }
-  .prose li::marker { color: var(--dn-teal); font-weight: 600; }
+  .prose li::marker { color: var(--sys-primary); font-weight: 800; }
   .prose li > ul, .prose li > ol { margin-top: 0.45em; margin-bottom: 0; }
-
-  /* 课程里有 20 篇用 Markdown 表格做对比。
-     宽度用 max-content + min-width:100%，窄表格铺满、宽表格在手机上横向滚动。 */
   .prose table {
     display: block;
     width: max-content;
@@ -301,112 +423,77 @@
     overflow-x: auto;
     border-collapse: collapse;
     margin: 0 0 1.6em;
-    font-size: 0.9375rem;
+    font-size: 0.94rem;
     line-height: 1.6;
   }
-  .prose thead { background: var(--dn-divider); color: var(--dn-text-primary); }
+  .prose thead { background: var(--sys-surface-2); color: var(--sys-ink); }
   .prose th, .prose td {
-    border: var(--see-hairline) solid var(--dn-divider);
-    padding: 0.6em 0.9em;
+    border: 1.5px solid var(--sys-line);
+    padding: 0.62em 0.9em;
     text-align: left;
     vertical-align: top;
   }
-  .prose th { font-weight: 600; white-space: nowrap; }
-
-  .prose hr {
-    border: 0;
-    border-top: var(--see-hairline) solid var(--dn-divider);
-    margin: 2.4em 0;
-  }
-
+  .prose th { font-weight: 800; white-space: nowrap; }
+  .prose hr { border: 0; border-top: var(--see-rule); margin: 2.4em 0; }
   .prose code {
-    font-family: var(--see-font-mono);
-    font-size: 0.875em;
+    font-family: var(--type-mono);
+    font-size: 0.86em;
     padding: 0.12em 0.36em;
-    border-radius: var(--dn-radius);
-    background: var(--dn-divider);
-    color: var(--dn-text-primary);
+    border-radius: var(--shape-1);
+    background: var(--sys-surface-2);
+    color: var(--sys-ink);
   }
-
   .prose pre {
-    border-radius: var(--dn-radius);
-    border: var(--see-hairline) solid var(--dn-ink-primary);
-    background: var(--see-code-bg);
-    color: var(--see-code-text);
+    border-radius: var(--shape-2);
+    border: 1.5px solid var(--sys-ink);
+    background: #141712;
+    color: #f4efdf;
     padding: 1.1em 1.2em;
     overflow-x: auto;
     margin-bottom: 1.6em;
+    box-shadow: 4px 4px 0 var(--sys-primary);
   }
   .prose pre code {
     background: none;
     color: inherit;
     padding: 0;
-    font-size: 0.8125rem;
+    font-size: 0.82rem;
     line-height: 1.7;
   }
-
-  /* 引用块承担「这一节要记住的话」，做成品牌色块而非装饰边框。 */
   .prose blockquote {
     margin: 0 0 1.6em;
     padding: 1.1em 1.3em;
-    background: var(--dn-teal);
-    color: var(--dn-text-on-color);
-    border: 0;
-    border-left: 6px solid var(--dn-ink-primary);
+    background: var(--sys-primary);
+    color: var(--sys-on-primary);
+    border: 1.5px solid var(--sys-ink);
+    border-radius: var(--shape-2);
+    box-shadow: 4px 4px 0 var(--sys-ink);
     font-style: normal;
   }
   .prose blockquote p:last-child { margin-bottom: 0; }
   .prose blockquote strong { color: inherit; }
-
-  .prose strong { color: var(--dn-text-primary); font-weight: 600; }
-
-  /* 链接必须有非颜色提示：下划线。 */
+  .prose strong { color: var(--sys-ink); font-weight: 800; }
   .prose a {
-    color: var(--see-teal-ink);
+    color: var(--sys-primary);
     text-decoration: underline;
-    text-decoration-thickness: 1px;
+    text-decoration-thickness: 1.5px;
     text-underline-offset: 3px;
   }
-  .prose a:hover { text-decoration-thickness: 2px; }
-
-  .prose img {
-    border-radius: var(--dn-radius);
-    border: var(--see-hairline) solid var(--dn-divider);
-  }
-
-  /* 独立的链接样式（非正文内），保留下划线以区分于普通文字 */
-  .see-link {
-    color: var(--see-teal-ink);
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
-  }
-  .see-link:hover { text-decoration-thickness: 2px; }
+  .prose a:hover { text-decoration-thickness: 2.5px; }
+  .prose img { border-radius: var(--shape-2); border: var(--see-rule); }
 }
 
-/* ── 覆盖层：顶栏 ──────────────────────────────────────────────────────────
-   materials.css 是未分层的第三方样式表，其 .dn-acrylic 优先级高于 Tailwind
-   的 utilities（分层样式一律输给未分层样式）。顶栏只需要一条下边框，
-   所以用更高的选择器优先级覆盖材质块的边框，其余（模糊、不透明回退、
-   强制颜色模式）继续由 DNDL 负责。 */
-.see-shell-header.dn-acrylic {
-  border: 0;
-  border-bottom: var(--see-hairline) solid var(--dn-divider);
-}
-
-@media (forced-colors: active) {
-  .see-shell-header.dn-acrylic {
-    border-bottom-color: CanvasText;
-  }
-}
-
-/* ── 覆盖层：右下角两个浮层 ────────────────────────────────────────────────
-   「安装应用」提示（fixed bottom-4，z-50）和课程目录按钮（fixed bottom-5
-   right-5，z-30）都在右下角。390×844 实测：提示占 x16–374 / y742–828，
-   按钮占 x314–370 / y768–824，按钮被整块盖住，点下去只会关掉提示。
-   PWAPrompt 把"提示占了多高"写进 --see-bottom-banner，按钮按它抬上去；
-   提示不在时变量为空，按钮仍在 bottom-5。未分层，才能压过 utilities 里的
-   bottom-5（分层样式一律输给未分层样式）。 */
 .see-lesson-fab {
   bottom: calc(1.25rem + var(--see-bottom-banner, 0px));
+}
+
+@media (max-width: 980px) {
+  .see-header-in { width: calc(100% - 24px); gap: 8px; }
+}
+
+@media (max-width: 640px) {
+  [data-product="seeai"] {
+    --see-header-h: 56px;
+    --see-gutter: 1.05rem;
+  }
 }

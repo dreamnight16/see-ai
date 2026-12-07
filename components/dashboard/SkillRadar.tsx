@@ -44,9 +44,8 @@ export default function SkillRadar() {
       { label: '概念理解', value: calcScore(conceptLessons) },
       {
         label: '动手实践',
-        value: completedIds.length > 0
-          ? Math.round((completedIds.length / lessons.length) * 100)
-          : 0,
+        value:
+          completedIds.length > 0 ? Math.round((completedIds.length / lessons.length) * 100) : 0,
       },
     ];
   }, [hydrated]);
@@ -72,9 +71,7 @@ export default function SkillRadar() {
   return (
     <section className="card p-5">
       <h3 className="font-display text-lg">能力雷达</h3>
-      <p className="mt-1 text-xs text-text-secondary">
-        按课程标签统计的完成比例，不是能力测评。
-      </p>
+      <p className="mt-1 text-xs text-text-secondary">按课程标签统计的完成比例，不是能力测评。</p>
 
       <div className="mt-4 flex justify-center">
         <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden="true">
@@ -83,7 +80,7 @@ export default function SkillRadar() {
               key={scale}
               points={polygonPoints(skills.map(() => scale * 100))}
               fill="none"
-              stroke="var(--dn-divider)"
+              stroke="var(--sys-line)"
               strokeWidth="1"
             />
           ))}
@@ -98,7 +95,7 @@ export default function SkillRadar() {
                 y1={cy}
                 x2={x}
                 y2={y}
-                stroke="var(--dn-divider)"
+                stroke="var(--sys-line)"
                 strokeWidth="1"
               />
             );
@@ -106,9 +103,9 @@ export default function SkillRadar() {
 
           <polygon
             points={polygonPoints(skills.map((s) => s.value))}
-            fill="var(--dn-teal)"
+            fill="var(--sys-primary)"
             fillOpacity="0.22"
-            stroke="var(--dn-teal)"
+            stroke="var(--sys-primary)"
             strokeWidth="2"
           />
 
@@ -125,7 +122,7 @@ export default function SkillRadar() {
                 dominantBaseline="middle"
                 fontSize="10"
                 fontWeight="600"
-                fill="var(--dn-text-primary)"
+                fill="var(--sys-ink)"
               >
                 {skill.label}
               </text>
@@ -144,9 +141,7 @@ export default function SkillRadar() {
             <span className="h-2 w-24 bg-surface-raised" aria-hidden="true">
               <span className="block h-full bg-teal" style={{ width: skill.value + '%' }} />
             </span>
-            <span className="w-10 text-right tabular-nums text-text-secondary">
-              {skill.value}%
-            </span>
+            <span className="w-10 text-right tabular-nums text-text-secondary">{skill.value}%</span>
           </li>
         ))}
       </ul>

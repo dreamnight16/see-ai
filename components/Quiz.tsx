@@ -1,9 +1,9 @@
-"use client";
+'use client';
 
-import { useState } from "react";
-import { getQuizById } from "@/lib/quiz-data";
-import { saveQuizResult } from "@/lib/progress";
-import { CheckCircle2, XCircle, AlertCircle, RefreshCw, Trophy, BookOpen } from "lucide-react";
+import { useState } from 'react';
+import { getQuizById } from '@/lib/quiz-data';
+import { saveQuizResult } from '@/lib/progress';
+import { CheckCircle2, XCircle, AlertCircle, RefreshCw, Trophy, BookOpen } from 'lucide-react';
 
 /**
  * 章节测验。
@@ -51,7 +51,7 @@ export default function Quiz({ quizId }: { quizId: string }) {
     } else {
       setShowResult(true);
       const score = Math.round(
-        (answers.filter((a, i) => a === quiz!.questions[i].correctIndex).length / total) * 100
+        (answers.filter((a, i) => a === quiz!.questions[i].correctIndex).length / total) * 100,
       );
       saveQuizResult(quiz!.lessonId, score);
     }
@@ -70,7 +70,7 @@ export default function Quiz({ quizId }: { quizId: string }) {
     const passed = score >= quiz.passingScore;
 
     return (
-      <div className={(passed ? "bg-emerald" : "bg-amber") + " p-6 text-on-color sm:p-8"}>
+      <div className={(passed ? 'bg-emerald' : 'bg-amber') + ' p-6 text-on-color sm:p-8'}>
         <div className="flex items-center gap-3">
           {passed ? (
             <Trophy className="h-7 w-7" aria-hidden="true" />
@@ -78,7 +78,7 @@ export default function Quiz({ quizId }: { quizId: string }) {
             <BookOpen className="h-7 w-7" aria-hidden="true" />
           )}
           <h3 className="font-display text-2xl leading-none">
-            {passed ? "通过了" : "还没到通过线"}
+            {passed ? '通过了' : '还没到通过线'}
           </h3>
         </div>
 
@@ -92,14 +92,14 @@ export default function Quiz({ quizId }: { quizId: string }) {
         </p>
         <p className="mt-2 max-w-[46ch] text-sm leading-relaxed">
           {passed
-            ? "这一节的知识点你已经能用了。去把课上那件事真做一遍，比再刷一遍题有用。"
-            : "回正文里对一下刚才答错的那几处，再试一次。分数只记在你自己的浏览器里。"}
+            ? '这一节的知识点你已经能用了。去把课上那件事真做一遍，比再刷一遍题有用。'
+            : '回正文里对一下刚才答错的那几处，再试一次。分数只记在你自己的浏览器里。'}
         </p>
 
         <button
           type="button"
           onClick={handleRetry}
-          className="dn-focus dn-interactive mt-6 inline-flex min-h-[48px] items-center gap-2 bg-[var(--dn-ink-primary)] px-5 text-sm font-semibold text-on-ink"
+          className=" mt-6 inline-flex min-h-[48px] items-center gap-2 bg-[var(--sys-ink)] px-5 text-sm font-semibold text-on-ink"
         >
           <RefreshCw className="h-4 w-4" aria-hidden="true" /> 重新测验
         </button>
@@ -122,8 +122,8 @@ export default function Quiz({ quizId }: { quizId: string }) {
           <span
             key={i}
             className={
-              "h-1.5 flex-1 " +
-              (i === current ? "bg-teal" : revealed.has(i) ? "bg-steel" : "bg-surface-raised")
+              'h-1.5 flex-1 ' +
+              (i === current ? 'bg-teal' : revealed.has(i) ? 'bg-steel' : 'bg-surface-raised')
             }
           />
         ))}
@@ -136,13 +136,13 @@ export default function Quiz({ quizId }: { quizId: string }) {
           const isAnswerKey = idx === question.correctIndex;
           const isPicked = idx === selectedAnswer;
 
-          let rowClass = "border-edge-strong bg-surface hover:bg-surface-alt";
+          let rowClass = 'border-edge-strong bg-surface hover:bg-surface-alt';
           if (isRevealed) {
-            if (isAnswerKey) rowClass = "border-emerald bg-emerald-tint";
-            else if (isPicked) rowClass = "border-crimson bg-crimson-tint";
-            else rowClass = "border-edge bg-surface opacity-60";
+            if (isAnswerKey) rowClass = 'border-emerald bg-emerald-tint';
+            else if (isPicked) rowClass = 'border-crimson bg-crimson-tint';
+            else rowClass = 'border-edge bg-surface opacity-60';
           } else if (isPicked) {
-            rowClass = "border-teal bg-teal-tint";
+            rowClass = 'border-teal bg-teal-tint';
           }
 
           return (
@@ -153,20 +153,20 @@ export default function Quiz({ quizId }: { quizId: string }) {
                 disabled={isRevealed}
                 aria-pressed={isPicked}
                 className={
-                  "dn-focus flex min-h-[56px] w-full items-center gap-3.5 border px-4 py-3 text-left text-sm transition-colors disabled:cursor-default " +
+                  ' flex min-h-[56px] w-full items-center gap-3.5 border px-4 py-3 text-left text-sm transition-colors disabled:cursor-default ' +
                   rowClass
                 }
               >
                 <span
                   className={
-                    "flex h-7 w-7 shrink-0 items-center justify-center font-mono text-xs font-semibold " +
+                    'flex h-7 w-7 shrink-0 items-center justify-center font-mono text-xs font-semibold ' +
                     (isRevealed && isAnswerKey
-                      ? "bg-emerald text-on-color"
+                      ? 'bg-emerald text-on-color'
                       : isRevealed && isPicked
-                        ? "bg-crimson text-on-color"
+                        ? 'bg-crimson text-on-color'
                         : isPicked
-                          ? "bg-teal text-on-color"
-                          : "bg-surface-raised text-text-primary")
+                          ? 'bg-teal text-on-color'
+                          : 'bg-surface-raised text-text-primary')
                   }
                   aria-hidden="true"
                 >
@@ -175,13 +175,20 @@ export default function Quiz({ quizId }: { quizId: string }) {
                 <span className="flex-1">{opt}</span>
                 {isRevealed && isAnswerKey && (
                   <>
-                    <span className="shrink-0 text-xs font-semibold text-emerald-ink">正确答案</span>
-                    <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-ink" aria-hidden="true" />
+                    <span className="shrink-0 text-xs font-semibold text-emerald-ink">
+                      正确答案
+                    </span>
+                    <CheckCircle2
+                      className="h-5 w-5 shrink-0 text-emerald-ink"
+                      aria-hidden="true"
+                    />
                   </>
                 )}
                 {isRevealed && isPicked && !isAnswerKey && (
                   <>
-                    <span className="shrink-0 text-xs font-semibold text-crimson-ink">你的选择</span>
+                    <span className="shrink-0 text-xs font-semibold text-crimson-ink">
+                      你的选择
+                    </span>
                     <XCircle className="h-5 w-5 shrink-0 text-crimson-ink" aria-hidden="true" />
                   </>
                 )}
@@ -194,13 +201,11 @@ export default function Quiz({ quizId }: { quizId: string }) {
       {isRevealed && (
         <div
           className={
-            "mt-4 border-l-4 p-4 text-sm leading-relaxed " +
-            (isCorrect ? "border-emerald bg-emerald-tint" : "border-crimson bg-crimson-tint")
+            'mt-4 border-l-4 p-4 text-sm leading-relaxed ' +
+            (isCorrect ? 'border-emerald bg-emerald-tint' : 'border-crimson bg-crimson-tint')
           }
         >
-          <p className="font-semibold">
-            {isCorrect ? "✓ 回答正确" : "✗ 这题答错了"}
-          </p>
+          <p className="font-semibold">{isCorrect ? '✓ 回答正确' : '✗ 这题答错了'}</p>
           <p className="mt-1.5 text-text-primary">{question.explanation}</p>
         </div>
       )}
@@ -211,7 +216,7 @@ export default function Quiz({ quizId }: { quizId: string }) {
             type="button"
             onClick={handleConfirm}
             disabled={selectedAnswer === undefined}
-            className="dn-focus dn-interactive min-h-[48px] bg-teal px-6 text-sm font-semibold text-on-color disabled:cursor-not-allowed disabled:opacity-40"
+            className=" min-h-[48px] bg-teal px-6 text-sm font-semibold text-on-color disabled:cursor-not-allowed disabled:opacity-40"
           >
             确认答案
           </button>
@@ -219,9 +224,9 @@ export default function Quiz({ quizId }: { quizId: string }) {
           <button
             type="button"
             onClick={handleNext}
-            className="dn-focus dn-interactive min-h-[48px] bg-teal px-6 text-sm font-semibold text-on-color"
+            className=" min-h-[48px] bg-teal px-6 text-sm font-semibold text-on-color"
           >
-            {current < total - 1 ? "下一题" : "查看结果"}
+            {current < total - 1 ? '下一题' : '查看结果'}
           </button>
         )}
       </div>

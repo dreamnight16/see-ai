@@ -1,13 +1,13 @@
-"use client";
+'use client';
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Search, X, Lightbulb, TriangleAlert, ChevronLeft, ChevronRight } from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Search, X, Lightbulb, TriangleAlert, ChevronLeft, ChevronRight } from 'lucide-react';
 import {
   glossaryTerms,
   GLOSSARY_GROUPS,
   type GlossaryGroup,
   type GlossaryTerm,
-} from "@/lib/glossary";
+} from '@/lib/glossary';
 
 /**
  * 名词表。
@@ -19,8 +19,8 @@ import {
  * 打开时不清空底下的列表也不改变滚动位置（只锁 body 滚动）。
  */
 export default function GlossaryBrowser() {
-  const [group, setGroup] = useState<GlossaryGroup | "all">("all");
-  const [keyword, setKeyword] = useState("");
+  const [group, setGroup] = useState<GlossaryGroup | 'all'>('all');
+  const [keyword, setKeyword] = useState('');
   const [openTerm, setOpenTerm] = useState<GlossaryTerm | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -28,11 +28,11 @@ export default function GlossaryBrowser() {
   const list = useMemo(() => {
     const q = keyword.trim().toLowerCase();
     return glossaryTerms.filter((t) => {
-      if (group !== "all" && t.group !== group) return false;
+      if (group !== 'all' && t.group !== group) return false;
       if (!q) return true;
       return (
         t.term.toLowerCase().includes(q) ||
-        (t.en ?? "").toLowerCase().includes(q) ||
+        (t.en ?? '').toLowerCase().includes(q) ||
         t.plain.toLowerCase().includes(q)
       );
     });
@@ -44,7 +44,7 @@ export default function GlossaryBrowser() {
     setOpenTerm((current) => {
       // 焦点还给触发那一行；用 id 找，避免列表被筛掉后找不到
       if (current) {
-        const trigger = document.getElementById("glossary-term-" + termSlug(current.term));
+        const trigger = document.getElementById('glossary-term-' + termSlug(current.term));
         trigger?.focus();
       }
       return null;
@@ -64,29 +64,28 @@ export default function GlossaryBrowser() {
   useEffect(() => {
     if (!openTerm) return;
     function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
+      if (event.key === 'Escape') {
         event.preventDefault();
         close();
       }
     }
-    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener('keydown', onKeyDown);
     const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    document.body.style.overflow = 'hidden';
     closeButtonRef.current?.focus();
     return () => {
-      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener('keydown', onKeyDown);
       document.body.style.overflow = previousOverflow;
     };
   }, [openTerm, close]);
 
-  const groupName = (id: GlossaryGroup) =>
-    GLOSSARY_GROUPS.find((g) => g.id === id)?.name ?? id;
+  const groupName = (id: GlossaryGroup) => GLOSSARY_GROUPS.find((g) => g.id === id)?.name ?? id;
 
   const chip = (active: boolean) =>
-    "dn-focus inline-flex min-h-[44px] items-center border px-3.5 text-xs font-semibold transition-colors " +
+    'see-chip min-h-[44px] px-3.5 text-xs ' +
     (active
-      ? "border-teal bg-teal text-on-color"
-      : "border-edge-strong bg-surface text-text-primary hover:bg-surface-alt");
+      ? 'border-primary bg-primary text-on-color'
+      : 'bg-surface hover:bg-surface-alt');
 
   return (
     <div className="space-y-6">
@@ -105,14 +104,14 @@ export default function GlossaryBrowser() {
             value={keyword}
             onChange={(e) => setKeyword(e.target.value)}
             placeholder="搜一个你听到过但没听懂的名词，比如：token、幻觉、RAG"
-            className="min-h-[52px] w-full border border-edge-strong bg-surface pl-11 pr-14 text-sm text-text-primary outline-none placeholder:text-text-secondary focus:border-teal"
+            className="min-h-[52px] w-full border border-edge-strong bg-surface pl-11 pr-14 text-sm text-text-primary placeholder:text-text-secondary focus:border-primary"
           />
           {keyword && (
             <button
               type="button"
-              onClick={() => setKeyword("")}
+              onClick={() => setKeyword('')}
               aria-label="清空搜索"
-              className="dn-focus absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center text-text-secondary hover:text-text-primary"
+              className=" absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center text-text-secondary hover:text-text-primary"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -123,7 +122,12 @@ export default function GlossaryBrowser() {
       <div>
         <p className="see-kicker text-text-secondary">按分组筛</p>
         <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label="按分组筛选">
-          <button type="button" onClick={() => setGroup("all")} aria-pressed={group === "all"} className={chip(group === "all")}>
+          <button
+            type="button"
+            onClick={() => setGroup('all')}
+            aria-pressed={group === 'all'}
+            className={chip(group === 'all')}
+          >
             全部
           </button>
           {GLOSSARY_GROUPS.map((g) => (
@@ -141,7 +145,10 @@ export default function GlossaryBrowser() {
         </div>
       </div>
 
-      <p className="border-t border-edge pt-4 text-sm tabular-nums text-text-secondary" role="status">
+      <p
+        className="border-t border-edge pt-4 text-sm tabular-nums text-text-secondary"
+        role="status"
+      >
         共 {list.length} 个词。点开任意一个看解释。
       </p>
 
@@ -149,7 +156,8 @@ export default function GlossaryBrowser() {
         <div className="border border-edge bg-surface p-8 text-center">
           <p className="text-sm font-semibold">没找到这个词。</p>
           <p className="mx-auto mt-2 max-w-[46ch] text-xs leading-relaxed text-text-secondary">
-            它可能只是别人随口造的营销词。听不懂的术语，直接问 AI「用大白话解释一下，举个生活里的例子」就行。
+            它可能只是别人随口造的营销词。听不懂的术语，直接问
+            AI「用大白话解释一下，举个生活里的例子」就行。
           </p>
         </div>
       ) : (
@@ -157,10 +165,10 @@ export default function GlossaryBrowser() {
           {list.map((t) => (
             <li key={t.term} className="border-b border-edge">
               <button
-                id={"glossary-term-" + termSlug(t.term)}
+                id={'glossary-term-' + termSlug(t.term)}
                 type="button"
                 onClick={() => setOpenTerm(t)}
-                className="dn-focus flex min-h-[64px] w-full items-center gap-4 px-3 py-3 text-left hover:bg-surface-alt sm:px-4"
+                className=" flex min-h-[64px] w-full items-center gap-4 px-3 py-3 text-left hover:bg-surface-alt sm:px-4"
               >
                 <span className="min-w-0 flex-1">
                   <span className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
@@ -189,7 +197,7 @@ export default function GlossaryBrowser() {
             type="button"
             aria-label="关闭词条详情"
             onClick={close}
-            className="absolute inset-0 h-full w-full cursor-default bg-[var(--dn-overlay)]"
+            className="absolute inset-0 h-full w-full cursor-default bg-[rgba(25,26,22,0.55)]"
           />
           <div
             ref={panelRef}
@@ -197,19 +205,17 @@ export default function GlossaryBrowser() {
             aria-modal="true"
             aria-labelledby="glossary-detail-title"
             tabIndex={-1}
-            className="dn-elevation-4 absolute inset-y-0 right-0 flex w-full max-w-[520px] flex-col bg-surface outline-none"
+            className="shadow-[8px_8px_0_var(--sys-ink)] absolute inset-y-0 right-0 flex w-full max-w-[520px] flex-col bg-surface outline-none"
           >
             <div className="flex items-center justify-between gap-3 border-b border-edge px-4 py-3">
-              <span className="see-kicker text-text-secondary">
-                {groupName(openTerm.group)}
-              </span>
+              <span className="see-kicker text-text-secondary">{groupName(openTerm.group)}</span>
               <div className="flex items-center gap-1">
                 <button
                   type="button"
                   onClick={() => move(-1)}
                   disabled={openIndex <= 0}
                   aria-label="上一个词"
-                  className="dn-focus flex h-11 w-11 items-center justify-center border border-edge-strong text-text-primary disabled:opacity-30"
+                  className=" flex h-11 w-11 items-center justify-center border border-edge-strong text-text-primary disabled:opacity-30"
                 >
                   <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -218,7 +224,7 @@ export default function GlossaryBrowser() {
                   onClick={() => move(1)}
                   disabled={openIndex < 0 || openIndex >= list.length - 1}
                   aria-label="下一个词"
-                  className="dn-focus flex h-11 w-11 items-center justify-center border border-edge-strong text-text-primary disabled:opacity-30"
+                  className=" flex h-11 w-11 items-center justify-center border border-edge-strong text-text-primary disabled:opacity-30"
                 >
                   <ChevronRight className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -227,7 +233,7 @@ export default function GlossaryBrowser() {
                   type="button"
                   onClick={close}
                   aria-label="关闭词条详情"
-                  className="dn-focus ml-1 flex h-11 items-center gap-1.5 border border-edge-strong px-3 text-xs font-semibold"
+                  className=" ml-1 flex h-11 items-center gap-1.5 border border-edge-strong px-3 text-xs font-semibold"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                   关闭
@@ -280,5 +286,5 @@ export default function GlossaryBrowser() {
 
 /** DOM id 里不能直接用中文标点和空格，统一转成稳定 slug */
 function termSlug(term: string): string {
-  return term.replace(/[^a-zA-Z0-9\u4e00-\u9fa5]/g, "-");
+  return term.replace(/[^a-zA-Z0-9\u4e00-\u9fa5]/g, '-');
 }

@@ -44,7 +44,7 @@ export default function PWAPrompt({ onInstall, onDismiss }: PWAPromptProps) {
     <div className="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-md">
       <div
         ref={bannerRef}
-        className="dn-acrylic dn-elevation-3 dn-enter flex items-center gap-3 p-4"
+        className="bg-surface shadow-[6px_6px_0_var(--sys-ink)] flex items-center gap-3 p-4"
         onKeyDown={(event) => {
           // Escape 只在焦点位于浮层内部时生效，避免误关页面其它内容
           if (event.key === 'Escape') onDismiss();
@@ -65,7 +65,7 @@ export default function PWAPrompt({ onInstall, onDismiss }: PWAPromptProps) {
         <button
           type="button"
           onClick={onInstall}
-          className="dn-focus dn-interactive flex min-h-[44px] shrink-0 items-center bg-teal px-4 text-sm font-semibold text-on-color"
+          className=" flex min-h-[44px] shrink-0 items-center bg-teal px-4 text-sm font-semibold text-on-color"
         >
           安装
         </button>
@@ -73,7 +73,7 @@ export default function PWAPrompt({ onInstall, onDismiss }: PWAPromptProps) {
           type="button"
           onClick={onDismiss}
           aria-label="关闭安装提示"
-          className="dn-focus dn-interactive flex h-11 w-11 shrink-0 items-center justify-center border border-edge-strong text-text-primary hover:bg-surface-alt"
+          className=" flex h-11 w-11 shrink-0 items-center justify-center border border-edge-strong text-text-primary hover:bg-surface-alt"
         >
           <X className="h-4 w-4" aria-hidden="true" />
         </button>

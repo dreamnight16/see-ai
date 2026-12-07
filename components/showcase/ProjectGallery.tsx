@@ -27,7 +27,13 @@ export default function ProjectGallery() {
   }
 
   function getCodePreview(code: string, maxLen = 150): string {
-    return code.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().slice(0, maxLen) + '...';
+    return (
+      code
+        .replace(/<[^>]+>/g, '')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, maxLen) + '...'
+    );
   }
 
   if (projects.length === 0) {
@@ -40,7 +46,7 @@ export default function ProjectGallery() {
         </p>
         <Link
           href="/lesson/3-1"
-          className="dn-focus dn-interactive mt-6 inline-flex min-h-[48px] items-center gap-2 bg-teal px-6 text-sm font-semibold text-on-color"
+          className=" mt-6 inline-flex min-h-[48px] items-center gap-2 bg-teal px-6 text-sm font-semibold text-on-color"
         >
           <Sparkles className="h-4 w-4" aria-hidden="true" />
           开始创作
@@ -58,10 +64,8 @@ export default function ProjectGallery() {
             <li
               key={project.id}
               className={
-                "dn-rise flex flex-col border bg-surface " +
-                (isSelected ? "border-teal" : "border-edge")
+                ' flex flex-col border bg-surface ' + (isSelected ? 'border-teal' : 'border-edge')
               }
-              style={{ ["--dn-enter-index" as string]: Math.min(i, 12) }}
             >
               <div className="flex items-start justify-between gap-3 border-b border-edge px-4 py-3">
                 <div className="min-w-0">
@@ -78,7 +82,7 @@ export default function ProjectGallery() {
                 {project.lessonId && (
                   <Link
                     href={`/lesson/${project.lessonId}`}
-                    className="dn-focus inline-flex min-h-[36px] shrink-0 items-center bg-violet px-2.5 text-[11px] font-semibold text-on-color"
+                    className=" inline-flex min-h-[36px] shrink-0 items-center bg-violet px-2.5 text-[11px] font-semibold text-on-color"
                   >
                     来自这一课
                   </Link>
@@ -89,7 +93,7 @@ export default function ProjectGallery() {
                 type="button"
                 onClick={() => setSelected(isSelected ? null : project)}
                 aria-expanded={isSelected}
-                className="dn-focus block flex-1 bg-canvas p-4 text-left hover:bg-surface-alt"
+                className=" block flex-1 bg-canvas p-4 text-left hover:bg-surface-alt"
               >
                 <code className="line-clamp-3 block font-mono text-[11px] leading-relaxed text-text-primary">
                   {getCodePreview(project.code)}
@@ -109,14 +113,17 @@ export default function ProjectGallery() {
                 <button
                   type="button"
                   onClick={() => handlePreview(project)}
-                  className="dn-focus inline-flex min-h-[44px] items-center gap-1.5 px-2.5 text-xs font-semibold text-text-primary hover:bg-surface-alt"
+                  className=" inline-flex min-h-[44px] items-center gap-1.5 px-2.5 text-xs font-semibold text-text-primary hover:bg-surface-alt"
                 >
                   <Eye className="h-3.5 w-3.5" aria-hidden="true" /> 预览
                 </button>
                 <button
                   type="button"
-                  onClick={() => { setExportProject(project); setShowExport(true); }}
-                  className="dn-focus inline-flex min-h-[44px] items-center gap-1.5 px-2.5 text-xs font-semibold text-text-primary hover:bg-surface-alt"
+                  onClick={() => {
+                    setExportProject(project);
+                    setShowExport(true);
+                  }}
+                  className=" inline-flex min-h-[44px] items-center gap-1.5 px-2.5 text-xs font-semibold text-text-primary hover:bg-surface-alt"
                 >
                   <Download className="h-3.5 w-3.5" aria-hidden="true" /> 导出
                 </button>
@@ -124,7 +131,7 @@ export default function ProjectGallery() {
                   type="button"
                   onClick={() => handleDelete(project.id)}
                   aria-label={`删除作品 ${project.title || '未命名作品'}`}
-                  className="dn-focus ml-auto inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 px-2.5 text-xs font-semibold text-crimson-ink hover:bg-crimson-tint"
+                  className=" ml-auto inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 px-2.5 text-xs font-semibold text-crimson-ink hover:bg-crimson-tint"
                 >
                   <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                   删除
@@ -139,7 +146,10 @@ export default function ProjectGallery() {
         <ExportDialog
           code={exportProject.code}
           title={exportProject.title}
-          onClose={() => { setShowExport(false); setExportProject(null); }}
+          onClose={() => {
+            setShowExport(false);
+            setExportProject(null);
+          }}
         />
       )}
     </div>

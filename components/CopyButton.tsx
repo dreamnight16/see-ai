@@ -1,7 +1,7 @@
-"use client";
+'use client';
 
-import { useState } from "react";
-import { Check, Copy } from "lucide-react";
+import { useState } from 'react';
+import { Check, Copy } from 'lucide-react';
 
 interface CopyButtonProps {
   text: string;
@@ -18,9 +18,9 @@ interface CopyButtonProps {
  */
 export default function CopyButton({
   text,
-  label = "复制",
-  copiedLabel = "已复制",
-  className = "",
+  label = '复制',
+  copiedLabel = '已复制',
+  className = '',
   compact = false,
 }: CopyButtonProps) {
   const [copied, setCopied] = useState(false);
@@ -30,15 +30,15 @@ export default function CopyButton({
       await navigator.clipboard.writeText(text);
     } catch {
       // 老浏览器或者非 https 环境下的兜底写法
-      const area = document.createElement("textarea");
+      const area = document.createElement('textarea');
       area.value = text;
-      area.setAttribute("readonly", "");
-      area.style.position = "fixed";
-      area.style.opacity = "0";
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
       document.body.appendChild(area);
       area.select();
       try {
-        document.execCommand("copy");
+        document.execCommand('copy');
       } catch {
         // 实在复制不了就算了，用户还能手动选中
       }
@@ -49,8 +49,8 @@ export default function CopyButton({
   }
 
   const base =
-    "dn-focus dn-interactive inline-flex shrink-0 items-center justify-center gap-1.5 border font-semibold " +
-    (compact ? "min-h-[44px] px-3 text-[11px] " : "min-h-[44px] px-4 text-xs ");
+    ' inline-flex shrink-0 items-center justify-center gap-1.5 border font-semibold ' +
+    (compact ? 'min-h-[44px] px-3 text-[11px] ' : 'min-h-[44px] px-4 text-xs ');
 
   return (
     <button
@@ -60,9 +60,9 @@ export default function CopyButton({
       className={
         base +
         (copied
-          ? "border-emerald bg-emerald text-on-color"
-          : "border-edge-strong bg-surface text-text-primary hover:bg-surface-alt") +
-        " " +
+          ? 'border-emerald bg-emerald text-on-color'
+          : 'border-edge-strong bg-surface text-text-primary hover:bg-surface-alt') +
+        ' ' +
         className
       }
     >

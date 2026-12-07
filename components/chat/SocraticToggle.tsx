@@ -16,7 +16,7 @@ interface SocraticToggleProps {
  */
 export default function SocraticToggle({ value, onChange }: SocraticToggleProps) {
   const base =
-    'dn-focus relative inline-flex min-h-[44px] items-center gap-1.5 px-3 text-xs transition-colors';
+    ' relative inline-flex min-h-[44px] items-center gap-1.5 px-3 text-xs transition-colors';
   const selected = 'bg-teal font-semibold text-on-color';
   const idle = 'bg-surface text-text-secondary hover:bg-surface-alt hover:text-text-primary';
 

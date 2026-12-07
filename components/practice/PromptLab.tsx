@@ -1,7 +1,7 @@
-"use client";
+'use client';
 
-import { useMemo, useState } from "react";
-import Link from "next/link";
+import { useMemo, useState } from 'react';
+import Link from 'next/link';
 import {
   Coffee,
   Briefcase,
@@ -17,14 +17,18 @@ import {
   Sparkles,
   RotateCcw,
   Eye,
-} from "lucide-react";
-import { practiceScenarios, missingMustHaves, type PracticeScenario } from "@/lib/practice-scenarios";
-import { recordPromptCheck } from "@/lib/progress";
-import { reviewPrompt, getChecklistLabel, type PromptReview } from "@/lib/prompt-coach";
-import { getTrack } from "@/lib/tracks";
-import { trackVisual } from "@/components/track-visuals";
-import CopyButton from "@/components/CopyButton";
-import type { ComponentType } from "react";
+} from 'lucide-react';
+import {
+  practiceScenarios,
+  missingMustHaves,
+  type PracticeScenario,
+} from '@/lib/practice-scenarios';
+import { recordPromptCheck } from '@/lib/progress';
+import { reviewPrompt, getChecklistLabel, type PromptReview } from '@/lib/prompt-coach';
+import { getTrack } from '@/lib/tracks';
+import { trackVisual } from '@/components/track-visuals';
+import CopyButton from '@/components/CopyButton';
+import type { ComponentType } from 'react';
 
 const ICONS: Record<string, ComponentType<{ className?: string }>> = {
   Coffee,
@@ -37,23 +41,21 @@ const ICONS: Record<string, ComponentType<{ className?: string }>> = {
   Bot,
 };
 
-/**
- * 分数条：4 档用四块实色段表示长度，旁边永远跟着数字，
- * 状态不依赖颜色单独表达。
- */
 function ScoreBar({ score }: { score: number }) {
-  const tone = score >= 85 ? "bg-emerald" : score >= 70 ? "bg-teal" : score >= 50 ? "bg-amber" : "bg-steel";
+  const tone =
+    score >= 85 ? 'bg-emerald' : score >= 70 ? 'bg-teal' : score >= 50 ? 'bg-amber' : 'bg-steel';
   return (
     <div
-      className="h-3 w-full bg-surface-raised"
+      className="h-3 w-full border border-edge-strong bg-surface-raised"
       role="progressbar"
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={score}
+      aria-label="本段提示词的本地评分"
     >
       <div
-        className={"h-full transition-[width] duration-[380ms] ease-[var(--dn-ease-in)] " + tone}
-        style={{ width: score + "%" }}
+        className={'h-full transition-[width] duration-[380ms] ease-[var(--motion-press)] ' + tone}
+        style={{ width: score + '%' }}
       />
     </div>
   );
@@ -63,11 +65,15 @@ export default function PromptLab({ initialScenarioId }: { initialScenarioId?: s
   const [scenarioId, setScenarioId] = useState<string>(
     initialScenarioId ?? practiceScenarios[0].id,
   );
-  const [draft, setDraft] = useState("");
+  const [draft, setDraft] = useState('');
   const [review, setReview] = useState<PromptReview | null>(null);
-  const [draftForReview, setDraftForReview] = useState("");
+  const [draftForReview, setDraftForReview] = useState('');
   const [showSample, setShowSample] = useState(false);
 
+  const scenarioIndex = Math.max(
+    0,
+    practiceScenarios.findIndex((s) => s.id === scenarioId),
+  );
   const scenario = useMemo(
     () => practiceScenarios.find((s) => s.id === scenarioId) ?? practiceScenarios[0],
     [scenarioId],
@@ -86,7 +92,6 @@ export default function PromptLab({ initialScenarioId }: { initialScenarioId?: s
     setDraftForReview(draft);
     setReview(result);
     setShowSample(false);
-    // 记一笔：攒够次数会解锁「练过手」徽章
     recordPromptCheck(result.score);
   }
 
@@ -95,11 +100,23 @@ export default function PromptLab({ initialScenarioId }: { initialScenarioId?: s
   const canCheck = draft.trim().length > 0;
 
   return (
-    <div className="space-y-6">
-      {/* 场景选择：直角分段按钮，选中是实色块 + 图标，不靠颜色单独区分 */}
-      <div>
-        <p className="see-kicker text-text-secondary">挑一个场景</p>
-        <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label="选择练习场景">
+    <div className="space-y-8">
+      <section aria-labelledby="scenario-picker">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-edge-strong pb-3">
+          <h2 id="scenario-picker" className="see-kicker text-text-secondary">
+            挑一个场景 / SCENARIO
+          </h2>
+          <p className="font-mono text-[11px] text-text-secondary">
+            {String(scenarioIndex + 1).padStart(2, '0')} /{' '}
+            {String(practiceScenarios.length).padStart(2, '0')}
+            <span className="ml-3">全部在本地评分</span>
+          </p>
+        </div>
+        <div
+          className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-4"
+          role="group"
+          aria-label="选择练习场景"
+        >
           {practiceScenarios.map((s) => {
             const Icon = ICONS[s.icon] ?? Sparkles;
             const active = s.id === scenario.id;
@@ -110,207 +127,242 @@ export default function PromptLab({ initialScenarioId }: { initialScenarioId?: s
                 onClick={() => pickScenario(s)}
                 aria-pressed={active}
                 className={
-                  "dn-focus inline-flex min-h-[44px] items-center gap-1.5 border px-3.5 text-xs font-semibold transition-colors " +
+                  'see-chip h-auto min-h-[46px] justify-start gap-2 py-2 text-left leading-snug transition-colors ' +
                   (active
-                    ? "border-teal bg-teal text-on-color"
-                    : "border-edge-strong bg-surface text-text-primary hover:bg-surface-alt")
+                    ? 'border-primary bg-primary text-on-color shadow-[3px_3px_0_var(--sys-ink)]'
+                    : 'bg-surface hover:bg-surface-alt')
                 }
               >
-                <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
                 {s.title}
               </button>
             );
           })}
         </div>
-      </div>
+      </section>
 
-      {/* 场景说明 */}
-      <section className="card p-5 sm:p-7">
-        <div className="flex flex-wrap items-center gap-3">
-          <span className="inline-flex min-h-[32px] items-center bg-orange px-2.5 text-xs font-semibold text-on-color">
-            {scenario.tag}
-          </span>
-          {track && visual && (
-            <span className={"text-xs font-semibold " + visual.ink}>
-              来自「{track.name}」轨道
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)]">
+        <section className="see-card p-5 sm:p-7" aria-labelledby="scenario-title">
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="inline-flex min-h-[30px] items-center bg-orange px-2.5 text-xs font-bold text-on-color">
+              {scenario.tag}
             </span>
-          )}
-        </div>
-
-        <h2 className="font-display mt-4 text-2xl leading-tight sm:text-3xl">
-          {scenario.title}
-        </h2>
-        <p className="mt-3 max-w-[68ch] text-sm leading-relaxed">{scenario.situation}</p>
-
-        <div className="mt-5 border-l-4 border-teal bg-teal-tint p-4">
-          <p className="text-xs font-semibold text-teal-ink">这次要它帮你做的事</p>
-          <p className="mt-1.5 text-sm leading-relaxed text-text-primary">{scenario.goal}</p>
-        </div>
-
-        {scenario.warning && (
-          <div className="mt-4 flex items-start gap-2.5 bg-amber-tint p-4">
-            <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-ink" aria-hidden="true" />
-            <p className="text-xs leading-relaxed text-text-primary">
-              <span className="font-semibold text-amber-ink">注意：</span>
-              {scenario.warning}
-            </p>
-          </div>
-        )}
-      </section>
-
-      {/* 写 */}
-      <section className="card p-5 sm:p-6">
-        <label htmlFor="prompt-draft" className="font-display block text-lg">
-          你的提问
-        </label>
-        <p className="mt-1.5 text-xs text-text-secondary">
-          照着上面的场景，把你会发给 AI 的那段话写在这里。写多写少都行，写完点下面的按钮。
-        </p>
-        <textarea
-          id="prompt-draft"
-          value={draft}
-          onChange={(e) => setDraft(e.target.value)}
-          rows={7}
-          placeholder={scenario.starter}
-          className="mt-3 w-full resize-y border border-edge-strong bg-surface p-4 text-sm leading-relaxed text-text-primary outline-none placeholder:text-text-secondary focus:border-teal"
-        />
-
-        <div className="mt-4 flex flex-wrap items-center gap-3">
-          <button
-            type="button"
-            onClick={check}
-            disabled={!canCheck}
-            className={
-              // 不可用状态一律用不透明的另一种配色表达，不用元素级 opacity：
-              // opacity 会把前景和背景一起压向卡片底，5.58:1 会掉到 1.7:1 左右。
-              // 虚线边框是形状线索，让「还不能点」不只靠颜色表达。
-              "dn-focus dn-interactive inline-flex min-h-[48px] items-center gap-2 border-2 px-5 text-sm font-semibold transition-colors " +
-              (canCheck
-                ? "border-teal bg-teal text-on-color"
-                : "cursor-not-allowed border-dashed border-edge-strong bg-surface text-text-secondary")
-            }
-          >
-            <Sparkles className="h-4 w-4" aria-hidden="true" />
-            检查这句话
-          </button>
-          <button
-            type="button"
-            onClick={() => setDraft(scenario.starter)}
-            className="dn-focus inline-flex min-h-[48px] items-center border border-edge-strong px-4 text-xs font-semibold text-text-primary hover:bg-surface-alt"
-          >
-            用它给的开头
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setDraft("");
-              setReview(null);
-              setShowSample(false);
-            }}
-            className="dn-focus inline-flex min-h-[48px] items-center gap-1.5 border border-edge-strong px-4 text-xs font-semibold text-text-primary hover:bg-surface-alt"
-          >
-            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-            清空重写
-          </button>
-          <span className="ml-auto text-xs tabular-nums text-text-secondary">
-            {draft.trim().length} 字
-          </span>
-        </div>
-      </section>
-
-      {/* 反馈 */}
-      {review && (
-        <section className="card p-5 transition-opacity duration-[380ms] ease-[var(--dn-ease-in)] sm:p-7">
-          <div className="flex flex-wrap items-end gap-x-6 gap-y-3">
-            <div>
-              <p className="font-display text-[3.5rem] leading-none tabular-nums">
-                {review.score}
-                <span className="ml-2 text-base text-text-secondary">/ 100</span>
-              </p>
-              <p className="mt-2 text-sm font-semibold">{review.grade}</p>
-            </div>
-            <div className="min-w-[220px] flex-1">
-              <ScoreBar score={review.score} />
-              <p className="mt-2 text-xs leading-relaxed text-text-secondary">
-                这个分是本地规则算出来的，不联网、不花钱。它只看要素全不全，不管文笔。
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-7">
-            <h3 className="font-display text-lg">这个任务需要写到的几件事</h3>
-            <ul className="mt-3 border-t border-edge">
-              {scenario.mustHaves.map((id) => {
-                const done = hitIds.includes(id);
-                return (
-                  <li
-                    key={id}
-                    className="flex min-h-[44px] items-center gap-3 border-b border-edge text-sm"
-                  >
-                    {done ? (
-                      <CircleCheck className="h-4 w-4 shrink-0 text-emerald-ink" aria-hidden="true" />
-                    ) : (
-                      <Circle className="h-4 w-4 shrink-0 text-text-secondary" aria-hidden="true" />
-                    )}
-                    <span className={done ? "" : "text-text-secondary"}>
-                      {getChecklistLabel(id)}
-                    </span>
-                    <span className="ml-auto text-xs font-semibold text-text-secondary">
-                      {done ? "已写到" : "还没写"}
-                    </span>
-                  </li>
-                );
-              })}
-            </ul>
-            {missing.length === 0 && (
-              <p className="mt-3 text-sm font-semibold text-emerald-ink">
-                这几项都写到了，可以拿去用了。
-              </p>
+            {track && visual && (
+              <span className={'text-xs font-bold ' + visual.ink}>来自「{track.name}」轨道</span>
             )}
           </div>
 
-          {review.strengths.length > 0 && (
-            <div className="mt-7">
-              <h3 className="font-display text-lg">写得好的地方</h3>
-              <ul className="mt-3 flex flex-wrap gap-2">
-                {review.strengths.map((s) => (
-                  <li
-                    key={s.id}
-                    className="inline-flex min-h-[36px] items-center gap-1.5 bg-emerald-tint px-3 text-xs font-semibold text-text-primary"
-                  >
-                    <CircleCheck className="h-3.5 w-3.5 text-emerald-ink" aria-hidden="true" />
-                    {s.label}
-                  </li>
-                ))}
-              </ul>
+          <h2 id="scenario-title" className="mt-4 font-display text-2xl leading-tight sm:text-3xl">
+            {scenario.title}
+          </h2>
+          <p className="mt-3 max-w-[64ch] text-[15px] leading-relaxed text-text-primary">
+            {scenario.situation}
+          </p>
+
+          <div className="mt-5 border-l-[5px] border-primary bg-teal-tint px-4 py-3.5">
+            <p className="text-xs font-bold text-teal-ink">这次要它帮你做的事</p>
+            <p className="mt-1.5 text-sm leading-relaxed text-text-primary">{scenario.goal}</p>
+          </div>
+
+          {scenario.warning && (
+            <div className="mt-4 flex items-start gap-2.5 border-l-[5px] border-amber bg-amber-tint px-4 py-3.5">
+              <TriangleAlert
+                className="mt-0.5 h-4 w-4 shrink-0 text-amber-ink"
+                aria-hidden="true"
+              />
+              <p className="text-xs leading-relaxed text-text-primary">
+                <span className="font-bold text-amber-ink">注意：</span>
+                {scenario.warning}
+              </p>
             </div>
           )}
 
-          {review.issues.length > 0 && (
-            <div className="mt-7">
-              <h3 className="font-display text-lg">还能改的地方</h3>
-              <ul className="mt-3 space-y-3">
-                {review.issues.map((issue) => (
-                  <li key={issue.id} className="border-l-4 border-amber bg-amber-tint p-4">
-                    <p className="flex items-center gap-2 text-sm font-semibold text-amber-ink">
-                      <TriangleAlert className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                      {issue.label}
-                    </p>
-                    <p className="mt-1.5 text-xs leading-relaxed text-text-primary">
-                      {issue.hint}
-                    </p>
-                  </li>
-                ))}
-              </ul>
+          <div className="mt-6 border-t border-edge pt-4">
+            <p className="see-kicker text-text-secondary">这张卡的规则</p>
+            <p className="mt-2 text-xs leading-relaxed text-text-secondary">
+              评分只看要素是否出现，不看文笔。写完点检查，系统会逐项对照下面的
+              {scenario.mustHaves.length} 件事。
+            </p>
+          </div>
+        </section>
+
+        <section
+          className="see-panel flex flex-col p-5 shadow-[var(--see-elev)] sm:p-7"
+          aria-labelledby="prompt-draft-label"
+        >
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 id="prompt-draft-label" className="font-display text-2xl">
+              你的提问
+            </h2>
+            <span className="font-mono text-[11px] text-text-secondary">
+              DRAFT / {String(draft.trim().length).padStart(3, '0')} 字
+            </span>
+          </div>
+          <p className="mt-2 text-xs leading-relaxed text-text-secondary">
+            照着左侧场景，把你会发给 AI 的那段话原样写在这里。不用修饰，写多写少都行。
+          </p>
+          <label htmlFor="prompt-draft" className="sr-only">
+            你的提问内容
+          </label>
+          <textarea
+            id="prompt-draft"
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+            rows={10}
+            placeholder={scenario.starter}
+            className="mt-4 w-full flex-1 resize-y border border-edge-strong bg-surface p-4 text-sm leading-relaxed text-text-primary placeholder:text-text-tertiary focus-visible:border-primary"
+          />
+
+          <div className="mt-4 flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              onClick={check}
+              disabled={!canCheck}
+              className={
+                'see-action min-h-[48px] gap-2 px-5 text-sm ' +
+                (canCheck
+                  ? ''
+                  : 'cursor-not-allowed border-dashed bg-surface text-text-secondary shadow-none')
+              }
+            >
+              <Sparkles className="h-4 w-4" aria-hidden="true" />
+              检查这句话
+            </button>
+            <button
+              type="button"
+              onClick={() => setDraft(scenario.starter)}
+              className="see-action see-action-ghost min-h-[48px] px-4 text-xs"
+            >
+              用它给的开头
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setDraft('');
+                setReview(null);
+                setShowSample(false);
+              }}
+              className="see-action see-action-ghost min-h-[48px] gap-1.5 px-4 text-xs"
+            >
+              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+              清空重写
+            </button>
+          </div>
+        </section>
+      </div>
+
+      {review && (
+        <section className="see-card p-5 sm:p-7" aria-labelledby="review-title">
+          <div className="grid gap-6 border-b border-edge-strong pb-6 md:grid-cols-[auto_minmax(0,1fr)] md:items-end">
+            <div>
+              <p className="see-kicker text-text-secondary">本地评分 / LOCAL SCORE</p>
+              <p className="mt-1 font-display text-[4.2rem] leading-none tabular-nums">
+                {review.score}
+                <span className="ml-2 font-sans text-base font-normal text-text-secondary">
+                  / 100
+                </span>
+              </p>
             </div>
-          )}
+            <div>
+              <h2 id="review-title" className="text-lg font-bold">
+                {review.grade}
+              </h2>
+              <div className="mt-3 max-w-[420px]">
+                <ScoreBar score={review.score} />
+              </div>
+              <p className="mt-2 max-w-[62ch] text-xs leading-relaxed text-text-secondary">
+                这个分由本地规则算出，不联网、不花钱，只看要素全不全。
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+            <div>
+              <h3 className="font-display text-lg">这个任务需要写到的几件事</h3>
+              <ul className="mt-3 border-t border-edge">
+                {scenario.mustHaves.map((id) => {
+                  const done = hitIds.includes(id);
+                  return (
+                    <li
+                      key={id}
+                      className="flex min-h-[44px] items-center gap-3 border-b border-edge text-sm"
+                    >
+                      {done ? (
+                        <CircleCheck
+                          className="h-4 w-4 shrink-0 text-emerald-ink"
+                          aria-hidden="true"
+                        />
+                      ) : (
+                        <Circle
+                          className="h-4 w-4 shrink-0 text-text-tertiary"
+                          aria-hidden="true"
+                        />
+                      )}
+                      <span className={done ? '' : 'text-text-secondary'}>
+                        {getChecklistLabel(id)}
+                      </span>
+                      <span className="ml-auto font-mono text-[11px] font-bold text-text-secondary">
+                        {done ? '已写到' : '还没写'}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+              {missing.length === 0 && (
+                <p className="mt-3 text-sm font-bold text-emerald-ink">
+                  这几项都写到了，可以拿去用了。
+                </p>
+              )}
+            </div>
+
+            <div>
+              {review.strengths.length > 0 && (
+                <div>
+                  <h3 className="font-display text-lg">写得好的地方</h3>
+                  <ul className="mt-3 flex flex-wrap gap-2">
+                    {review.strengths.map((s) => (
+                      <li
+                        key={s.id}
+                        className="inline-flex min-h-[36px] items-center gap-1.5 border border-emerald bg-emerald-tint px-3 text-xs font-bold text-text-primary"
+                      >
+                        <CircleCheck className="h-3.5 w-3.5 text-emerald-ink" aria-hidden="true" />
+                        {s.label}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {review.issues.length > 0 && (
+                <div className="mt-7">
+                  <h3 className="font-display text-lg">还能改的地方</h3>
+                  <ul className="mt-3 space-y-3">
+                    {review.issues.map((issue) => (
+                      <li
+                        key={issue.id}
+                        className="border-l-[5px] border-amber bg-amber-tint px-4 py-3.5"
+                      >
+                        <p className="flex items-center gap-2 text-sm font-bold text-amber-ink">
+                          <TriangleAlert className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                          {issue.label}
+                        </p>
+                        <p className="mt-1.5 text-xs leading-relaxed text-text-primary">
+                          {issue.hint}
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          </div>
 
           <div className="mt-7 border-t border-edge pt-5">
             <h3 className="font-display text-lg">下一步就改这一句</h3>
             <ol className="mt-3 space-y-2.5">
               {review.nextSteps.map((step, i) => (
                 <li key={i} className="flex gap-3 text-sm">
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center bg-teal text-[11px] font-semibold text-on-color tabular-nums">
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center bg-teal font-mono text-[11px] font-bold text-on-color tabular-nums">
                     {i + 1}
                   </span>
                   <span className="leading-relaxed text-text-primary">{step}</span>
@@ -322,9 +374,9 @@ export default function PromptLab({ initialScenarioId }: { initialScenarioId?: s
               onClick={() => {
                 setDraft(draftForReview);
                 setReview(null);
-                window.scrollTo({ top: 0, behavior: "smooth" });
+                window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="dn-focus see-link mt-4 inline-flex min-h-[44px] items-center text-xs font-semibold"
+              className="see-link mt-4 inline-flex min-h-[44px] items-center text-xs font-bold"
             >
               回到上面按这几条改一遍
             </button>
@@ -332,34 +384,38 @@ export default function PromptLab({ initialScenarioId }: { initialScenarioId?: s
         </section>
       )}
 
-      {/* 参考版本 */}
-      <section className="card p-5 sm:p-6">
-        <button
-          type="button"
-          onClick={() => setShowSample((v) => !v)}
-          aria-expanded={showSample}
-          className="dn-focus inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-teal-ink"
-        >
-          <Eye className="h-4 w-4" aria-hidden="true" />
-          {showSample ? "收起参考版本" : "看参考版本"}
-        </button>
-        <p className="mt-2 text-xs text-text-secondary">
+      <section className="see-card p-5 sm:p-6" aria-labelledby="sample-title">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 id="sample-title" className="font-display text-xl">
+            参考版本
+          </h2>
+          <button
+            type="button"
+            onClick={() => setShowSample((v) => !v)}
+            aria-expanded={showSample}
+            className="see-chip gap-1.5 hover:bg-surface-alt"
+          >
+            <Eye className="h-4 w-4" aria-hidden="true" />
+            {showSample ? '收起参考版本' : '看参考版本'}
+          </button>
+        </div>
+        <p className="mt-2 text-xs leading-relaxed text-text-secondary">
           建议先自己写一遍再点开。看别人写的版本容易，自己想出来才是你的。
         </p>
 
         {showSample && (
           <div className="mt-5 space-y-4">
-            <div className="border border-edge">
+            <div className="border border-edge-strong bg-surface">
               <div className="flex items-center justify-between gap-3 border-b border-edge bg-surface-alt px-3 py-2">
-                <span className="see-kicker text-text-secondary">参考版本</span>
+                <span className="see-kicker text-text-secondary">参考版本 / SAMPLE</span>
                 <CopyButton text={scenario.samplePrompt} compact />
               </div>
               <pre className="whitespace-pre-wrap bg-canvas p-4 font-sans text-[13px] leading-relaxed text-text-primary">
                 {scenario.samplePrompt}
               </pre>
             </div>
-            <div className="border-l-4 border-cyan bg-cyan-tint p-4">
-              <p className="text-xs font-semibold text-cyan-ink">对照的时候看这几点</p>
+            <div className="border-l-[5px] border-cyan bg-cyan-tint px-4 py-3.5">
+              <p className="text-xs font-bold text-cyan-ink">对照的时候看这几点</p>
               <p className="mt-1.5 text-xs leading-relaxed text-text-primary">
                 {scenario.closeLook}
               </p>
@@ -368,13 +424,12 @@ export default function PromptLab({ initialScenarioId }: { initialScenarioId?: s
         )}
       </section>
 
-      {/* 去读相关课程 */}
       {track && (
-        <p className="text-center text-xs text-text-secondary">
-          想看讲这一块的课程？回{" "}
-          <Link href="/" className="see-link">
+        <p className="border-t border-edge pt-4 text-xs text-text-secondary">
+          想看讲这一块的课程？回{' '}
+          <Link href="/" className="see-link font-bold">
             课程表
-          </Link>{" "}
+          </Link>{' '}
           找「{track.name}」轨道。
         </p>
       )}

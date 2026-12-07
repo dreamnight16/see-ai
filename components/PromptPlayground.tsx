@@ -1,20 +1,30 @@
-"use client";
+'use client';
 
-import { useState } from "react";
-import { Wand2, Copy, Check, Code2, Play, Sparkles, Save, FolderOpen, AlertTriangle, Loader2 } from "lucide-react";
-import CodeReview from "./playground/CodeReview";
-import { saveProject } from "@/lib/projects";
-import { emitGameEvent } from "@/lib/events";
-import Link from "next/link";
+import { useState } from 'react';
+import {
+  Wand2,
+  Copy,
+  Check,
+  Code2,
+  Play,
+  Sparkles,
+  Save,
+  FolderOpen,
+  AlertTriangle,
+  Loader2,
+} from 'lucide-react';
+import CodeReview from './playground/CodeReview';
+import { saveProject } from '@/lib/projects';
+import { emitGameEvent } from '@/lib/events';
+import Link from 'next/link';
 
 /** 工具栏按钮：直角、≥44px、图标 + 文字，每条操作都自带名字。 */
-const TOOL_BTN =
-  "dn-focus inline-flex min-h-[44px] items-center gap-1.5 px-3 text-xs transition-colors";
-const TOOL_IDLE = "text-text-secondary hover:bg-surface-alt hover:text-text-primary";
+const TOOL_BTN = ' inline-flex min-h-[44px] items-center gap-1.5 px-3 text-xs transition-colors';
+const TOOL_IDLE = 'text-text-secondary hover:bg-surface-alt hover:text-text-primary';
 
 export default function PromptPlayground() {
-  const [prompt, setPrompt] = useState("");
-  const [code, setCode] = useState("");
+  const [prompt, setPrompt] = useState('');
+  const [code, setCode] = useState('');
   const [loading, setLoading] = useState(false);
   const [copied, setCopied] = useState(false);
   const [showReview, setShowReview] = useState(false);
@@ -24,17 +34,17 @@ export default function PromptPlayground() {
   async function generate() {
     if (!prompt.trim()) return;
     setLoading(true);
-    setCode("");
-    setError("");
+    setCode('');
+    setError('');
 
     try {
-      const response = await fetch("/api/agent", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
+      const response = await fetch('/api/agent', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           messages: [
             {
-              role: "user",
+              role: 'user',
               content: `把下面的想法做成一个打开就能运行的 HTML 文件。先把结构和交互做对，再用清楚的排版和克制的颜色收尾。要求：
 1. CSS 和 JavaScript 都写在文件里，不依赖外部文件
 2. 关键逻辑加简短中文注释，方便初学者读懂
@@ -48,13 +58,13 @@ export default function PromptPlayground() {
       });
 
       if (!response.ok || !response.body) {
-        const payload = await response.json().catch(() => ({} as { error?: string }));
-        throw new Error(payload.error || "这次没有接上模型服务");
+        const payload = await response.json().catch(() => ({}) as { error?: string });
+        throw new Error(payload.error || '这次没有接上模型服务');
       }
 
       const reader = response.body.getReader();
       const decoder = new TextDecoder();
-      let fullCode = "";
+      let fullCode = '';
 
       while (true) {
         const { done, value } = await reader.read();
@@ -66,7 +76,7 @@ export default function PromptPlayground() {
       // Fire playground event for gamification
       emitGameEvent({ type: 'playground:generated' });
     } catch (err) {
-      setError(err instanceof Error ? err.message : "这次没有接上模型服务");
+      setError(err instanceof Error ? err.message : '这次没有接上模型服务');
     } finally {
       setLoading(false);
     }
@@ -92,8 +102,8 @@ export default function PromptPlayground() {
   }
 
   const cleanCode = code
-    .replace(/```html/g, "")
-    .replace(/```/g, "")
+    .replace(/```html/g, '')
+    .replace(/```/g, '')
     .trim();
 
   return (
@@ -116,18 +126,18 @@ export default function PromptPlayground() {
           onChange={(e) => setPrompt(e.target.value)}
           placeholder="描述你想要做的网页，比如：帮我做一个带有倒计时功能的番茄钟..."
           aria-label="描述你想要做的网页"
-          className="dn-focus h-28 w-full resize-none border border-edge-strong bg-surface-alt px-4 py-3.5 text-sm placeholder:text-text-secondary focus:bg-surface"
+          className=" h-28 w-full resize-none border border-edge-strong bg-surface-alt px-4 py-3.5 text-sm placeholder:text-text-secondary focus:bg-surface"
         />
         {/* 示例词放在输入框下方而不是压在 placeholder 上：
-            这样每个都能拿到 44px 的触控高度，也不会和提示文字叠在一起。 */}
+ 这样每个都能拿到 44px 的触控高度，也不会和提示文字叠在一起。 */}
         {!prompt.trim() && (
           <div className="flex flex-wrap gap-1.5">
-            {["番茄钟", "个人主页", "计算器", "待办清单"].map((example) => (
+            {['番茄钟', '个人主页', '计算器', '待办清单'].map((example) => (
               <button
                 key={example}
                 type="button"
                 onClick={() => setPrompt(`帮我做一个${example}`)}
-                className="dn-focus inline-flex min-h-[44px] items-center border border-edge-strong bg-surface px-3 text-xs text-text-secondary transition-colors hover:border-teal hover:text-teal-ink"
+                className=" inline-flex min-h-[44px] items-center border border-edge-strong bg-surface px-3 text-xs text-text-secondary transition-colors hover:border-teal hover:text-teal-ink"
               >
                 &quot;{example}&quot;
               </button>
@@ -136,11 +146,13 @@ export default function PromptPlayground() {
         )}
 
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <span className="text-xs text-text-secondary">说清楚页面要做什么，结果会更接近你的想法</span>
+          <span className="text-xs text-text-secondary">
+            说清楚页面要做什么，结果会更接近你的想法
+          </span>
           <button
             onClick={generate}
             disabled={loading || !prompt.trim()}
-            className="dn-focus dn-interactive inline-flex min-h-[44px] items-center gap-2 bg-teal px-5 text-sm font-semibold text-on-color disabled:cursor-not-allowed disabled:opacity-40"
+            className=" inline-flex min-h-[44px] items-center gap-2 bg-teal px-5 text-sm font-semibold text-on-color disabled:cursor-not-allowed disabled:opacity-40"
           >
             {loading ? (
               <>
@@ -158,7 +170,10 @@ export default function PromptPlayground() {
       </div>
 
       {error && (
-        <div role="alert" className="flex items-start gap-2.5 border-b border-edge bg-amber-tint px-4 py-3 text-sm text-text-primary">
+        <div
+          role="alert"
+          className="flex items-start gap-2.5 border-b border-edge bg-amber-tint px-4 py-3 text-sm text-text-primary"
+        >
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-ink" aria-hidden="true" />
           <span>{error} 课程和练习不需要模型，可以先继续学习。</span>
         </div>
@@ -209,16 +224,13 @@ export default function PromptPlayground() {
                 <Sparkles className="h-4 w-4" aria-hidden="true" />
                 请助手看一眼
               </button>
-              <button
-                onClick={copyCode}
-                className={`${TOOL_BTN} ${TOOL_IDLE}`}
-              >
+              <button onClick={copyCode} className={`${TOOL_BTN} ${TOOL_IDLE}`}>
                 {copied ? (
                   <Check className="h-4 w-4 text-emerald-ink" aria-hidden="true" />
                 ) : (
                   <Copy className="h-4 w-4" aria-hidden="true" />
                 )}
-                {copied ? "已复制" : "复制"}
+                {copied ? '已复制' : '复制'}
               </button>
             </div>
           </div>

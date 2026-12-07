@@ -6,7 +6,17 @@ import { getRecommendations } from '@/lib/adaptive';
 import { emptyProgress } from '@/lib/progress';
 import { useHydrated } from '@/hooks/useHydrated';
 import Link from 'next/link';
-import { ChevronRight, Lightbulb, BookOpen, ArrowRight, RotateCcw, Wand, Trophy, Target, Library } from 'lucide-react';
+import {
+  ChevronRight,
+  Lightbulb,
+  BookOpen,
+  ArrowRight,
+  RotateCcw,
+  Wand,
+  Trophy,
+  Target,
+  Library,
+} from 'lucide-react';
 
 const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
   BookOpen,
@@ -66,11 +76,14 @@ export default function Recommendations({ lessonId, limit = 3 }: Recommendations
           );
 
           return (
-            <li key={`${rec.type}-${rec.lessonId || rec.reason}`} className="border-b border-edge last:border-b-0">
+            <li
+              key={`${rec.type}-${rec.lessonId || rec.reason}`}
+              className="border-b border-edge last:border-b-0"
+            >
               {target ? (
                 <Link
                   href={target}
-                  className="dn-focus flex min-h-[52px] items-center gap-3 py-2 hover:bg-surface-alt"
+                  className=" flex min-h-[52px] items-center gap-3 py-2 hover:bg-surface-alt"
                 >
                   {inner}
                 </Link>

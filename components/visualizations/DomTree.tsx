@@ -7,27 +7,27 @@ import type { CSSProperties } from 'react';
 const HTML_CODE = `<!DOCTYPE html>
 <html>
 <head>
-  <title>我的主页</title>
-  <style>
-    body { font-family: sans-serif; }
-    h1 { color: #59AAA5; }
-  </style>
+ <title>我的主页</title>
+ <style>
+ body { font-family: sans-serif; }
+ h1 { color: #59AAA5; }
+ </style>
 </head>
 <body>
-  <h1>你好！</h1>
-  <p>欢迎来到我的网站</p>
+ <h1>你好！</h1>
+ <p>欢迎来到我的网站</p>
 </body>
 </html>`;
 
-/* 三类节点各用一个品牌实色，色块上的文字统一用 --dn-text-on-color */
-const ROOT_COLOR = 'var(--dn-teal)';
-const ELEMENT_COLOR = 'var(--dn-cyan)';
-const TEXT_COLOR = 'var(--dn-emerald)';
+/* 三类节点各用一个品牌实色，色块上的文字统一用 --sys-on-primary */
+const ROOT_COLOR = 'var(--sys-primary)';
+const ELEMENT_COLOR = 'var(--sys-content-1)';
+const TEXT_COLOR = 'var(--sys-content-3)';
 
 /* 还没解析到的层留虚线占位框，而不是把节点淡成看不清 */
-const PENDING_FILL = 'var(--dn-surface)';
-const LINE = 'var(--dn-divider)';
-const ON_COLOR = 'var(--dn-text-on-color)';
+const PENDING_FILL = 'var(--sys-surface)';
+const LINE = 'var(--sys-line)';
+const ON_COLOR = 'var(--sys-on-primary)';
 
 export default function DomTree() {
   const [activeLevel, setActiveLevel] = useState(-1);
@@ -69,11 +69,35 @@ export default function DomTree() {
     { id: 'html', label: '<html>', x: 300, y: 35, parent: null, level: 1, color: ROOT_COLOR },
     { id: 'head', label: '<head>', x: 160, y: 85, parent: 'html', level: 2, color: ROOT_COLOR },
     { id: 'body', label: '<body>', x: 440, y: 85, parent: 'html', level: 2, color: ROOT_COLOR },
-    { id: 'title', label: '<title>', x: 80, y: 135, parent: 'head', level: 3, color: ELEMENT_COLOR },
-    { id: 'style', label: '<style>', x: 240, y: 135, parent: 'head', level: 3, color: ELEMENT_COLOR },
+    {
+      id: 'title',
+      label: '<title>',
+      x: 80,
+      y: 135,
+      parent: 'head',
+      level: 3,
+      color: ELEMENT_COLOR,
+    },
+    {
+      id: 'style',
+      label: '<style>',
+      x: 240,
+      y: 135,
+      parent: 'head',
+      level: 3,
+      color: ELEMENT_COLOR,
+    },
     { id: 'h1', label: '<h1>', x: 380, y: 135, parent: 'body', level: 3, color: ELEMENT_COLOR },
     { id: 'p', label: '<p>', x: 500, y: 135, parent: 'body', level: 3, color: ELEMENT_COLOR },
-    { id: 'title-text', label: '"我的主页"', x: 80, y: 185, parent: 'title', level: 4, color: TEXT_COLOR },
+    {
+      id: 'title-text',
+      label: '"我的主页"',
+      x: 80,
+      y: 185,
+      parent: 'title',
+      level: 4,
+      color: TEXT_COLOR,
+    },
     { id: 'h1-text', label: '"你好！"', x: 380, y: 185, parent: 'h1', level: 4, color: TEXT_COLOR },
     { id: 'p-text', label: '"欢迎..."', x: 500, y: 185, parent: 'p', level: 4, color: TEXT_COLOR },
   ];
@@ -87,7 +111,7 @@ export default function DomTree() {
     });
 
   return (
-    <div className="card dn-rise p-5" style={{ '--dn-enter-index': 0 } as CSSProperties}>
+    <div className="card p-5">
       <div className="mb-4 flex items-center justify-between gap-3">
         <div>
           <h3 className="font-display text-base">HTML → DOM 树</h3>
@@ -97,7 +121,7 @@ export default function DomTree() {
           <button
             type="button"
             onClick={toggle}
-            className="dn-focus dn-interactive flex min-h-[44px] items-center gap-1.5 bg-teal px-4 text-xs font-semibold text-on-color"
+            className=" flex min-h-[44px] items-center gap-1.5 bg-teal px-4 text-xs font-semibold text-on-color"
           >
             {running ? (
               <Pause className="h-3.5 w-3.5" aria-hidden="true" />
@@ -110,7 +134,7 @@ export default function DomTree() {
             type="button"
             onClick={reset}
             aria-label="重置解析过程"
-            className="dn-focus dn-interactive flex h-11 w-11 items-center justify-center border border-edge-strong text-text-primary hover:bg-surface-alt"
+            className=" flex h-11 w-11 items-center justify-center border border-edge-strong text-text-primary hover:bg-surface-alt"
           >
             <RotateCcw className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -147,7 +171,7 @@ export default function DomTree() {
                   stroke={visible ? edge.to.color : LINE}
                   strokeWidth={visible ? 2 : 1}
                   strokeDasharray={visible ? 'none' : '4,3'}
-                  className="transition-[stroke] duration-[380ms] ease-[var(--dn-ease-in)]"
+                  className="transition-[stroke] duration-[380ms] ease-[var(--motion-press)]"
                 />
               );
             })}
@@ -169,13 +193,13 @@ export default function DomTree() {
                     stroke={visible ? node.color : LINE}
                     strokeWidth={1}
                     strokeDasharray={visible ? 'none' : '4,3'}
-                    className="transition-[fill,stroke] duration-[380ms] ease-[var(--dn-ease-in)]"
+                    className="transition-[fill,stroke] duration-[380ms] ease-[var(--motion-press)]"
                   />
                   <text
                     x={node.x}
                     y={node.y + 6}
                     textAnchor="middle"
-                    fill={visible ? ON_COLOR : 'var(--dn-text-secondary)'}
+                    fill={visible ? ON_COLOR : 'var(--sys-muted)'}
                     className="text-[10px] font-mono font-semibold"
                   >
                     {node.label}
@@ -209,7 +233,8 @@ export default function DomTree() {
       <div className="mt-4 border border-edge bg-surface-alt p-3">
         <p className="text-xs leading-relaxed text-text-secondary">
           <span className="font-semibold text-text-primary">原理：</span>
-          浏览器读入 HTML 后，会把它解析成一棵&ldquo;树&rdquo;（DOM 树）。每个标签是一个节点，嵌套关系变成父子关系。
+          浏览器读入 HTML 后，会把它解析成一棵&ldquo;树&rdquo;（DOM
+          树）。每个标签是一个节点，嵌套关系变成父子关系。
           树叶是文字内容，树枝是标签。浏览器根据这棵树来决定每个元素的颜色、大小和位置。
         </p>
       </div>

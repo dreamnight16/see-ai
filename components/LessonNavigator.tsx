@@ -1,14 +1,24 @@
-"use client";
+'use client';
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import { totalLessons, getLessonsGroupedByTrack } from "@/lib/lessons";
-import { getTrack } from "@/lib/tracks";
-import { trackVisual } from "@/components/track-visuals";
-import { Menu, X, ChevronRight, FolderOpen, BarChart3, Library, Target, BookMarked, Compass } from "lucide-react";
-import { loadProgress, subscribe } from "@/lib/progress";
-import { useHydrated } from "@/hooks/useHydrated";
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useEffect, useRef, useState } from 'react';
+import { totalLessons, getLessonsGroupedByTrack } from '@/lib/lessons';
+import { getTrack } from '@/lib/tracks';
+import { trackVisual } from '@/components/track-visuals';
+import {
+  Menu,
+  X,
+  ChevronRight,
+  FolderOpen,
+  BarChart3,
+  Library,
+  Target,
+  BookMarked,
+  Compass,
+} from 'lucide-react';
+import { loadProgress, subscribe } from '@/lib/progress';
+import { useHydrated } from '@/hooks/useHydrated';
 
 function buildProgressMap(): Record<string, boolean> {
   const p = loadProgress();
@@ -23,12 +33,12 @@ function buildProgressMap(): Record<string, boolean> {
 const EMPTY_PROGRESS: Record<string, boolean> = {};
 
 const SIDE_LINKS = [
-  { href: "/start", icon: Compass, label: "我该从哪开始" },
-  { href: "/prompts", icon: Library, label: "提示词库" },
-  { href: "/practice", icon: Target, label: "练习场" },
-  { href: "/glossary", icon: BookMarked, label: "名词表" },
-  { href: "/dashboard", icon: BarChart3, label: "学习数据" },
-  { href: "/showcase", icon: FolderOpen, label: "我的作品" },
+  { href: '/start', icon: Compass, label: '我该从哪开始' },
+  { href: '/prompts', icon: Library, label: '提示词库' },
+  { href: '/practice', icon: Target, label: '练习场' },
+  { href: '/glossary', icon: BookMarked, label: '名词表' },
+  { href: '/dashboard', icon: BarChart3, label: '学习数据' },
+  { href: '/showcase', icon: FolderOpen, label: '我的作品' },
 ];
 
 /**
@@ -39,7 +49,7 @@ const SIDE_LINKS = [
  */
 export default function LessonNavigator() {
   const pathname = usePathname();
-  const currentId = pathname.split("/").pop();
+  const currentId = pathname.split('/').pop();
   const [open, setOpen] = useState(false);
   const [progress, setProgress] = useState<Record<string, boolean>>(buildProgressMap);
   // 进度只存在浏览器里，服务端渲染出来是"全未完成"。水合首帧照服务端那份渲染，
@@ -60,18 +70,42 @@ export default function LessonNavigator() {
   useEffect(() => {
     if (!open) return;
     function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
+      if (event.key === 'Escape') {
         event.stopPropagation();
         setOpen(false);
         triggerRef.current?.focus();
+        return;
+      }
+      // aria-modal 声明了模态，Tab 不能把焦点送回遮罩后的正文。
+      if (event.key === 'Tab') {
+        const root = drawerRef.current;
+        if (!root) return;
+        const focusable = Array.from(
+          root.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+          ),
+        ).filter((el) => el.offsetParent !== null);
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (
+          event.shiftKey &&
+          (document.activeElement === first || document.activeElement === root)
+        ) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     }
-    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener('keydown', onKeyDown);
     const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    document.body.style.overflow = 'hidden';
     drawerRef.current?.focus();
     return () => {
-      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener('keydown', onKeyDown);
       document.body.style.overflow = previousOverflow;
     };
   }, [open]);
@@ -89,7 +123,7 @@ export default function LessonNavigator() {
           <span className="text-text-secondary"> / {totalLessons} 课完成</span>
         </p>
         <span className="mt-2 block h-1.5 w-full bg-surface-raised" aria-hidden="true">
-          <span className="block h-full bg-teal" style={{ width: overallPct + "%" }} />
+          <span className="block h-full bg-teal" style={{ width: overallPct + '%' }} />
         </span>
       </div>
 
@@ -107,11 +141,11 @@ export default function LessonNavigator() {
               <h3 className="flex items-center gap-2.5 px-4 py-2">
                 <span
                   className={
-                    "flex h-7 min-w-[28px] items-center justify-center px-1 text-[11px] font-semibold tabular-nums " +
-                    (allDone ? "bg-emerald text-on-color" : visual.field)
+                    'flex h-7 min-w-[28px] items-center justify-center px-1 text-[11px] font-semibold tabular-nums ' +
+                    (allDone ? 'bg-emerald text-on-color' : visual.field)
                   }
                 >
-                  {allDone ? "✓" : trackDone + "/" + trackLessons.length}
+                  {allDone ? '✓' : trackDone + '/' + trackLessons.length}
                 </span>
                 <span className="min-w-0 flex-1 truncate text-xs font-semibold uppercase tracking-[2.2px] text-text-secondary">
                   {track.name}
@@ -128,20 +162,24 @@ export default function LessonNavigator() {
                       return (
                         <li key={lesson.id}>
                           <Link
-                            href={"/lesson/" + lesson.id}
-                            aria-current={isActive ? "page" : undefined}
+                            href={'/lesson/' + lesson.id}
+                            aria-current={isActive ? 'page' : undefined}
                             onClick={() => setOpen(false)}
                             className={
-                              "dn-focus flex min-h-[44px] items-center gap-2.5 px-4 py-2 text-sm " +
+                              ' flex min-h-[44px] items-center gap-2.5 px-4 py-2 text-sm ' +
                               (isActive
-                                ? "bg-teal font-semibold text-on-color"
-                                : "text-text-primary hover:bg-surface-alt")
+                                ? 'bg-teal font-semibold text-on-color'
+                                : 'text-text-primary hover:bg-surface-alt')
                             }
                           >
                             <span className="shrink-0" aria-hidden="true">
                               {isCompleted ? (
                                 <span className="flex h-4 w-4 items-center justify-center bg-emerald">
-                                  <svg className="h-2.5 w-2.5 text-on-color" viewBox="0 0 12 12" fill="none">
+                                  <svg
+                                    className="h-2.5 w-2.5 text-on-color"
+                                    viewBox="0 0 12 12"
+                                    fill="none"
+                                  >
                                     <path
                                       d="M2.5 6L5 8.5L9.5 3.5"
                                       stroke="currentColor"
@@ -159,19 +197,19 @@ export default function LessonNavigator() {
                             </span>
 
                             <span className="min-w-0 flex-1 truncate">{lesson.title}</span>
-                            {lesson.type === "project" && (
+                            {lesson.type === 'project' && (
                               <span
                                 className={
-                                  "shrink-0 px-1.5 py-0.5 text-[10px] font-semibold " +
-                                  (isActive ? "bg-[var(--dn-ink-primary)] text-on-ink" : "bg-orange text-on-color")
+                                  'shrink-0 px-1.5 py-0.5 text-[10px] font-semibold ' +
+                                  (isActive
+                                    ? 'bg-[var(--sys-ink)] text-on-ink'
+                                    : 'bg-orange text-on-color')
                                 }
                               >
                                 实战
                               </span>
                             )}
-                            <span className="sr-only">
-                              {isCompleted ? "已完成" : "未完成"}
-                            </span>
+                            <span className="sr-only">{isCompleted ? '已完成' : '未完成'}</span>
                           </Link>
                         </li>
                       );
@@ -190,7 +228,7 @@ export default function LessonNavigator() {
             key={href}
             href={href}
             onClick={() => setOpen(false)}
-            className="dn-focus flex min-h-[44px] items-center gap-2.5 px-4 text-xs text-text-secondary hover:bg-surface-alt hover:text-text-primary"
+            className=" flex min-h-[44px] items-center gap-2.5 px-4 text-xs text-text-secondary hover:bg-surface-alt hover:text-text-primary"
           >
             <Icon className="h-3.5 w-3.5" aria-hidden="true" />
             {label}
@@ -208,12 +246,12 @@ export default function LessonNavigator() {
         onClick={() => setOpen(true)}
         aria-label="打开课程目录"
         aria-expanded={open}
-        className="see-lesson-fab dn-focus dn-interactive fixed bottom-5 right-5 z-30 flex h-14 w-14 items-center justify-center bg-teal text-on-color lg:hidden"
+        className="see-lesson-fab fixed bottom-5 right-5 z-30 flex h-14 w-14 items-center justify-center bg-teal text-on-color lg:hidden"
       >
         <Menu className="h-5 w-5" aria-hidden="true" />
       </button>
 
-      <aside className="dn-elevation-0 sticky top-[var(--see-header-h)] hidden h-[calc(100vh_-_var(--see-header-h))] w-[300px] shrink-0 flex-col border-r border-edge bg-surface lg:flex">
+      <aside className=" sticky top-[var(--see-header-h)] hidden h-[calc(100vh_-_var(--see-header-h))] w-[300px] shrink-0 flex-col border-r border-edge bg-surface lg:flex">
         {nav}
       </aside>
 
@@ -226,7 +264,7 @@ export default function LessonNavigator() {
               setOpen(false);
               triggerRef.current?.focus();
             }}
-            className="absolute inset-0 h-full w-full cursor-default bg-[var(--dn-overlay)]"
+            className="absolute inset-0 h-full w-full cursor-default bg-[rgba(25,26,22,0.55)]"
           />
           <div
             ref={drawerRef}
@@ -234,7 +272,7 @@ export default function LessonNavigator() {
             aria-modal="true"
             aria-label="课程目录"
             tabIndex={-1}
-            className="dn-elevation-4 absolute inset-y-0 left-0 flex w-[88%] max-w-[340px] flex-col bg-surface outline-none"
+            className="shadow-[8px_8px_0_var(--sys-ink)] absolute inset-y-0 left-0 flex w-[88%] max-w-[340px] flex-col bg-surface outline-none"
           >
             <div className="flex items-center justify-end border-b border-edge px-2 py-2">
               <button
@@ -244,7 +282,7 @@ export default function LessonNavigator() {
                   triggerRef.current?.focus();
                 }}
                 aria-label="关闭课程目录"
-                className="dn-focus flex h-11 w-11 items-center justify-center border border-edge-strong"
+                className=" flex h-11 w-11 items-center justify-center border border-edge-strong"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>

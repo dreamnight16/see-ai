@@ -3,9 +3,16 @@
 import { useEffect, useRef, useState } from 'react';
 
 interface Particle {
-  x: number; y: number; vx: number; vy: number;
-  color: string; size: number; rotation: number;
-  rotationSpeed: number; life: number; maxLife: number;
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  color: string;
+  size: number;
+  rotation: number;
+  rotationSpeed: number;
+  life: number;
+  maxLife: number;
 }
 
 interface ConfettiProps {
@@ -15,7 +22,16 @@ interface ConfettiProps {
 }
 
 /* DNDL 品牌八色的原始值：canvas 读不到 CSS 变量，只能在这里写字面量 */
-const COLORS = ['#59AAA5', '#70B2D1', '#72AD8C', '#A18BC8', '#D4AC65', '#D78E74', '#829BA9', '#C98292'];
+const COLORS = [
+  '#59AAA5',
+  '#70B2D1',
+  '#72AD8C',
+  '#A18BC8',
+  '#D4AC65',
+  '#D78E74',
+  '#829BA9',
+  '#C98292',
+];
 
 export default function Confetti({ active, duration = 3000, particleCount = 100 }: ConfettiProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);

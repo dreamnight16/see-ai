@@ -55,23 +55,52 @@ export default function VisualizationsClient() {
         footnote="所有演示都在本地运行，不请求任何接口；开启「减少动态效果」时动画不会自动播放，注意力表格仍可直接读数值。"
       />
 
-      <div className="mx-auto max-w-[var(--see-shell)] space-y-[3px] px-[var(--see-gutter)] py-10">
-        {DEMOS.map((demo, i) => (
-          <section
-            key={demo.id}
-            className="dn-rise"
-            style={{ ['--dn-enter-index' as string]: i }}
-            aria-labelledby={`demo-${demo.id}`}
-          >
-            <h2 id={`demo-${demo.id}`} className="sr-only">
-              {demo.title}
-            </h2>
-            <p className="mb-2 max-w-[62ch] text-sm leading-relaxed text-text-secondary">
-              {demo.lead}
-            </p>
-            {demo.node}
-          </section>
-        ))}
+      <div className="mx-auto max-w-[var(--see-shell)] px-[var(--see-gutter)] py-10">
+        <nav aria-label="演示目录" className="border-y border-edge-strong">
+          <ol className="grid grid-cols-2 gap-px bg-edge sm:grid-cols-5">
+            {DEMOS.map((demo, i) => (
+              <li key={demo.id} className="bg-canvas">
+                <a
+                  href={'#demo-' + demo.id}
+                  className="flex min-h-[64px] items-baseline gap-2 px-3 py-3 text-xs font-bold hover:bg-surface-alt"
+                >
+                  <span className="font-mono text-[11px] text-text-secondary">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <span>{demo.title}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+
+        <div className="mt-10 space-y-14">
+          {DEMOS.map((demo, i) => (
+            <section
+              key={demo.id}
+              id={'demo-' + demo.id}
+              aria-labelledby={'demo-heading-' + demo.id}
+            >
+              <div className="grid gap-4 border-t border-edge-strong pt-5 lg:grid-cols-[220px_minmax(0,1fr)]">
+                <div>
+                  <p className="font-mono text-[11px] font-bold text-text-secondary">
+                    DEMO {String(i + 1).padStart(2, '0')} / 05
+                  </p>
+                  <h2
+                    id={'demo-heading-' + demo.id}
+                    className="mt-2 font-display text-2xl leading-tight"
+                  >
+                    {demo.title}
+                  </h2>
+                </div>
+                <p className="max-w-[66ch] text-sm leading-relaxed text-text-secondary lg:pt-1">
+                  {demo.lead}
+                </p>
+              </div>
+              <div className="mt-5">{demo.node}</div>
+            </section>
+          ))}
+        </div>
       </div>
     </div>
   );

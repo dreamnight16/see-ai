@@ -68,7 +68,7 @@ export default function CodeReview({ code, onClose }: CodeReviewProps) {
         </div>
         <button
           onClick={onClose}
-          className="dn-focus inline-flex min-h-[44px] items-center px-3 text-xs text-text-secondary transition-colors hover:bg-surface-alt hover:text-text-primary"
+          className=" inline-flex min-h-[44px] items-center px-3 text-xs text-text-secondary transition-colors hover:bg-surface-alt hover:text-text-primary"
         >
           关闭
         </button>
@@ -77,10 +77,12 @@ export default function CodeReview({ code, onClose }: CodeReviewProps) {
       {!result && !loading && !error && (
         <div className="space-y-3 py-8 text-center">
           <Code2 className="mx-auto h-12 w-12 text-text-secondary" aria-hidden="true" />
-          <p className="text-sm text-text-secondary">它会先说清楚代码现在做了什么，再指出一两个值得动手改的地方。</p>
+          <p className="text-sm text-text-secondary">
+            它会先说清楚代码现在做了什么，再指出一两个值得动手改的地方。
+          </p>
           <button
             onClick={requestReview}
-            className="dn-focus dn-interactive inline-flex min-h-[44px] items-center gap-2 bg-teal px-5 text-sm font-semibold text-on-color"
+            className=" inline-flex min-h-[44px] items-center gap-2 bg-teal px-5 text-sm font-semibold text-on-color"
           >
             <Sparkles className="h-4 w-4" aria-hidden="true" />
             开始审阅
@@ -122,7 +124,9 @@ export default function CodeReview({ code, onClose }: CodeReviewProps) {
             <ul className="space-y-1.5">
               {result.strengths.map((s, i) => (
                 <li key={i} className="flex items-start gap-2 text-sm text-text-primary">
-                  <span aria-hidden="true" className="mt-1 shrink-0 text-xs text-emerald-ink">✓</span>
+                  <span aria-hidden="true" className="mt-1 shrink-0 text-xs text-emerald-ink">
+                    ✓
+                  </span>
                   {s}
                 </li>
               ))}
@@ -138,7 +142,9 @@ export default function CodeReview({ code, onClose }: CodeReviewProps) {
             <ul className="space-y-1.5">
               {result.suggestions.map((s, i) => (
                 <li key={i} className="flex items-start gap-2 text-sm text-text-primary">
-                  <span aria-hidden="true" className="mt-1 shrink-0 text-xs text-amber-ink">→</span>
+                  <span aria-hidden="true" className="mt-1 shrink-0 text-xs text-amber-ink">
+                    →
+                  </span>
                   {s}
                 </li>
               ))}
@@ -171,7 +177,10 @@ function extractSection(text: string, start: string, end: string): string {
     const endIdx = content.indexOf(end);
     if (endIdx !== -1) content = content.slice(0, endIdx);
   }
-  return content.replace(/^[：:]/g, '').trim().slice(0, 500);
+  return content
+    .replace(/^[：:]/g, '')
+    .trim()
+    .slice(0, 500);
 }
 
 function extractList(text: string, start: string, end: string): string[] {

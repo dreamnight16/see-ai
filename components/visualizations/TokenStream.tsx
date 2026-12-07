@@ -6,48 +6,235 @@ import { Play, Pause, RotateCcw, Sparkles } from 'lucide-react';
 
 const DEMO_PROMPT = '帮我做一个番茄钟';
 const DEMO_TOKENS = [
-  '<!DOCTYPE', ' html', '>', '\n',
-  '<html', ' lang="zh-CN"', '>', '\n',
-  '<head', '>', '\n',
-  '  <meta', ' charset="UTF-8"', '>', '\n',
-  '  <title', '>番茄钟</title', '>', '\n',
-  '  <style', '>', '\n',
-  '    body', ' { ', 'font-family', ': system-ui', '; ', 'text-align', ': center', '; ', 'padding', ': 40px', '; }', '\n',
-  '    .timer', ' { ', 'font-size', ': 72px', '; ', 'font-weight', ': bold', '; ', 'margin', ': 20px 0', '; }', '\n',
-  '    button', ' { ', 'padding', ': 12px 24px', '; ', 'margin', ': 4px', '; ', 'border', ': none', '; ', 'border-radius', ': 8px', '; ', 'cursor', ': pointer', '; }', '\n',
-  '    .start', ' { ', 'background', ': #59AAA5', '; ', 'color', ': white', '; }', '\n',
-  '    .reset', ' { ', 'background', ': #E1E9E7', '; }', '\n',
-  '  </style', '>', '\n',
-  '</head', '>', '\n',
-  '<body', '>', '\n',
-  '  <h1', '>🍅 番茄钟</h1', '>', '\n',
-  '  <div', ' class="timer"', ' id="display"', '>25:00</div', '>', '\n',
-  '  <button', ' class="start"', ' onclick="startTimer()"', '>开始</button', '>', '\n',
-  '  <button', ' class="reset"', ' onclick="resetTimer()"', '>重置</button', '>', '\n',
-  '  <script', '>', '\n',
-  '    let', ' timeLeft', ' = ', '25', ' * ', '60', ';', '\n',
-  '    let', ' interval', ';', '\n',
-  '    function', ' startTimer', '() {', '\n',
-  '      interval', ' = ', 'setInterval', '(()', ' => {', '\n',
-  '        timeLeft', '--;', '\n',
-  '        updateDisplay', '();', '\n',
-  '        if', ' (', 'timeLeft', ' <= ', '0', ') ', 'clearInterval', '(interval);', '\n',
-  '      },', ' ', '1000', ');', '\n',
-  '    }', '\n',
-  '    function', ' resetTimer', '() {', '\n',
-  '      clearInterval', '(interval);', '\n',
-  '      timeLeft', ' = ', '25', ' * ', '60', ';', '\n',
-  '      updateDisplay', '();', '\n',
-  '    }', '\n',
-  '    function', ' updateDisplay', '() {', '\n',
-  '      const', ' m', ' = ', 'Math', '.', 'floor', '(timeLeft', ' / ', '60', ');', '\n',
-  '      const', ' s', ' = ', 'timeLeft', ' % ', '60', ';', '\n',
-  '      document', '.', 'getElementById', "('display')", '.', 'textContent', ' = ',
-  '        ', '`', '${m', '}:${', 'String', '(s)', '.', 'padStart', '(2,', " '0')", '}`', ';', '\n',
-  '    }', '\n',
-  '  </script', '>', '\n',
-  '</body', '>', '\n',
-  '</html', '>',
+  '<!DOCTYPE',
+  ' html',
+  '>',
+  '\n',
+  '<html',
+  ' lang="zh-CN"',
+  '>',
+  '\n',
+  '<head',
+  '>',
+  '\n',
+  ' <meta',
+  ' charset="UTF-8"',
+  '>',
+  '\n',
+  ' <title',
+  '>番茄钟</title',
+  '>',
+  '\n',
+  ' <style',
+  '>',
+  '\n',
+  ' body',
+  ' { ',
+  'font-family',
+  ': system-ui',
+  '; ',
+  'text-align',
+  ': center',
+  '; ',
+  'padding',
+  ': 40px',
+  '; }',
+  '\n',
+  ' .timer',
+  ' { ',
+  'font-size',
+  ': 72px',
+  '; ',
+  'font-weight',
+  ': bold',
+  '; ',
+  'margin',
+  ': 20px 0',
+  '; }',
+  '\n',
+  ' button',
+  ' { ',
+  'padding',
+  ': 12px 24px',
+  '; ',
+  'margin',
+  ': 4px',
+  '; ',
+  'border',
+  ': none',
+  '; ',
+  'border-radius',
+  ': 8px',
+  '; ',
+  'cursor',
+  ': pointer',
+  '; }',
+  '\n',
+  ' .start',
+  ' { ',
+  'background',
+  ': #59AAA5',
+  '; ',
+  'color',
+  ': white',
+  '; }',
+  '\n',
+  ' .reset',
+  ' { ',
+  'background',
+  ': #E1E9E7',
+  '; }',
+  '\n',
+  ' </style',
+  '>',
+  '\n',
+  '</head',
+  '>',
+  '\n',
+  '<body',
+  '>',
+  '\n',
+  ' <h1',
+  '>🍅 番茄钟</h1',
+  '>',
+  '\n',
+  ' <div',
+  ' class="timer"',
+  ' id="display"',
+  '>25:00</div',
+  '>',
+  '\n',
+  ' <button',
+  ' class="start"',
+  ' onclick="startTimer()"',
+  '>开始</button',
+  '>',
+  '\n',
+  ' <button',
+  ' class="reset"',
+  ' onclick="resetTimer()"',
+  '>重置</button',
+  '>',
+  '\n',
+  ' <script',
+  '>',
+  '\n',
+  ' let',
+  ' timeLeft',
+  ' = ',
+  '25',
+  ' * ',
+  '60',
+  ';',
+  '\n',
+  ' let',
+  ' interval',
+  ';',
+  '\n',
+  ' function',
+  ' startTimer',
+  '() {',
+  '\n',
+  ' interval',
+  ' = ',
+  'setInterval',
+  '(()',
+  ' => {',
+  '\n',
+  ' timeLeft',
+  '--;',
+  '\n',
+  ' updateDisplay',
+  '();',
+  '\n',
+  ' if',
+  ' (',
+  'timeLeft',
+  ' <= ',
+  '0',
+  ') ',
+  'clearInterval',
+  '(interval);',
+  '\n',
+  ' },',
+  ' ',
+  '1000',
+  ');',
+  '\n',
+  ' }',
+  '\n',
+  ' function',
+  ' resetTimer',
+  '() {',
+  '\n',
+  ' clearInterval',
+  '(interval);',
+  '\n',
+  ' timeLeft',
+  ' = ',
+  '25',
+  ' * ',
+  '60',
+  ';',
+  '\n',
+  ' updateDisplay',
+  '();',
+  '\n',
+  ' }',
+  '\n',
+  ' function',
+  ' updateDisplay',
+  '() {',
+  '\n',
+  ' const',
+  ' m',
+  ' = ',
+  'Math',
+  '.',
+  'floor',
+  '(timeLeft',
+  ' / ',
+  '60',
+  ');',
+  '\n',
+  ' const',
+  ' s',
+  ' = ',
+  'timeLeft',
+  ' % ',
+  '60',
+  ';',
+  '\n',
+  ' document',
+  '.',
+  'getElementById',
+  "('display')",
+  '.',
+  'textContent',
+  ' = ',
+  ' ',
+  '`',
+  '${m',
+  '}:${',
+  'String',
+  '(s)',
+  '.',
+  'padStart',
+  '(2,',
+  " '0')",
+  '}`',
+  ';',
+  '\n',
+  ' }',
+  '\n',
+  ' </script',
+  '>',
+  '\n',
+  '</body',
+  '>',
+  '\n',
+  '</html',
+  '>',
 ];
 
 export default function TokenStream() {
@@ -90,15 +277,17 @@ export default function TokenStream() {
 
   const displayCode = displayTokens.join('');
 
-  const percent = displayTokens.length > 0
-    ? Math.round((displayTokens.length / DEMO_TOKENS.length) * 100)
-    : 0;
+  const percent =
+    displayTokens.length > 0 ? Math.round((displayTokens.length / DEMO_TOKENS.length) * 100) : 0;
 
   return (
-    <div className="card dn-rise p-5" style={{ '--dn-enter-index': 0 } as CSSProperties}>
+    <div className="card p-5">
       <div className="mb-4 flex items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center bg-teal-tint">
+          <span
+            aria-hidden="true"
+            className="flex h-10 w-10 shrink-0 items-center justify-center bg-teal-tint"
+          >
             <Sparkles className="h-4 w-4 text-teal-ink" />
           </span>
           <div>
@@ -110,7 +299,7 @@ export default function TokenStream() {
           <button
             type="button"
             onClick={toggle}
-            className="dn-focus dn-interactive flex min-h-[44px] shrink-0 items-center gap-1.5 bg-teal px-4 text-xs font-semibold text-on-color"
+            className=" flex min-h-[44px] shrink-0 items-center gap-1.5 bg-teal px-4 text-xs font-semibold text-on-color"
           >
             {running ? (
               <Pause className="h-3.5 w-3.5" aria-hidden="true" />
@@ -123,7 +312,7 @@ export default function TokenStream() {
             type="button"
             onClick={reset}
             aria-label="重置生成过程"
-            className="dn-focus dn-interactive flex h-11 w-11 shrink-0 items-center justify-center border border-edge-strong text-text-primary hover:bg-surface-alt"
+            className=" flex h-11 w-11 shrink-0 items-center justify-center border border-edge-strong text-text-primary hover:bg-surface-alt"
           >
             <RotateCcw className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -162,9 +351,7 @@ export default function TokenStream() {
             </div>
             <pre className="see-code max-h-[350px] min-h-[120px] overflow-auto p-4 font-mono text-xs leading-relaxed">
               <code>
-                {displayCode || (
-                  <span className="animate-pulse text-on-ink/60">等待生成...</span>
-                )}
+                {displayCode || <span className="animate-pulse text-on-ink">等待生成...</span>}
                 {running && (
                   <span
                     aria-hidden="true"
@@ -183,7 +370,7 @@ export default function TokenStream() {
             <span className="tabular-nums">{percent}%</span>
             <div className="h-1 flex-1 overflow-hidden bg-surface-raised">
               <div
-                className="h-full bg-teal transition-[width] duration-[380ms] ease-[var(--dn-ease-in)]"
+                className="h-full bg-teal transition-[width] duration-[380ms] ease-[var(--motion-press)]"
                 style={{ width: percent + '%' }}
               />
             </div>
@@ -195,7 +382,8 @@ export default function TokenStream() {
       <div className="mt-4 border border-edge bg-surface-alt p-3">
         <p className="text-xs leading-relaxed text-text-secondary">
           <span className="font-semibold text-text-primary">原理：</span>
-          模型更像一个速度很快的“文字接龙”工具：它根据你给的描述，逐个预测接下来可能出现的 token（通常是词或标点），直到代码写完。
+          模型更像一个速度很快的“文字接龙”工具：它根据你给的描述，逐个预测接下来可能出现的
+          token（通常是词或标点），直到代码写完。
           描述越具体，生成结果通常越容易修改，也越接近你真正想做的东西。
         </p>
       </div>

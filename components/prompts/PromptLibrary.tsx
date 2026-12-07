@@ -1,13 +1,9 @@
-"use client";
+'use client';
 
-import { useMemo, useState } from "react";
-import { Search, X } from "lucide-react";
-import {
-  promptTemplates,
-  PROMPT_CATEGORIES,
-  type PromptCategory,
-} from "@/lib/prompt-library";
-import CopyButton from "@/components/CopyButton";
+import { useMemo, useState } from 'react';
+import { Search, X } from 'lucide-react';
+import { promptTemplates, PROMPT_CATEGORIES, type PromptCategory } from '@/lib/prompt-library';
+import CopyButton from '@/components/CopyButton';
 
 /**
  * 提示词库。
@@ -16,13 +12,13 @@ import CopyButton from "@/components/CopyButton";
  * 每条话术直接铺在页面上，不做二次折叠——用户来这儿就是要复制的。
  */
 export default function PromptLibrary() {
-  const [category, setCategory] = useState<PromptCategory | "all">("all");
-  const [keyword, setKeyword] = useState("");
+  const [category, setCategory] = useState<PromptCategory | 'all'>('all');
+  const [keyword, setKeyword] = useState('');
 
   const list = useMemo(() => {
     const q = keyword.trim().toLowerCase();
     return promptTemplates.filter((t) => {
-      if (category !== "all" && t.category !== category) return false;
+      if (category !== 'all' && t.category !== category) return false;
       if (!q) return true;
       return (
         t.title.toLowerCase().includes(q) ||
@@ -33,10 +29,10 @@ export default function PromptLibrary() {
   }, [category, keyword]);
 
   const chip = (active: boolean) =>
-    "dn-focus inline-flex min-h-[44px] items-center border px-3.5 text-xs font-semibold transition-colors " +
+    ' inline-flex min-h-[44px] items-center border px-3.5 text-xs font-semibold transition-colors ' +
     (active
-      ? "border-violet bg-violet text-on-color"
-      : "border-edge-strong bg-surface text-text-primary hover:bg-surface-alt");
+      ? 'border-violet bg-violet text-on-color'
+      : 'border-edge-strong bg-surface text-text-primary hover:bg-surface-alt');
 
   return (
     <div className="space-y-6">
@@ -55,14 +51,14 @@ export default function PromptLibrary() {
             value={keyword}
             onChange={(e) => setKeyword(e.target.value)}
             placeholder="搜一下你的事，比如：请假、表格、翻译、海报"
-            className="min-h-[52px] w-full border border-edge-strong bg-surface pl-11 pr-14 text-sm text-text-primary outline-none placeholder:text-text-secondary focus:border-teal"
+            className="min-h-[52px] w-full border border-edge-strong bg-surface pl-11 pr-14 text-sm text-text-primary placeholder:text-text-secondary focus:border-primary"
           />
           {keyword && (
             <button
               type="button"
-              onClick={() => setKeyword("")}
+              onClick={() => setKeyword('')}
               aria-label="清空搜索"
-              className="dn-focus absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center text-text-secondary hover:text-text-primary"
+              className=" absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center text-text-secondary hover:text-text-primary"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -73,7 +69,12 @@ export default function PromptLibrary() {
       <div>
         <p className="see-kicker text-text-secondary">按场景筛</p>
         <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label="按分类筛选">
-          <button type="button" onClick={() => setCategory("all")} aria-pressed={category === "all"} className={chip(category === "all")}>
+          <button
+            type="button"
+            onClick={() => setCategory('all')}
+            aria-pressed={category === 'all'}
+            className={chip(category === 'all')}
+          >
             全部
           </button>
           {PROMPT_CATEGORIES.map((c) => (
@@ -91,7 +92,10 @@ export default function PromptLibrary() {
         </div>
       </div>
 
-      <p className="border-t border-edge pt-4 text-sm tabular-nums text-text-secondary" role="status">
+      <p
+        className="border-t border-edge pt-4 text-sm tabular-nums text-text-secondary"
+        role="status"
+      >
         共 {list.length} 条。带【】的地方是你要替换成自己情况的部分。
       </p>
 
@@ -105,10 +109,7 @@ export default function PromptLibrary() {
       ) : (
         <div className="grid gap-[3px] md:grid-cols-2">
           {list.map((t) => (
-            <article
-              key={t.id}
-              className="card flex flex-col"
-            >
+            <article key={t.id} className="card flex flex-col">
               <div className="flex items-start justify-between gap-3 border-b border-edge px-4 py-3">
                 <div className="min-w-0">
                   <h3 className="font-display text-base leading-snug">{t.title}</h3>

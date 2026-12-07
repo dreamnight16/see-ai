@@ -1,7 +1,7 @@
-"use client";
+'use client';
 
-import Link from "next/link";
-import { AlertTriangle, RotateCcw, Home } from "lucide-react";
+import Link from 'next/link';
+import { AlertTriangle, RotateCcw, Home } from 'lucide-react';
 
 export default function ErrorPage({
   error,
@@ -27,7 +27,7 @@ export default function ErrorPage({
         <section className="card p-6 sm:p-8 lg:col-span-7">
           <h2 className="see-kicker text-text-secondary">错误信息</h2>
           <p className="mt-3 break-all font-mono text-sm leading-relaxed text-text-primary">
-            {error.message || "未知错误"}
+            {error.message || '未知错误'}
           </p>
           {error.digest && (
             <p className="mt-4 border-t border-edge pt-4 font-mono text-xs text-text-secondary">
@@ -39,14 +39,14 @@ export default function ErrorPage({
             <button
               type="button"
               onClick={() => reset()}
-              className="dn-focus dn-interactive inline-flex min-h-[48px] items-center gap-2 bg-teal px-6 text-sm font-semibold text-on-color"
+              className=" inline-flex min-h-[48px] items-center gap-2 bg-teal px-6 text-sm font-semibold text-on-color"
             >
               <RotateCcw className="h-4 w-4" aria-hidden="true" />
               重试
             </button>
             <Link
               href="/"
-              className="dn-focus inline-flex min-h-[48px] items-center gap-2 border border-edge-strong px-6 text-sm font-semibold text-text-primary hover:bg-surface-alt"
+              className=" inline-flex min-h-[48px] items-center gap-2 border border-edge-strong px-6 text-sm font-semibold text-text-primary hover:bg-surface-alt"
             >
               <Home className="h-4 w-4" aria-hidden="true" />
               返回课程表

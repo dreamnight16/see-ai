@@ -15,17 +15,31 @@ Two tracks cover newer material: **AI agents** (from answering questions to carr
 
 > The earlier “DreamNight’s coding course” still exists. It is now one track (AI coding, 22 lessons) alongside nine others.
 
-![See AI home page with the course map and repository-backed counts](docs/readme/home.png)
+Screenshots below come from the production build (`npm run build` then `npm run start`), captured in Chromium at 1440×1000 and 390×844 against the current repository data.
 
-*The home page. Course counts are read from the repository data, not hard-coded.*
+![See AI home page with the course ledger and repository-backed counts](docs/readme/home.png)
 
-![Prompt practice page with a selected scenario, the prompt editor and the check button](docs/readme/practice.png)
+*The home page. The course ledger and every count are read from repository data, not hard-coded.*
 
-*Prompt practice. Pick a scenario, write the prompt, then let the local rule engine check it.*
+![Lesson page with the chapter rail, lesson title and reading column](docs/readme/lesson.png)
+
+*Lesson page. Chapter navigation, lesson metadata and the reading column; no dashboard chrome around the text.*
+
+![Prompt practice page with a selected scenario, the filled draft and the check button](docs/readme/practice.png)
+
+*Prompt practice. Pick a scenario, write the prompt, then run the local rule check.*
+
+![Practice result with a local score, the checklist of required elements and the next step](docs/readme/practice-result.png)
+
+*Practice result. The rule engine scores the draft and names what is missing; the draft stays in the browser.*
 
 ![Attention visualisation with Q/K/V matrices, softmax weights and the weighted sum](docs/readme/attention.png)
 
-*Attention visualisation. The Q/K/V example, softmax weights and weighted sum are computed in the browser.*
+*Attention visualisation. Q/K/V dot products, softmax weights and the weighted sum are computed in the browser; the slider changes the selected query.*
+
+![390 px mobile layout of the home page](docs/readme/mobile.png)
+
+*390 px layout. The drawer, reading column and controls stay inside the viewport, with no horizontal scrolling.*
 
 ---
 

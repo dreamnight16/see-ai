@@ -61,7 +61,7 @@ export default function ExportDialog({ code, title, onClose }: ExportDialogProps
   }
 
   const tabClass = (active: boolean) =>
-    'dn-focus inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 px-3 text-sm font-semibold transition-colors ' +
+    ' inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 px-3 text-sm font-semibold transition-colors ' +
     (active ? 'bg-teal text-on-color' : 'bg-surface text-text-primary hover:bg-surface-alt');
 
   return (
@@ -70,41 +70,49 @@ export default function ExportDialog({ code, title, onClose }: ExportDialogProps
         type="button"
         aria-label="关闭导出对话框"
         onClick={onClose}
-        className="absolute inset-0 h-full w-full cursor-default bg-[var(--dn-overlay)]"
+        className="absolute inset-0 h-full w-full cursor-default bg-[rgba(25,26,22,0.55)]"
       />
       <div
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="export-dialog-title"
-        className="dn-elevation-4 relative flex max-h-[86vh] w-full max-w-lg flex-col overflow-y-auto border border-edge bg-surface"
+        className="shadow-[8px_8px_0_var(--sys-ink)] relative flex max-h-[86vh] w-full max-w-lg flex-col overflow-y-auto border border-edge bg-surface"
       >
         <div className="flex items-start justify-between gap-3 border-b border-edge px-5 py-4">
           <div className="min-w-0">
             <h2 id="export-dialog-title" className="font-display text-xl leading-tight">
               导出作品
             </h2>
-            <p className="mt-1 truncate text-xs text-text-secondary">
-              {title || '未命名作品'}
-            </p>
+            <p className="mt-1 truncate text-xs text-text-secondary">{title || '未命名作品'}</p>
           </div>
           <button
             ref={closeButtonRef}
             type="button"
             onClick={onClose}
             aria-label="关闭导出对话框"
-            className="dn-focus flex h-11 w-11 shrink-0 items-center justify-center border border-edge-strong hover:bg-surface-alt"
+            className=" flex h-11 w-11 shrink-0 items-center justify-center border border-edge-strong hover:bg-surface-alt"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
         <div className="flex gap-1 border-b border-edge p-2">
-          <button type="button" onClick={() => setActiveTab('download')} aria-pressed={activeTab === 'download'} className={tabClass(activeTab === 'download')}>
+          <button
+            type="button"
+            onClick={() => setActiveTab('download')}
+            aria-pressed={activeTab === 'download'}
+            className={tabClass(activeTab === 'download')}
+          >
             <Download className="h-3.5 w-3.5" aria-hidden="true" />
             下载代码
           </button>
-          <button type="button" onClick={() => setActiveTab('deploy')} aria-pressed={activeTab === 'deploy'} className={tabClass(activeTab === 'deploy')}>
+          <button
+            type="button"
+            onClick={() => setActiveTab('deploy')}
+            aria-pressed={activeTab === 'deploy'}
+            className={tabClass(activeTab === 'deploy')}
+          >
             <Globe className="h-3.5 w-3.5" aria-hidden="true" />
             发布上网
           </button>
@@ -116,7 +124,7 @@ export default function ExportDialog({ code, title, onClose }: ExportDialogProps
               <button
                 type="button"
                 onClick={handleDownload}
-                className="dn-focus dn-interactive flex min-h-[52px] w-full items-center justify-center gap-2 bg-teal px-4 text-sm font-semibold text-on-color"
+                className=" flex min-h-[52px] w-full items-center justify-center gap-2 bg-teal px-4 text-sm font-semibold text-on-color"
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
                 下载 HTML 文件
@@ -124,7 +132,7 @@ export default function ExportDialog({ code, title, onClose }: ExportDialogProps
               <button
                 type="button"
                 onClick={handleCopy}
-                className="dn-focus flex min-h-[52px] w-full items-center justify-center gap-2 border border-edge-strong px-4 text-sm font-semibold text-text-primary hover:bg-surface-alt"
+                className=" flex min-h-[52px] w-full items-center justify-center gap-2 border border-edge-strong px-4 text-sm font-semibold text-text-primary hover:bg-surface-alt"
               >
                 {copied ? (
                   <Check className="h-4 w-4 text-emerald-ink" aria-hidden="true" />
@@ -146,7 +154,7 @@ export default function ExportDialog({ code, title, onClose }: ExportDialogProps
                       type="button"
                       onClick={() => setExpandedGuide(expanded ? null : guide.id)}
                       aria-expanded={expanded}
-                      className="dn-focus flex min-h-[64px] w-full items-center justify-between gap-3 p-4 text-left hover:bg-surface-alt"
+                      className=" flex min-h-[64px] w-full items-center justify-between gap-3 p-4 text-left hover:bg-surface-alt"
                     >
                       <span className="flex items-center gap-3">
                         <span className="flex h-9 w-9 items-center justify-center bg-teal-tint text-teal-ink">
@@ -166,9 +174,15 @@ export default function ExportDialog({ code, title, onClose }: ExportDialogProps
                         </span>
                       </span>
                       {expanded ? (
-                        <ChevronUp className="h-4 w-4 shrink-0 text-text-secondary" aria-hidden="true" />
+                        <ChevronUp
+                          className="h-4 w-4 shrink-0 text-text-secondary"
+                          aria-hidden="true"
+                        />
                       ) : (
-                        <ChevronDown className="h-4 w-4 shrink-0 text-text-secondary" aria-hidden="true" />
+                        <ChevronDown
+                          className="h-4 w-4 shrink-0 text-text-secondary"
+                          aria-hidden="true"
+                        />
                       )}
                     </button>
                     {expanded && (

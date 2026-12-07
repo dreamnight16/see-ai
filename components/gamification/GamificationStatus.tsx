@@ -4,7 +4,13 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { loadProgress, saveProgress } from '@/lib/progress';
 import { loadProjects } from '@/lib/projects';
 import type { GamificationState } from '@/lib/gamification';
-import { calculateLevel, xpForNextLevel, emptyGamification, updateStreak, awardXp } from '@/lib/gamification';
+import {
+  calculateLevel,
+  xpForNextLevel,
+  emptyGamification,
+  updateStreak,
+  awardXp,
+} from '@/lib/gamification';
 import { checkNewBadges } from '@/lib/achievements';
 import { useHydrated } from '@/hooks/useHydrated';
 import { Flame, Trophy, ChevronRight } from 'lucide-react';
@@ -68,7 +74,10 @@ function syncBadges(state: GamificationState): GamificationState {
   };
 }
 
-export default function GamificationStatus({ compact = false, onBadgeUnlock }: GamificationStatusProps) {
+export default function GamificationStatus({
+  compact = false,
+  onBadgeUnlock,
+}: GamificationStatusProps) {
   // 初始化时先补算一次徽章，处理"上次拿了但没来得及弹"的情况。
   // 放在惰性初始化里而不是 effect 里，是为了避免挂载后立刻又触发一轮渲染。
   const [gamification, setGamification] = useState<GamificationState>(() =>
@@ -79,7 +88,8 @@ export default function GamificationStatus({ compact = false, onBadgeUnlock }: G
   const view = hydrated ? gamification : SERVER_GAMIFICATION;
   const level = calculateLevel(view.xp);
   const xpProgress = xpForNextLevel(view.xp);
-  const xpPct = xpProgress.next > 0 ? Math.round((xpProgress.current / xpProgress.next) * 100) : 100;
+  const xpPct =
+    xpProgress.next > 0 ? Math.round((xpProgress.current / xpProgress.next) * 100) : 100;
 
   const handleEvent = useCallback((xpAmount: number) => {
     setGamification((prev) => syncBadges(updateStreak(awardXp(prev, xpAmount))));
@@ -90,18 +100,24 @@ export default function GamificationStatus({ compact = false, onBadgeUnlock }: G
     const cleanups: (() => void)[] = [];
     import('@/lib/events').then(({ onGameEvent }) => {
       cleanups.push(onGameEvent('lesson:completed', () => handleEvent(50)));
-      cleanups.push(onGameEvent('quiz:completed', (evt) => {
-        const score = (evt as { score: number }).score;
-        handleEvent(score >= 60 ? 30 : 10);
-      }));
+      cleanups.push(
+        onGameEvent('quiz:completed', (evt) => {
+          const score = (evt as { score: number }).score;
+          handleEvent(score >= 60 ? 30 : 10);
+        }),
+      );
       cleanups.push(onGameEvent('playground:generated', () => handleEvent(20)));
       cleanups.push(onGameEvent('exercise:completed', () => handleEvent(15)));
       cleanups.push(onGameEvent('prompt:reviewed', () => handleEvent(15)));
-      cleanups.push(onGameEvent('daily:visit', () => {
-        setGamification((prev) => syncBadges(updateStreak(prev)));
-      }));
+      cleanups.push(
+        onGameEvent('daily:visit', () => {
+          setGamification((prev) => syncBadges(updateStreak(prev)));
+        }),
+      );
     });
-    return () => { cleanups.forEach((fn) => fn()); };
+    return () => {
+      cleanups.forEach((fn) => fn());
+    };
   }, [handleEvent]);
 
   // 徽章解锁后通知外层弹窗。
@@ -131,7 +147,7 @@ export default function GamificationStatus({ compact = false, onBadgeUnlock }: G
       <Link
         href="/dashboard"
         aria-label={`等级 ${level}，已获得 ${view.totalXpEarned} 点经验，去学习数据页`}
-        className="dn-focus group hidden items-center gap-3 sm:flex"
+        className=" group hidden items-center gap-3 sm:flex"
       >
         <span className="flex h-11 min-w-[44px] items-center justify-center bg-teal px-2 font-display text-base text-on-color tabular-nums">
           {level}
@@ -156,46 +172,45 @@ export default function GamificationStatus({ compact = false, onBadgeUnlock }: G
     );
   }
 
-  // 完整版：四块信息色块，数字本身是视觉主体
+  // 完整版：一张等级凭证 + 两行记录，数字是主体，装饰让位
   return (
-    <div className="grid gap-[3px] sm:grid-cols-3">
-      <div className="flex min-h-[96px] flex-col justify-between bg-teal p-4 text-on-color">
-        <span className="see-kicker">等级</span>
-        <span className="font-display text-4xl leading-none tabular-nums">
-          Lv.{level}
-        </span>
-        <span className="text-[11px] tabular-nums">
-          累计 {view.totalXpEarned} XP
-        </span>
+    <div className="grid border border-edge-strong bg-surface sm:grid-cols-[1.15fr_0.85fr]">
+      <div className="bg-ink p-5 text-on-ink">
+        <p className="font-mono text-[10px] font-bold tracking-[2.4px] opacity-70">
+          LEVEL / LOCAL ONLY
+        </p>
+        <p className="mt-2 font-display text-5xl leading-none tabular-nums">Lv.{level}</p>
+        <p className="mt-2 text-xs tabular-nums opacity-80">累计 {view.totalXpEarned} XP</p>
+        <div
+          className="mt-5 h-2 w-full bg-[rgba(255,249,236,0.22)]"
+          role="progressbar"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={xpPct}
+          aria-label="距离下一级的进度"
+        >
+          <span className="block h-full bg-[var(--sys-on-ink)]" style={{ width: xpPct + '%' }} />
+        </div>
+        <p className="mt-2 text-[11px] tabular-nums opacity-80">
+          本级已得 {xpProgress.current} / {xpProgress.next}，还差{' '}
+          {Math.max(0, xpProgress.next - xpProgress.current)} XP
+        </p>
       </div>
 
-      <div className="card flex min-h-[96px] flex-col justify-between p-4">
-        <span className="see-kicker text-text-secondary">距离下一级</span>
-        <span className="font-display text-4xl leading-none tabular-nums">
-          {Math.max(0, xpProgress.next - xpProgress.current)}
-        </span>
-        <span className="h-2 w-full bg-surface-raised" aria-hidden="true">
-          <span className="block h-full bg-teal" style={{ width: xpPct + '%' }} />
-        </span>
-        <span className="text-[11px] tabular-nums text-text-secondary">
-          本级已得 {xpProgress.current} / {xpProgress.next}
-        </span>
-      </div>
-
-      <div className="grid grid-rows-2 gap-[3px]">
-        <div className="flex items-center gap-3 bg-amber px-4 text-on-color">
-          <Flame className="h-5 w-5 shrink-0" aria-hidden="true" />
-          <span className="font-display text-2xl leading-none tabular-nums">
+      <div className="grid grid-rows-2">
+        <div className="flex items-center gap-3 border-b border-edge p-4">
+          <Flame className="h-5 w-5 shrink-0 text-amber-ink" aria-hidden="true" />
+          <span className="font-display text-3xl leading-none tabular-nums">
             {view.currentStreak}
           </span>
-          <span className="text-xs font-semibold">天连续学习</span>
+          <span className="text-xs font-bold text-text-secondary">天连续学习</span>
         </div>
-        <div className="flex items-center gap-3 bg-violet px-4 text-on-color">
-          <Trophy className="h-5 w-5 shrink-0" aria-hidden="true" />
-          <span className="font-display text-2xl leading-none tabular-nums">
+        <div className="flex items-center gap-3 p-4">
+          <Trophy className="h-5 w-5 shrink-0 text-violet-ink" aria-hidden="true" />
+          <span className="font-display text-3xl leading-none tabular-nums">
             {view.badges.length}
           </span>
-          <span className="text-xs font-semibold">个徽章</span>
+          <span className="text-xs font-bold text-text-secondary">个徽章</span>
         </div>
       </div>
     </div>

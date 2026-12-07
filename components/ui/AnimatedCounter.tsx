@@ -22,7 +22,11 @@ interface AnimatedCounterProps {
   suffix?: string;
 }
 
-export default function AnimatedCounter({ value, duration = 1000, suffix = '' }: AnimatedCounterProps) {
+export default function AnimatedCounter({
+  value,
+  duration = 1000,
+  suffix = '',
+}: AnimatedCounterProps) {
   // 服务端与水合阶段一律按「减少动态效果」处理：直接显示最终值，
   // 这样不会先渲染 0 再跳到真实值，也不会在 effect 里同步 setState。
   const reduced = useSyncExternalStore(subscribeToMotionPreference, readReducedMotion, () => true);
@@ -59,5 +63,10 @@ export default function AnimatedCounter({ value, duration = 1000, suffix = '' }:
     return () => cancelAnimationFrame(frameRef.current);
   }, [value, duration, reduced]);
 
-  return <span className="tabular-nums">{reduced ? value : display}{suffix}</span>;
+  return (
+    <span className="tabular-nums">
+      {reduced ? value : display}
+      {suffix}
+    </span>
+  );
 }

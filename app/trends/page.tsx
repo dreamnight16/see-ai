@@ -1,20 +1,20 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import { TriangleAlert, ArrowUpRight, BookMarked, Info } from "lucide-react";
-import { loadTrendReport, getSourceNames, isStale } from "@/lib/trends";
-import ToolHeader from "@/components/shell/ToolHeader";
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { TriangleAlert, ArrowUpRight, BookMarked, Info } from 'lucide-react';
+import { loadTrendReport, getSourceNames, isStale } from '@/lib/trends';
+import ToolHeader from '@/components/shell/ToolHeader';
 
 export const metadata: Metadata = {
-  title: "本周热词 | 见 AI",
+  title: '本周热词 | 见 AI',
   description:
-    "每周自动抓一次 AI 圈的新说法，只放候选词和出处，不放机器写的解释。看到感兴趣的，自己点进原文看一眼。",
+    '每周自动抓一次 AI 圈的新说法，只放候选词和出处，不放机器写的解释。看到感兴趣的，自己点进原文看一眼。',
 };
 
 function formatTime(iso: string): string {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return iso;
-  const pad = (n: number) => String(n).padStart(2, "0");
-  return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
 }
 
 export default function TrendsPage() {
@@ -29,8 +29,8 @@ export default function TrendsPage() {
           lead="这个页面读的是仓库里的 data/trends/latest.json。那份文件由每周定时任务生成并提交回仓库，此刻还没有。"
           field="bg-amber text-on-color"
           facts={[
-            { value: "—", label: "本周条目：无数据" },
-            { value: "—", label: "候选词：无数据" },
+            { value: '—', label: '本周条目：无数据' },
+            { value: '—', label: '候选词：无数据' },
           ]}
           footnote="没有数据时页面就明说没有，不显示任何占位统计或示例数字。"
         />
@@ -50,7 +50,7 @@ export default function TrendsPage() {
     );
   }
 
-  const weekParts = report.week.split("-W");
+  const weekParts = report.week.split('-W');
   const year = weekParts[0];
   const weekNo = Number(weekParts[1]);
   const stale = isStale(report);
@@ -65,9 +65,9 @@ export default function TrendsPage() {
         lead="每周自动扫一遍 AI 圈的论文、模型和热榜，把反复出现的说法挑出来。这里只放候选词和出处，不放解释——解释一律由人写，机器写的没人核对过，放上来是给你添乱。"
         field="bg-amber text-on-color"
         facts={[
-          { value: String(report.candidates.length), label: "个新候选词" },
-          { value: String(report.stats.aiItems), label: "条筛出的 AI 条目" },
-          { value: year + " W" + weekNo, label: "报告周期" },
+          { value: String(report.candidates.length), label: '个新候选词' },
+          { value: String(report.stats.aiItems), label: '条筛出的 AI 条目' },
+          { value: year + ' W' + weekNo, label: '报告周期' },
         ]}
         footnote={`报告生成于 ${formatTime(report.generatedAt)}，共扫描 ${report.stats.totalItems} 条。这些都是机器统计，不是人确认过的事实。`}
       />
@@ -102,7 +102,8 @@ export default function TrendsPage() {
           {report.stats.failedSources.length > 0 && (
             <p className="mt-3 border-l-4 border-crimson bg-crimson-tint p-3 text-xs leading-relaxed text-text-primary">
               <span className="font-semibold text-crimson-ink">这一轮没抓到：</span>
-              {report.stats.failedSources.join("、")}。少几个源不影响结论，但下面这些词可能因此偏少。
+              {report.stats.failedSources.join('、')}
+              。少几个源不影响结论，但下面这些词可能因此偏少。
             </p>
           )}
         </section>
@@ -122,20 +123,14 @@ export default function TrendsPage() {
 
             <ul className="mt-6 grid gap-[3px] md:grid-cols-2">
               {needWriting.map((entry, i) => (
-                <li
-                  key={entry.term}
-                  className="dn-rise card p-5"
-                  style={{ ["--dn-enter-index" as string]: Math.min(i, 10) }}
-                >
+                <li key={entry.term} className=" card p-5">
                   <div className="flex items-baseline justify-between gap-3">
                     <h3 className="font-display text-xl leading-tight">{entry.term}</h3>
                     <span className="shrink-0 text-xs tabular-nums text-text-secondary">
                       这周 {entry.hits} 次
                     </span>
                   </div>
-                  <p className="mt-2 text-xs text-text-secondary">
-                    {entry.sources.join("、")}
-                  </p>
+                  <p className="mt-2 text-xs text-text-secondary">{entry.sources.join('、')}</p>
                   <ul className="mt-3 border-t border-edge">
                     {entry.samples.map((sample) => (
                       <li key={sample.url} className="border-b border-edge last:border-b-0">
@@ -143,9 +138,12 @@ export default function TrendsPage() {
                           href={sample.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="dn-focus flex min-h-[44px] items-start gap-2 py-2.5 text-xs leading-relaxed text-text-primary hover:bg-surface-alt"
+                          className=" flex min-h-[44px] items-start gap-2 py-2.5 text-xs leading-relaxed text-text-primary hover:bg-surface-alt"
                         >
-                          <ArrowUpRight className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-ink" aria-hidden="true" />
+                          <ArrowUpRight
+                            className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-ink"
+                            aria-hidden="true"
+                          />
                           <span>{sample.title}</span>
                           <span className="sr-only">（在新标签页打开原文）</span>
                         </a>
@@ -178,23 +176,19 @@ export default function TrendsPage() {
           ) : (
             <ul className="mt-6 grid gap-[3px] sm:grid-cols-2 lg:grid-cols-3">
               {report.candidates.map((c, i) => (
-                <li
-                  key={c.term}
-                  className="dn-rise flex flex-col bg-amber p-4 text-on-color"
-                  style={{ ["--dn-enter-index" as string]: Math.min(i, 14) }}
-                >
+                <li key={c.term} className=" flex flex-col bg-amber p-4 text-on-color">
                   <div className="flex items-baseline justify-between gap-3">
                     <h3 className="font-display text-xl leading-tight">{c.term}</h3>
                     <span className="shrink-0 text-xs tabular-nums">{c.hits} 次</span>
                   </div>
                   <p className="mt-2 text-[11px]">
-                    {c.sources.join("、")} · 首次 {c.firstSeen}
+                    {c.sources.join('、')} · 首次 {c.firstSeen}
                   </p>
                   <a
                     href={c.sampleUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="dn-focus mt-3 flex flex-1 items-start gap-1.5 border-t-2 border-[var(--dn-ink-primary)] pt-2.5 text-[11px] leading-relaxed"
+                    className=" mt-3 flex flex-1 items-start gap-1.5 border-t-2 border-[var(--sys-ink)] pt-2.5 text-[11px] leading-relaxed"
                   >
                     <ArrowUpRight className="mt-0.5 h-3 w-3 shrink-0" aria-hidden="true" />
                     <span className="line-clamp-3">{c.sampleTitle}</span>
@@ -220,7 +214,7 @@ export default function TrendsPage() {
                 <li key={c.term}>
                   <Link
                     href="/glossary"
-                    className="dn-focus inline-flex min-h-[44px] items-center gap-2 border border-edge-strong bg-surface px-3.5 text-sm text-text-primary hover:bg-surface-alt"
+                    className=" inline-flex min-h-[44px] items-center gap-2 border border-edge-strong bg-surface px-3.5 text-sm text-text-primary hover:bg-surface-alt"
                   >
                     {c.term}
                     <span className="text-[11px] tabular-nums text-text-secondary">{c.hits}</span>
@@ -246,7 +240,7 @@ export default function TrendsPage() {
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="dn-focus flex min-h-[52px] items-start gap-3 py-3 hover:bg-surface-alt"
+                  className=" flex min-h-[52px] items-start gap-3 py-3 hover:bg-surface-alt"
                 >
                   <span className="mt-0.5 shrink-0 bg-surface-raised px-2 py-0.5 text-[11px] text-text-primary">
                     {item.source}
@@ -264,12 +258,19 @@ export default function TrendsPage() {
         <div className="mt-[var(--see-section)] flex max-w-[68ch] items-start gap-3 border-l-4 border-cyan bg-cyan-tint p-5">
           <Info className="mt-0.5 h-4 w-4 shrink-0 text-cyan-ink" aria-hidden="true" />
           <p className="text-xs leading-relaxed text-text-primary">
-            <BookMarked className="mr-1 inline h-3.5 w-3.5 align-[-2px] text-cyan-ink" aria-hidden="true" />
+            <BookMarked
+              className="mr-1 inline h-3.5 w-3.5 align-[-2px] text-cyan-ink"
+              aria-hidden="true"
+            />
             这是个信号板，不是课程。候选词只代表「这周有人在说」，不代表「它是个值得学的东西」。
-            真正沉淀下来的解释在{" "}
-            <Link href="/glossary" className="see-link">名词表</Link>
-            ，想系统学一条主线的话，回{" "}
-            <Link href="/" className="see-link">课程表</Link>
+            真正沉淀下来的解释在{' '}
+            <Link href="/glossary" className="see-link">
+              名词表
+            </Link>
+            ，想系统学一条主线的话，回{' '}
+            <Link href="/" className="see-link">
+              课程表
+            </Link>
             挑一条轨道。
           </p>
         </div>

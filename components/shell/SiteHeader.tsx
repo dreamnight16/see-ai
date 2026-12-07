@@ -6,15 +6,6 @@ import { usePathname } from 'next/navigation';
 import { Menu, X, Compass } from 'lucide-react';
 import GamificationStatus from '@/components/gamification/GamificationStatus';
 
-/**
- * 全站顶部导航。
- *
- * 顶栏是覆盖层，用 DNDL 的 Acrylic 材质；materials.css 在模糊不可用、
- * 用户关掉透明效果、prefers-reduced-transparency 和强制颜色模式下都会
- * 退回不透明 Surface，所以内容可读性不依赖 backdrop-filter。
- *
- * 当前所在位置用「色块 + 下边框」两个线索表示，不只靠颜色。
- */
 const NAV = [
   { href: '/', label: '课程表' },
   { href: '/prompts', label: '提示词库' },
@@ -31,7 +22,6 @@ function isCurrent(pathname: string, href: string): boolean {
 }
 
 interface SiteHeaderProps {
-  /** 徽章解锁后交给外层排队弹窗；顶栏里的进度组件负责触发 */
   onBadgeUnlock?: (badgeId: string) => void;
 }
 
@@ -43,17 +33,39 @@ export default function SiteHeader({ onBadgeUnlock }: SiteHeaderProps = {}) {
 
   const close = useCallback(() => {
     setOpen(false);
-    // 关闭后把焦点还给触发元素，用户不会丢位置
     menuButtonRef.current?.focus();
   }, []);
 
-  // Escape 关闭；打开时锁住底层滚动，但不卸载底层页面
   useEffect(() => {
     if (!open) return;
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape') {
         event.stopPropagation();
         close();
+        return;
+      }
+      // aria-modal 声明了模态，Tab 就不能把焦点送回遮罩后的页面。
+      if (event.key === 'Tab') {
+        const root = drawerRef.current;
+        if (!root) return;
+        const focusable = Array.from(
+          root.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+          ),
+        ).filter((el) => el.offsetParent !== null);
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (
+          event.shiftKey &&
+          (document.activeElement === first || document.activeElement === root)
+        ) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     }
     document.addEventListener('keydown', onKeyDown);
@@ -68,73 +80,65 @@ export default function SiteHeader({ onBadgeUnlock }: SiteHeaderProps = {}) {
 
   return (
     <>
-      <header className="see-shell-header dn-acrylic fixed inset-x-0 top-0 z-20 flex h-[var(--see-header-h)] items-center gap-3 px-4 sm:px-6">
-        <Link
-          href="/"
-          className="see-brand dn-focus flex min-h-[44px] min-w-11 shrink-0 items-center gap-2.5"
-          aria-label="见 AI 课程首页"
-        >
-          <span className="flex h-9 w-9 items-center justify-center bg-teal text-[15px] font-semibold text-on-color">
-            见
-          </span>
-          <span className="hidden flex-col leading-none sm:flex">
-            <span className="font-display text-[17px] leading-none">见 AI</span>
-            <span className="mt-1 text-[10px] font-semibold uppercase tracking-[2.2px] text-muted">
-              AI Literacy
+      <header className="see-header">
+        <div className="see-header-in">
+          <Link href="/" className="see-mark" aria-label="见 AI 课程首页">
+            <span className="see-mark-glyph" aria-hidden="true">
+              见
             </span>
-          </span>
-        </Link>
-
-        <nav aria-label="主导航" className="hidden lg:flex lg:items-center lg:gap-1">
-          {NAV.map((item) => {
-            const current = isCurrent(pathname, item.href);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={current ? 'page' : undefined}
-                className={
-                  'dn-focus flex min-h-[44px] items-center border-b-[3px] px-3 text-sm transition-colors ' +
-                  (current
-                    ? 'border-teal font-semibold text-teal-ink'
-                    : 'border-transparent text-text-secondary hover:border-steel hover:text-text-primary')
-                }
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
-
-        <div className="ml-auto flex items-center gap-2">
-          <GamificationStatus compact onBadgeUnlock={onBadgeUnlock} />
-          <Link
-            href="/start"
-            className="dn-focus dn-interactive hidden min-h-[44px] items-center gap-2 bg-teal px-4 text-sm font-semibold text-on-color sm:inline-flex"
-          >
-            <Compass className="h-4 w-4" />
-            我该从哪开始
+            <span className="flex flex-col leading-none">
+              <span className="font-display text-[15px] font-black leading-none sm:text-[18px]">
+                见 AI
+              </span>
+              <span className="mt-1 hidden font-mono text-[9px] uppercase tracking-[0.22em] text-muted sm:block">
+                AI Literacy
+              </span>
+            </span>
           </Link>
-          <button
-            ref={menuButtonRef}
-            type="button"
-            onClick={() => setOpen(true)}
-            aria-label="打开导航菜单"
-            aria-expanded={open}
-            className="dn-focus flex h-11 w-11 items-center justify-center border border-edge-strong text-text-primary lg:hidden"
-          >
-            <Menu className="h-5 w-5" />
-          </button>
+
+          <nav aria-label="主导航" className="hidden lg:flex lg:items-center lg:gap-0.5">
+            {NAV.map((item) => {
+              const current = isCurrent(pathname, item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={current ? 'page' : undefined}
+                  className="see-nav-link"
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="ml-auto flex items-center gap-2">
+            <GamificationStatus compact onBadgeUnlock={onBadgeUnlock} />
+            <Link href="/start" className="see-action see-action-ghost hidden sm:inline-flex">
+              <Compass className="h-4 w-4" aria-hidden="true" />
+              从哪开始
+            </Link>
+            <button
+              ref={menuButtonRef}
+              type="button"
+              onClick={() => setOpen(true)}
+              aria-label="打开导航菜单"
+              aria-expanded={open}
+              className="flex h-11 w-11 items-center justify-center rounded-[14px_14px_14px_4px] border-[1.5px] border-edge-strong bg-surface text-text-primary lg:hidden"
+            >
+              <Menu className="h-5 w-5" aria-hidden="true" />
+            </button>
+          </div>
         </div>
       </header>
 
       {open && (
-        <div className="fixed inset-0 z-40 lg:hidden">
+        <div className="fixed inset-0 z-[70] lg:hidden">
           <button
             type="button"
             aria-label="关闭导航菜单"
             onClick={close}
-            className="absolute inset-0 h-full w-full cursor-default bg-[var(--dn-overlay)]"
+            className="absolute inset-0 h-full w-full cursor-default bg-[rgba(25,26,22,0.55)]"
           />
           <div
             ref={drawerRef}
@@ -142,17 +146,17 @@ export default function SiteHeader({ onBadgeUnlock }: SiteHeaderProps = {}) {
             aria-modal="true"
             aria-label="导航菜单"
             tabIndex={-1}
-            className="dn-elevation-4 absolute inset-y-0 right-0 flex w-[86%] max-w-[340px] flex-col bg-surface outline-none"
+            className="absolute inset-y-0 right-0 flex w-[88%] max-w-[350px] flex-col border-l-[1.5px] border-ink bg-surface outline-none"
           >
-            <div className="flex items-center justify-between border-b border-edge px-4 py-3">
-              <span className="see-kicker text-text-secondary">导航</span>
+            <div className="flex items-center justify-between border-b-[1.5px] border-edge px-4 py-3">
+              <span className="see-kicker">导航 / NAV</span>
               <button
                 type="button"
                 onClick={close}
                 aria-label="关闭导航菜单"
-                className="dn-focus flex h-11 w-11 items-center justify-center border border-edge-strong"
+                className="flex h-11 w-11 items-center justify-center rounded-[14px_14px_14px_4px] border-[1.5px] border-edge-strong"
               >
-                <X className="h-5 w-5" />
+                <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
             <nav aria-label="移动端主导航" className="flex-1 overflow-y-auto py-2">
@@ -165,9 +169,9 @@ export default function SiteHeader({ onBadgeUnlock }: SiteHeaderProps = {}) {
                     onClick={() => setOpen(false)}
                     aria-current={current ? 'page' : undefined}
                     className={
-                      'dn-focus flex min-h-[48px] items-center gap-3 px-4 text-base ' +
+                      'flex min-h-[50px] items-center gap-3 border-b border-edge px-4 text-[15px] font-bold ' +
                       (current
-                        ? 'bg-teal text-on-color font-semibold'
+                        ? 'bg-primary text-on-color'
                         : 'text-text-primary hover:bg-surface-alt')
                     }
                   >
@@ -178,22 +182,22 @@ export default function SiteHeader({ onBadgeUnlock }: SiteHeaderProps = {}) {
               <Link
                 href="/start"
                 onClick={() => setOpen(false)}
-                className="dn-focus flex min-h-[48px] items-center gap-3 px-4 text-base text-text-primary hover:bg-surface-alt"
+                className="flex min-h-[50px] items-center gap-3 border-b border-edge px-4 text-[15px] font-bold text-text-primary hover:bg-surface-alt"
               >
                 我该从哪开始
               </Link>
               <Link
                 href="/visualizations"
                 onClick={() => setOpen(false)}
-                className="dn-focus flex min-h-[48px] items-center gap-3 px-4 text-base text-text-primary hover:bg-surface-alt"
+                className="flex min-h-[50px] items-center gap-3 border-b border-edge px-4 text-[15px] font-bold text-text-primary hover:bg-surface-alt"
               >
                 可视化演示
               </Link>
             </nav>
-            <div className="border-t border-edge px-4 py-3">
+            <div className="border-t-[1.5px] border-edge px-4 py-3">
               <a
                 href="https://dreamnight.net.cn"
-                className="see-link dn-focus inline-flex min-h-[44px] items-center text-xs"
+                className="see-link inline-flex min-h-[44px] items-center text-xs"
               >
                 返回 DreamNight 博客
               </a>

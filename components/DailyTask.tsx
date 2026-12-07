@@ -1,11 +1,11 @@
-"use client";
+'use client';
 
-import { useSyncExternalStore } from "react";
-import Link from "next/link";
-import { ArrowRight, CalendarDays } from "lucide-react";
-import { promptTemplates } from "@/lib/prompt-library";
-import { practiceScenarios } from "@/lib/practice-scenarios";
-import CopyButton from "@/components/CopyButton";
+import { useSyncExternalStore } from 'react';
+import Link from 'next/link';
+import { ArrowRight, CalendarDays } from 'lucide-react';
+import { promptTemplates } from '@/lib/prompt-library';
+import { practiceScenarios } from '@/lib/practice-scenarios';
+import CopyButton from '@/components/CopyButton';
 
 /**
  * 每天换一条的"今天就试这一件"。
@@ -15,9 +15,7 @@ import CopyButton from "@/components/CopyButton";
 function pickIndexForToday(length: number): number {
   if (length <= 0) return 0;
   const now = new Date();
-  const days = Math.floor(
-    Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000,
-  );
+  const days = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
   return days % length;
 }
 
@@ -81,7 +79,7 @@ export default function DailyTask() {
         {scenario && (
           <Link
             href="/practice"
-            className="dn-focus see-link ml-auto inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold"
+            className=" see-link ml-auto inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold"
           >
             想先练一遍？去练习场
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

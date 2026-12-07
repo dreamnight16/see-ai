@@ -1,12 +1,12 @@
-"use client";
+'use client';
 
-import { useState, useRef, useEffect, useSyncExternalStore } from "react";
-import { Send, Bot, User, Sparkles, Loader2 } from "lucide-react";
-import SocraticToggle from "./chat/SocraticToggle";
-import { getRepository } from "@/lib/repository";
+import { useState, useRef, useEffect, useSyncExternalStore } from 'react';
+import { Send, Bot, User, Sparkles, Loader2 } from 'lucide-react';
+import SocraticToggle from './chat/SocraticToggle';
+import { getRepository } from '@/lib/repository';
 
 /** 「回答方式」偏好的存储键；0.1 起就在用这个键，不能改名 */
-const SOCRATIC_KEY = "vibe-coding-socratic";
+const SOCRATIC_KEY = 'vibe-coding-socratic';
 
 /**
  * 「回答方式」偏好是一个外部状态：它住在 localStorage 里，服务端读不到。
@@ -24,15 +24,15 @@ const socraticListeners = new Set<() => void>();
 function subscribeSocratic(onStoreChange: () => void) {
   socraticListeners.add(onStoreChange);
   // 另一个标签页改了偏好，这边也跟着变
-  window.addEventListener("storage", onStoreChange);
+  window.addEventListener('storage', onStoreChange);
   return () => {
     socraticListeners.delete(onStoreChange);
-    window.removeEventListener("storage", onStoreChange);
+    window.removeEventListener('storage', onStoreChange);
   };
 }
 
 function readSocratic() {
-  return getRepository().getItem(SOCRATIC_KEY) === "true";
+  return getRepository().getItem(SOCRATIC_KEY) === 'true';
 }
 
 function writeSocratic(next: boolean) {
@@ -46,7 +46,7 @@ function serverSocratic() {
 }
 
 interface Message {
-  role: "user" | "assistant";
+  role: 'user' | 'assistant';
   content: string;
 }
 
@@ -60,9 +60,18 @@ function TypingDots() {
   return (
     <span className="inline-flex items-center gap-1.5">
       <span className="sr-only">正在输入</span>
-      <span aria-hidden="true" className="h-1.5 w-1.5 bg-teal-ink animate-bounce [animation-delay:0ms]" />
-      <span aria-hidden="true" className="h-1.5 w-1.5 bg-teal-ink animate-bounce [animation-delay:150ms]" />
-      <span aria-hidden="true" className="h-1.5 w-1.5 bg-teal-ink animate-bounce [animation-delay:300ms]" />
+      <span
+        aria-hidden="true"
+        className="h-1.5 w-1.5 bg-teal-ink animate-bounce [animation-delay:0ms]"
+      />
+      <span
+        aria-hidden="true"
+        className="h-1.5 w-1.5 bg-teal-ink animate-bounce [animation-delay:150ms]"
+      />
+      <span
+        aria-hidden="true"
+        className="h-1.5 w-1.5 bg-teal-ink animate-bounce [animation-delay:300ms]"
+      />
     </span>
   );
 }
@@ -70,18 +79,14 @@ function TypingDots() {
 export default function ChatInterface() {
   const [messages, setMessages] = useState<Message[]>([
     {
-      role: "assistant",
+      role: 'assistant',
       content:
-        "你好，我是课程里的可选学习助手。正文、练习和进度都在这里，不需要我也能继续。\n\n卡住时，把具体的一段代码或一句话贴过来就好。我们可以一起拆概念、改描述，或者把一个小想法拆成几步来做。",
+        '你好，我是课程里的可选学习助手。正文、练习和进度都在这里，不需要我也能继续。\n\n卡住时，把具体的一段代码或一句话贴过来就好。我们可以一起拆概念、改描述，或者把一个小想法拆成几步来做。',
     },
   ]);
-  const [input, setInput] = useState("");
+  const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
-  const socraticMode = useSyncExternalStore(
-    subscribeSocratic,
-    readSocratic,
-    serverSocratic,
-  );
+  const socraticMode = useSyncExternalStore(subscribeSocratic, readSocratic, serverSocratic);
   const containerRef = useRef<HTMLDivElement>(null);
   const isNearBottom = useRef(true);
 
@@ -97,15 +102,15 @@ export default function ChatInterface() {
     e.preventDefault();
     if (!input.trim() || loading) return;
 
-    const userMsg: Message = { role: "user", content: input.trim() };
+    const userMsg: Message = { role: 'user', content: input.trim() };
     setMessages((prev) => [...prev, userMsg]);
-    setInput("");
+    setInput('');
     setLoading(true);
 
     try {
-      const response = await fetch("/api/agent", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
+      const response = await fetch('/api/agent', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           messages: [...messages, userMsg],
           mode: socraticMode ? 'socratic' : 'direct',
@@ -113,15 +118,15 @@ export default function ChatInterface() {
       });
 
       if (!response.ok || !response.body) {
-        const err = await response.json().catch(() => ({} as { error?: string }));
-        throw new Error(err.error || "请求失败");
+        const err = await response.json().catch(() => ({}) as { error?: string });
+        throw new Error(err.error || '请求失败');
       }
 
       const reader = response.body.getReader();
       const decoder = new TextDecoder();
-      let assistantContent = "";
+      let assistantContent = '';
 
-      setMessages((prev) => [...prev, { role: "assistant", content: "" }]);
+      setMessages((prev) => [...prev, { role: 'assistant', content: '' }]);
 
       while (true) {
         const { done, value } = await reader.read();
@@ -131,22 +136,19 @@ export default function ChatInterface() {
         setMessages((prev) => {
           const next = [...prev];
           next[next.length - 1] = {
-            role: "assistant",
+            role: 'assistant',
             content: assistantContent,
           };
           return next;
         });
       }
     } catch (err) {
-      const msg =
-        err instanceof Error
-          ? err.message
-          : "这次没有接上学习助手。";
+      const msg = err instanceof Error ? err.message : '这次没有接上学习助手。';
       setMessages((prev) => [
         ...prev,
         {
-          role: "assistant",
-            content: `${msg}\n\n没关系，课程正文、练习、测验和进度不会受影响。等服务恢复后再回来问就行。`,
+          role: 'assistant',
+          content: `${msg}\n\n没关系，课程正文、练习、测验和进度不会受影响。等服务恢复后再回来问就行。`,
         },
       ]);
     } finally {
@@ -173,7 +175,7 @@ export default function ChatInterface() {
       </div>
 
       {/* Messages：原来那层 radial-gradient 只是装饰，换成画布底色，
-          让「用户 = 品牌实色块 / 助手 = 带描边的浅色块」这组对比自己说话。 */}
+ 让「用户 = 品牌实色块 / 助手 = 带描边的浅色块」这组对比自己说话。 */}
       <div
         ref={containerRef}
         onScroll={(e) => {
@@ -183,21 +185,16 @@ export default function ChatInterface() {
         className="min-h-[300px] flex-1 space-y-5 overflow-y-auto bg-canvas p-4 sm:p-5"
       >
         {messages.map((msg, i) => (
-          <div
-            key={i}
-            className={`flex gap-3 ${
-              msg.role === "user" ? "flex-row-reverse" : ""
-            }`}
-          >
+          <div key={i} className={`flex gap-3 ${msg.role === 'user' ? 'flex-row-reverse' : ''}`}>
             {/* Avatar：直角方块，不用圆形头像 */}
             <div
               className={`flex h-9 w-9 shrink-0 items-center justify-center ${
-                msg.role === "user"
-                  ? "bg-teal text-on-color"
-                  : "border border-edge bg-teal-tint text-teal-ink"
+                msg.role === 'user'
+                  ? 'bg-teal text-on-color'
+                  : 'border border-edge bg-teal-tint text-teal-ink'
               }`}
             >
-              {msg.role === "user" ? (
+              {msg.role === 'user' ? (
                 <User className="h-4 w-4" aria-hidden="true" />
               ) : (
                 <Sparkles className="h-4 w-4" aria-hidden="true" />
@@ -207,15 +204,14 @@ export default function ChatInterface() {
             {/* Bubble */}
             <div
               className={`max-w-[80%] px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap ${
-                msg.role === "user"
-                  ? "bg-teal text-on-color"
-                  : "border border-edge bg-surface text-text-primary"
+                msg.role === 'user'
+                  ? 'bg-teal text-on-color'
+                  : 'border border-edge bg-surface text-text-primary'
               }`}
             >
               {/* 头像图标是装饰性的，谁在说话要用文字说清楚 */}
-              <span className="sr-only">{msg.role === "user" ? "你说：" : "助手说："}</span>
-              {msg.content ||
-                (loading && i === messages.length - 1 ? <TypingDots /> : null)}
+              <span className="sr-only">{msg.role === 'user' ? '你说：' : '助手说：'}</span>
+              {msg.content || (loading && i === messages.length - 1 ? <TypingDots /> : null)}
             </div>
           </div>
         ))}
@@ -232,13 +228,13 @@ export default function ChatInterface() {
           onChange={(e) => setInput(e.target.value)}
           placeholder="说说你卡在哪里..."
           aria-label="给学习助手发消息"
-          className="dn-focus min-h-[44px] min-w-0 flex-1 border border-edge-strong bg-surface px-4 text-sm placeholder:text-text-secondary"
+          className=" min-h-[44px] min-w-0 flex-1 border border-edge-strong bg-surface px-4 text-sm placeholder:text-text-secondary"
         />
         <button
           type="submit"
           disabled={loading || !input.trim()}
           aria-label="发送"
-          className="dn-focus dn-interactive flex h-11 w-11 shrink-0 items-center justify-center bg-teal text-on-color disabled:cursor-not-allowed disabled:opacity-40"
+          className=" flex h-11 w-11 shrink-0 items-center justify-center bg-teal text-on-color disabled:cursor-not-allowed disabled:opacity-40"
         >
           {loading ? (
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />

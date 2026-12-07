@@ -28,7 +28,7 @@ export default function ShowcasePage() {
         <div className="mt-12 border-t border-edge pt-8">
           <Link
             href="/lesson/3-1"
-            className="dn-focus dn-interactive inline-flex min-h-[48px] items-center gap-2 bg-teal px-6 text-sm font-semibold text-on-color"
+            className=" inline-flex min-h-[48px] items-center gap-2 bg-teal px-6 text-sm font-semibold text-on-color"
           >
             继续创作
           </Link>

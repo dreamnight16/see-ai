@@ -1,11 +1,11 @@
-"use client";
+'use client';
 
-import { useMemo, useState } from "react";
-import Link from "next/link";
-import { ArrowRight, RotateCcw } from "lucide-react";
-import { tracks, type TrackId } from "@/lib/tracks";
-import { getTrackStart, getLessonsByTrack } from "@/lib/lessons";
-import { trackVisual } from "@/components/track-visuals";
+import { useMemo, useState } from 'react';
+import Link from 'next/link';
+import { ArrowRight, RotateCcw } from 'lucide-react';
+import { tracks, type TrackId } from '@/lib/tracks';
+import { getTrackStart, getLessonsByTrack } from '@/lib/lessons';
+import { trackVisual } from '@/components/track-visuals';
 
 interface Option {
   label: string;
@@ -22,94 +22,94 @@ interface Question {
 
 const QUESTIONS: Question[] = [
   {
-    id: "now",
-    title: "你现在跟 AI 是什么关系？",
-    sub: "没有标准答案，照实选就行。",
+    id: 'now',
+    title: '你现在跟 AI 是什么关系？',
+    sub: '没有标准答案，照实选就行。',
     options: [
       {
-        label: "手机里有豆包，但基本就是闲聊",
-        hint: "问点琐事、让它写两句祝福语，没了",
+        label: '手机里有豆包，但基本就是闲聊',
+        hint: '问点琐事、让它写两句祝福语，没了',
         weights: { basics: 3, campus: 2 },
       },
       {
-        label: "偶尔用它写点东西，感觉一般",
-        hint: "试过几次，出来的东西不像样就放弃了",
+        label: '偶尔用它写点东西，感觉一般',
+        hint: '试过几次，出来的东西不像样就放弃了',
         weights: { campus: 3, skill: 1 },
       },
       {
-        label: "用得挺多，就是结果总差点意思",
-        hint: "会用了，但每次都要改好几轮",
+        label: '用得挺多，就是结果总差点意思',
+        hint: '会用了，但每次都要改好几轮',
         weights: { skill: 3, campus: 1 },
       },
     ],
   },
   {
-    id: "goal",
-    title: "眼下最想用它解决哪件事？",
-    sub: "挑最急的那件，别的以后再说。",
+    id: 'goal',
+    title: '眼下最想用它解决哪件事？',
+    sub: '挑最急的那件，别的以后再说。',
     options: [
       {
-        label: "作业、论文和考试",
-        hint: "写不出来、不会查资料、复习没头绪",
+        label: '作业、论文和考试',
+        hint: '写不出来、不会查资料、复习没头绪',
         weights: { campus: 3 },
       },
       {
-        label: "社团、汇报、简历和实习",
-        hint: "策划活动、做汇报、投简历",
+        label: '社团、汇报、简历和实习',
+        hint: '策划活动、做汇报、投简历',
         weights: { campus: 3 },
       },
       {
-        label: "做点能发出去的东西",
-        hint: "海报、短视频、公众号、小红书",
+        label: '做点能发出去的东西',
+        hint: '海报、短视频、公众号、小红书',
         weights: { create: 3 },
       },
       {
-        label: "自己动手做个小工具或网页",
-        hint: "想做出一个真能用起来的东西",
+        label: '自己动手做个小工具或网页',
+        hint: '想做出一个真能用起来的东西',
         weights: { code: 3 },
       },
       {
-        label: "就是想搞明白 AI 到底是什么",
-        hint: "不想稀里糊涂地用",
+        label: '就是想搞明白 AI 到底是什么',
+        hint: '不想稀里糊涂地用',
         weights: { basics: 3 },
       },
     ],
   },
   {
-    id: "worry",
-    title: "有件事你更担心？",
-    sub: "这条会影响我给你排的顺序。",
+    id: 'worry',
+    title: '有件事你更担心？',
+    sub: '这条会影响我给你排的顺序。',
     options: [
       {
-        label: "用它写作业会不会算抄袭",
-        hint: "怕被查出来",
+        label: '用它写作业会不会算抄袭',
+        hint: '怕被查出来',
         weights: { trust: 3, campus: 1 },
       },
       {
-        label: "怕它一本正经地胡说",
-        hint: "把编的东西当真了",
+        label: '怕它一本正经地胡说',
+        hint: '把编的东西当真了',
         weights: { trust: 3 },
       },
       {
-        label: "怕自己的信息被它拿走",
-        hint: "照片、聊天记录、个人信息",
+        label: '怕自己的信息被它拿走',
+        hint: '照片、聊天记录、个人信息',
         weights: { trust: 3 },
       },
       {
-        label: "还没想那么远，先学会用",
-        hint: "先跑起来再说",
+        label: '还没想那么远，先学会用',
+        hint: '先跑起来再说',
         weights: { skill: 1 },
       },
     ],
   },
   {
-    id: "time",
-    title: "每天大概能挤出多少时间？",
-    sub: "影响的是节奏，不是内容。",
+    id: 'time',
+    title: '每天大概能挤出多少时间？',
+    sub: '影响的是节奏，不是内容。',
     options: [
-      { label: "10 分钟以内", hint: "一次一节，慢慢来", weights: {} },
-      { label: "半小时左右", hint: "一天一到两节", weights: {} },
-      { label: "有空就多学点", hint: "想快一点走完一条轨道", weights: {} },
+      { label: '10 分钟以内', hint: '一次一节，慢慢来', weights: {} },
+      { label: '半小时左右', hint: '一天一到两节', weights: {} },
+      { label: '有空就多学点', hint: '想快一点走完一条轨道', weights: {} },
     ],
   },
 ];
@@ -172,21 +172,19 @@ export default function StartWizard() {
                   <li
                     key={track.id}
                     className={
-                      "flex flex-col gap-5 p-5 sm:flex-row sm:items-start sm:justify-between " +
-                      (isFirst ? visual.field : "border border-edge bg-surface")
+                      'flex flex-col gap-5 p-5 sm:flex-row sm:items-start sm:justify-between ' +
+                      (isFirst ? visual.field : 'border border-edge bg-surface')
                     }
                   >
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-3">
                         <span
                           className={
-                            "inline-flex min-h-[28px] items-center gap-1.5 px-2 text-xs font-semibold " +
-                            (isFirst
-                              ? "bg-[var(--dn-ink-primary)] text-on-ink"
-                              : "bg-teal text-on-color")
+                            'inline-flex min-h-[28px] items-center gap-1.5 px-2 text-xs font-semibold ' +
+                            (isFirst ? 'bg-[var(--sys-ink)] text-on-ink' : 'bg-teal text-on-color')
                           }
                         >
-                          {isFirst ? "先学这个" : "接着学这个"}
+                          {isFirst ? '先学这个' : '接着学这个'}
                         </span>
                         <h3 className="font-display text-2xl leading-tight">{track.name}</h3>
                       </div>
@@ -200,12 +198,10 @@ export default function StartWizard() {
 
                     {start && (
                       <Link
-                        href={"/lesson/" + start}
+                        href={'/lesson/' + start}
                         className={
-                          "dn-focus dn-interactive inline-flex min-h-[48px] shrink-0 items-center gap-2 px-5 text-sm font-semibold " +
-                          (isFirst
-                            ? "bg-[var(--dn-ink-primary)] text-on-ink"
-                            : "bg-teal text-on-color")
+                          ' inline-flex min-h-[48px] shrink-0 items-center gap-2 px-5 text-sm font-semibold ' +
+                          (isFirst ? 'bg-[var(--sys-ink)] text-on-ink' : 'bg-teal text-on-color')
                         }
                       >
                         开始第一节
@@ -227,14 +223,14 @@ export default function StartWizard() {
           <div className="mt-4 flex flex-wrap gap-3">
             <Link
               href="/lesson/ai-1-1"
-              className="dn-focus inline-flex min-h-[44px] items-center border border-edge-strong px-4 text-xs font-semibold text-text-primary hover:bg-surface-alt"
+              className=" inline-flex min-h-[44px] items-center border border-edge-strong px-4 text-xs font-semibold text-text-primary hover:bg-surface-alt"
             >
               先看「认识 AI」的第一节
             </Link>
             <button
               type="button"
               onClick={reset}
-              className="dn-focus inline-flex min-h-[44px] items-center gap-1.5 border border-edge-strong px-4 text-xs font-semibold text-text-primary hover:bg-surface-alt"
+              className=" inline-flex min-h-[44px] items-center gap-1.5 border border-edge-strong px-4 text-xs font-semibold text-text-primary hover:bg-surface-alt"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               重新选一次
@@ -254,12 +250,12 @@ export default function StartWizard() {
           <li key={item.id} className="flex flex-1 items-center gap-2">
             <span
               className={
-                "flex h-8 flex-1 items-center justify-center text-xs font-semibold tabular-nums " +
+                'flex h-8 flex-1 items-center justify-center text-xs font-semibold tabular-nums ' +
                 (i < step
-                  ? "bg-teal text-on-color"
+                  ? 'bg-teal text-on-color'
                   : i === step
-                    ? "bg-teal text-on-color"
-                    : "border border-edge-strong text-text-secondary")
+                    ? 'bg-teal text-on-color'
+                    : 'border border-edge-strong text-text-secondary')
               }
             >
               {i + 1}
@@ -280,7 +276,7 @@ export default function StartWizard() {
             <button
               type="button"
               onClick={() => pick(i)}
-              className="dn-focus flex min-h-[64px] w-full items-center gap-4 border border-edge-strong bg-surface px-4 py-3 text-left transition-colors hover:bg-surface-alt"
+              className=" flex min-h-[64px] w-full items-center gap-4 border border-edge-strong bg-surface px-4 py-3 text-left transition-colors hover:bg-surface-alt"
             >
               <span
                 className="flex h-8 w-8 shrink-0 items-center justify-center bg-surface-raised font-mono text-xs font-semibold text-text-primary"
@@ -304,7 +300,7 @@ export default function StartWizard() {
         <button
           type="button"
           onClick={() => setStep((s) => s - 1)}
-          className="dn-focus mt-5 inline-flex min-h-[44px] items-center text-xs font-semibold text-text-primary underline underline-offset-4"
+          className=" mt-5 inline-flex min-h-[44px] items-center text-xs font-semibold text-text-primary underline underline-offset-4"
         >
           上一题
         </button>
