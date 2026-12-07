@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-30T09:49:29Z",
-  "week": "2026-W49",
+  "generatedAt": "2026-12-07T09:46:52Z",
+  "week": "2026-W50",
   "stats": {
     "totalItems": 171,
-    "aiItems": 51,
+    "aiItems": 55,
     "sourceCounts": {
       "Hugging Face 每日论文": 50,
       "arXiv cs.AI": 40,
@@ -18,373 +18,410 @@
   },
   "candidates": [
     {
+      "term": "EMG",
+      "hits": 2,
+      "sources": [
+        "arXiv cs.AI"
+      ],
+      "sampleTitle": "PhysioBind: Multimodal Alignment and Generation of 3D Keypoints Sequence, IMU, EMG, and Text with Explainable AI Support",
+      "sampleUrl": "http://arxiv.org/abs/2612.07834v1",
+      "inGlossary": false,
+      "firstSeen": "2026-W50"
+    },
+    {
       "term": "RL",
-      "hits": 3,
+      "hits": 2,
       "sources": [
-        "Hugging Face 每日论文"
+        "arXiv cs.AI"
       ],
-      "sampleTitle": "Maco-RL: Scaling Agent Capabilities with Mixed-Task Reinforcement Learning",
-      "sampleUrl": "https://huggingface.co/papers/2611.34703",
+      "sampleTitle": "A Successor-Measure-Based Framework for Unsupervised RL",
+      "sampleUrl": "http://arxiv.org/abs/2612.07822v1",
       "inGlossary": false,
       "firstSeen": "2026-W41"
     },
     {
-      "term": "ADEPT",
+      "term": "AGI",
       "hits": 1,
       "sources": [
         "arXiv cs.AI"
       ],
-      "sampleTitle": "ADEPT: Expert-Guided Policy Learning for Visual Game Agents via Action-Focused Step-Level Supervision",
-      "sampleUrl": "http://arxiv.org/abs/2611.37849v1",
+      "sampleTitle": "No Silver Bullets for Top-Ranked ARC-AGI-2 & 3 Agents",
+      "sampleUrl": "http://arxiv.org/abs/2612.07885v1",
       "inGlossary": false,
-      "firstSeen": "2026-W49"
+      "firstSeen": "2026-W50"
     },
     {
-      "term": "AMBI",
+      "term": "AOPSI",
       "hits": 1,
       "sources": [
         "arXiv cs.AI"
       ],
-      "sampleTitle": "AMBI: Anytime Model-Based $π$-Improvement",
-      "sampleUrl": "http://arxiv.org/abs/2611.37844v1",
+      "sampleTitle": "AOPSI: Assisted On-Policy Self-Improvement for World Action Models",
+      "sampleUrl": "http://arxiv.org/abs/2612.07980v1",
       "inGlossary": false,
-      "firstSeen": "2026-W49"
+      "firstSeen": "2026-W50"
     },
     {
-      "term": "BiSAT",
-      "hits": 1,
-      "sources": [
-        "Hugging Face 每日论文"
-      ],
-      "sampleTitle": "BiSAT: Bidirectionally Aligned Semantic-Acoustic Tokenization for Speech Language Models",
-      "sampleUrl": "https://huggingface.co/papers/2611.30723",
-      "inGlossary": false,
-      "firstSeen": "2026-W49"
-    },
-    {
-      "term": "CameraLog",
-      "hits": 1,
-      "sources": [
-        "Hugging Face 每日论文"
-      ],
-      "sampleTitle": "MediaStormBench-CameraLog: Can Multimodal Models Identify a Camera's Log Curve?",
-      "sampleUrl": "https://huggingface.co/papers/2611.32172",
-      "inGlossary": false,
-      "firstSeen": "2026-W49"
-    },
-    {
-      "term": "CiPAL",
+      "term": "ARC",
       "hits": 1,
       "sources": [
         "arXiv cs.AI"
       ],
-      "sampleTitle": "CiPAL: Scaling Probabilistic Learning Under Algebraic Constraints",
-      "sampleUrl": "http://arxiv.org/abs/2611.37861v1",
+      "sampleTitle": "No Silver Bullets for Top-Ranked ARC-AGI-2 & 3 Agents",
+      "sampleUrl": "http://arxiv.org/abs/2612.07885v1",
       "inGlossary": false,
-      "firstSeen": "2026-W49"
+      "firstSeen": "2026-W46"
     },
     {
-      "term": "CogACT2",
+      "term": "ARC3D",
+      "hits": 1,
+      "sources": [
+        "Hugging Face 每日论文"
+      ],
+      "sampleTitle": "ARC3D: Agentic Reconstruction of Complete and Decomposable 3D Environments",
+      "sampleUrl": "https://huggingface.co/papers/2612.02599",
+      "inGlossary": false,
+      "firstSeen": "2026-W50"
+    },
+    {
+      "term": "BennuFork",
+      "hits": 1,
+      "sources": [
+        "Hugging Face 每日论文"
+      ],
+      "sampleTitle": "BennuFork: Scaling Agent Forks at Development Time for LLM-Free Robot Policies",
+      "sampleUrl": "https://huggingface.co/papers/2612.07080",
+      "inGlossary": false,
+      "firstSeen": "2026-W50"
+    },
+    {
+      "term": "CS",
       "hits": 1,
       "sources": [
         "arXiv cs.AI"
       ],
-      "sampleTitle": "CogACT2: Pretraining Simple Vision-Language-Action Models for Strong and Generalizable Robotic Manipulation",
-      "sampleUrl": "http://arxiv.org/abs/2611.37948v1",
+      "sampleTitle": "Misconceptions in CS Students' Mental Models of AI Code Completion Tools",
+      "sampleUrl": "http://arxiv.org/abs/2612.07827v1",
       "inGlossary": false,
-      "firstSeen": "2026-W49"
+      "firstSeen": "2026-W50"
     },
     {
-      "term": "DAWIN",
+      "term": "CodeV",
       "hits": 1,
       "sources": [
         "Hugging Face 每日论文"
       ],
-      "sampleTitle": "Damped Atomic Wave Integration Neurons (DAWIN): A Universal Primitive for Continuous-Time Spatiotemporal Learning",
-      "sampleUrl": "https://huggingface.co/papers/2611.30025",
+      "sampleTitle": "CodeV: Taming Video Generation via Agentic Coding",
+      "sampleUrl": "https://huggingface.co/papers/2612.07890",
       "inGlossary": false,
-      "firstSeen": "2026-W49"
+      "firstSeen": "2026-W50"
     },
     {
-      "term": "DSArena",
-      "hits": 1,
-      "sources": [
-        "Hugging Face 每日论文"
-      ],
-      "sampleTitle": "DSArena: Evaluating LLMs as Data Science Agents through Human Preferences",
-      "sampleUrl": "https://huggingface.co/papers/2611.36888",
-      "inGlossary": false,
-      "firstSeen": "2026-W49"
-    },
-    {
-      "term": "DecisionReplay",
-      "hits": 1,
-      "sources": [
-        "Hugging Face 每日论文"
-      ],
-      "sampleTitle": "DecisionReplay: A Corpus and Offline Simulator for Ensembling Decision Models",
-      "sampleUrl": "https://huggingface.co/papers/2611.34627",
-      "inGlossary": false,
-      "firstSeen": "2026-W49"
-    },
-    {
-      "term": "Entity3R",
-      "hits": 1,
-      "sources": [
-        "Hugging Face 每日论文"
-      ],
-      "sampleTitle": "Entity3R: An End-to-End Entity-Aware Geometric Foundation Model",
-      "sampleUrl": "https://huggingface.co/papers/2611.35909",
-      "inGlossary": false,
-      "firstSeen": "2026-W49"
-    },
-    {
-      "term": "EponaX",
-      "hits": 1,
-      "sources": [
-        "Hugging Face 每日论文"
-      ],
-      "sampleTitle": "EponaX: Recipes for Training and Deploying World-Action Models in the Real World",
-      "sampleUrl": "https://huggingface.co/papers/2611.35081",
-      "inGlossary": false,
-      "firstSeen": "2026-W49"
-    },
-    {
-      "term": "GeoGroup",
+      "term": "EIDORA",
       "hits": 1,
       "sources": [
         "arXiv cs.AI"
       ],
-      "sampleTitle": "GeoGroup: Scalable Geometry-Preserving Dictionary Sharing for LLM Compression",
-      "sampleUrl": "http://arxiv.org/abs/2611.37838v1",
+      "sampleTitle": "EIDORA: The Embedding Space Explorer for Collection Data",
+      "sampleUrl": "http://arxiv.org/abs/2612.07877v1",
       "inGlossary": false,
-      "firstSeen": "2026-W49"
+      "firstSeen": "2026-W50"
     },
     {
-      "term": "ICU",
+      "term": "GC",
+      "hits": 1,
+      "sources": [
+        "Hugging Face 每日论文"
+      ],
+      "sampleTitle": "GC-Motion: Streaming Text-to-Motion with Granularity-Aware Conditioning and Contact-Guided Decoding",
+      "sampleUrl": "https://huggingface.co/papers/2611.38624",
+      "inGlossary": false,
+      "firstSeen": "2026-W50"
+    },
+    {
+      "term": "IMU",
       "hits": 1,
       "sources": [
         "arXiv cs.AI"
       ],
-      "sampleTitle": "A Proactive Longitudinal Clinical Agent for ICU Monitoring",
-      "sampleUrl": "http://arxiv.org/abs/2611.37906v1",
+      "sampleTitle": "PhysioBind: Multimodal Alignment and Generation of 3D Keypoints Sequence, IMU, EMG, and Text with Explainable AI Support",
+      "sampleUrl": "http://arxiv.org/abs/2612.07834v1",
       "inGlossary": false,
-      "firstSeen": "2026-W49"
+      "firstSeen": "2026-W50"
     },
     {
-      "term": "IHC",
+      "term": "LiteCa",
+      "hits": 1,
+      "sources": [
+        "Hugging Face 每日论文"
+      ],
+      "sampleTitle": "LiteCa: Memory-Efficient Feature Caching for Diffusion Acceleration",
+      "sampleUrl": "https://huggingface.co/papers/2612.06318",
+      "inGlossary": false,
+      "firstSeen": "2026-W50"
+    },
+    {
+      "term": "NER",
       "hits": 1,
       "sources": [
         "arXiv cs.AI"
       ],
-      "sampleTitle": "Staged Contrastive Pretraining of Heterogeneous Pathology Cohorts: Aligning H&E with IHC, Transcriptomics, and Proteomics",
-      "sampleUrl": "http://arxiv.org/abs/2611.37768v1",
+      "sampleTitle": "Archaeo-NER-Greek: A Dataset and Benchmark for Entity Extraction in Archaeological Texts",
+      "sampleUrl": "http://arxiv.org/abs/2612.07830v1",
       "inGlossary": false,
-      "firstSeen": "2026-W49"
+      "firstSeen": "2026-W50"
     },
     {
-      "term": "KVAE",
+      "term": "NatureSwarm",
       "hits": 1,
       "sources": [
         "Hugging Face 每日论文"
       ],
-      "sampleTitle": "KVAE-3.0: Extending Tokenizers Capabilities with Latent Alignment",
-      "sampleUrl": "https://huggingface.co/papers/2611.36545",
+      "sampleTitle": "NatureSwarm: Nature-Inspired Coordination for Large-Scale LLM Multi-Agent Systems",
+      "sampleUrl": "https://huggingface.co/papers/2612.06455",
       "inGlossary": false,
-      "firstSeen": "2026-W49"
+      "firstSeen": "2026-W50"
     },
     {
-      "term": "LEAP",
+      "term": "NetHack",
       "hits": 1,
       "sources": [
         "Hugging Face 每日论文"
       ],
-      "sampleTitle": "LEAP: Lean as Policy for Verifiable Robot Control",
-      "sampleUrl": "https://huggingface.co/papers/2611.36564",
+      "sampleTitle": "NetHack+: A Configurable Environment for Long-Horizon Agent Research",
+      "sampleUrl": "https://huggingface.co/papers/2612.06161",
       "inGlossary": false,
-      "firstSeen": "2026-W49"
+      "firstSeen": "2026-W50"
     },
     {
-      "term": "LeanWAM",
+      "term": "ORGWorld",
       "hits": 1,
       "sources": [
         "Hugging Face 每日论文"
       ],
-      "sampleTitle": "LeanWAM: Learning Latent World Action Models from Frozen Video Models",
-      "sampleUrl": "https://huggingface.co/papers/2611.31740",
+      "sampleTitle": "ORGWorld: Benchmarking AI Agents as Collaborative Coworkers in Realistic Company Environments",
+      "sampleUrl": "https://huggingface.co/papers/2612.04464",
       "inGlossary": false,
-      "firstSeen": "2026-W49"
+      "firstSeen": "2026-W50"
     },
     {
-      "term": "LightDecision",
-      "hits": 1,
-      "sources": [
-        "Hugging Face 每日论文"
-      ],
-      "sampleTitle": "LightDecision-1: An Open-Vocabulary Probabilistic Multimodal Decision Model",
-      "sampleUrl": "https://huggingface.co/papers/2611.37375",
-      "inGlossary": false,
-      "firstSeen": "2026-W49"
-    },
-    {
-      "term": "LoRA",
+      "term": "PANAME",
       "hits": 1,
       "sources": [
         "arXiv cs.AI"
       ],
-      "sampleTitle": "Let Expert Confidence Guide LoRA Merging: Margin-Aware Spectral Adaptation",
-      "sampleUrl": "http://arxiv.org/abs/2611.37767v1",
+      "sampleTitle": "PANAME: An Open-Source Library for Evaluating the Privacy of AI Models",
+      "sampleUrl": "http://arxiv.org/abs/2612.07943v1",
       "inGlossary": false,
-      "firstSeen": "2026-W41"
+      "firstSeen": "2026-W50"
     },
     {
-      "term": "LongWM",
-      "hits": 1,
-      "sources": [
-        "Hugging Face 每日论文"
-      ],
-      "sampleTitle": "LongWM-Bench: Benchmarking Persistent and Navigable Worlds over Long-Horizon Interaction",
-      "sampleUrl": "https://huggingface.co/papers/2611.36088",
-      "inGlossary": false,
-      "firstSeen": "2026-W49"
-    },
-    {
-      "term": "MediaStormBench",
-      "hits": 1,
-      "sources": [
-        "Hugging Face 每日论文"
-      ],
-      "sampleTitle": "MediaStormBench-CameraLog: Can Multimodal Models Identify a Camera's Log Curve?",
-      "sampleUrl": "https://huggingface.co/papers/2611.32172",
-      "inGlossary": false,
-      "firstSeen": "2026-W49"
-    },
-    {
-      "term": "PocketRL",
+      "term": "PhysioBind",
       "hits": 1,
       "sources": [
         "arXiv cs.AI"
       ],
-      "sampleTitle": "PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090",
-      "sampleUrl": "http://arxiv.org/abs/2611.37942v1",
+      "sampleTitle": "PhysioBind: Multimodal Alignment and Generation of 3D Keypoints Sequence, IMU, EMG, and Text with Explainable AI Support",
+      "sampleUrl": "http://arxiv.org/abs/2612.07834v1",
       "inGlossary": false,
-      "firstSeen": "2026-W49"
+      "firstSeen": "2026-W50"
     },
     {
-      "term": "RTX",
+      "term": "SPRINT",
+      "hits": 1,
+      "sources": [
+        "Hugging Face 每日论文"
+      ],
+      "sampleTitle": "SPRINT: Scalable Private Retrieval with Indexed Neighbor Trees",
+      "sampleUrl": "https://huggingface.co/papers/2612.04567",
+      "inGlossary": false,
+      "firstSeen": "2026-W50"
+    },
+    {
+      "term": "SkillVec",
+      "hits": 1,
+      "sources": [
+        "Hugging Face 每日论文"
+      ],
+      "sampleTitle": "SkillVec: Extracting Composable Skills via Weight-Space Editing",
+      "sampleUrl": "https://huggingface.co/papers/2612.02295",
+      "inGlossary": false,
+      "firstSeen": "2026-W50"
+    },
+    {
+      "term": "TMin",
+      "hits": 1,
+      "sources": [
+        "Hugging Face 每日论文"
+      ],
+      "sampleTitle": "TMin: Efficiently Post-Training Terminal Agents Enables Studying Reward Hacking with Academic Compute",
+      "sampleUrl": "https://huggingface.co/papers/2612.04874",
+      "inGlossary": false,
+      "firstSeen": "2026-W50"
+    },
+    {
+      "term": "TTS",
       "hits": 1,
       "sources": [
         "arXiv cs.AI"
       ],
-      "sampleTitle": "PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090",
-      "sampleUrl": "http://arxiv.org/abs/2611.37942v1",
+      "sampleTitle": "VoXtream3: Efficient Streaming Multilingual TTS",
+      "sampleUrl": "http://arxiv.org/abs/2612.07804v1",
       "inGlossary": false,
-      "firstSeen": "2026-W49"
+      "firstSeen": "2026-W44"
     },
     {
-      "term": "ReelCodeBench",
+      "term": "UnderPar",
+      "hits": 1,
+      "sources": [
+        "arXiv cs.AI"
+      ],
+      "sampleTitle": "UnderPar: A Budget-Capped LLM Agent Harness for Lean Proof Optimization",
+      "sampleUrl": "http://arxiv.org/abs/2612.07926v1",
+      "inGlossary": false,
+      "firstSeen": "2026-W50"
+    },
+    {
+      "term": "VideoPkg",
       "hits": 1,
       "sources": [
         "Hugging Face 每日论文"
       ],
-      "sampleTitle": "ReelCodeBench: Can Frontier LLMs Edit What They Rebuild?",
-      "sampleUrl": "https://huggingface.co/papers/2611.36565",
+      "sampleTitle": "VideoPkg: Bringing Code-as-Action to Small Video Agents",
+      "sampleUrl": "https://huggingface.co/papers/2612.06392",
       "inGlossary": false,
-      "firstSeen": "2026-W49"
+      "firstSeen": "2026-W50"
     },
     {
-      "term": "RoboHarness",
+      "term": "VoXtream3",
+      "hits": 1,
+      "sources": [
+        "arXiv cs.AI"
+      ],
+      "sampleTitle": "VoXtream3: Efficient Streaming Multilingual TTS",
+      "sampleUrl": "http://arxiv.org/abs/2612.07804v1",
+      "inGlossary": false,
+      "firstSeen": "2026-W50"
+    },
+    {
+      "term": "WebVibe",
       "hits": 1,
       "sources": [
         "Hugging Face 每日论文"
       ],
-      "sampleTitle": "RoboHarness-RL: Agentic Reinforcement Learning for VLM-Based Robot Manipulation",
-      "sampleUrl": "https://huggingface.co/papers/2611.32016",
+      "sampleTitle": "WebVibe: Multimodal Interactive Website Generation via Reverse Synthesis and Visual Self-Distillation",
+      "sampleUrl": "https://huggingface.co/papers/2611.34292",
       "inGlossary": false,
-      "firstSeen": "2026-W49"
-    },
-    {
-      "term": "SAVE",
-      "hits": 1,
-      "sources": [
-        "Hugging Face 每日论文"
-      ],
-      "sampleTitle": "SAVE-WAM: Speculative Action Verification with Environment Feedback for Asynchronous World-Action Models",
-      "sampleUrl": "https://huggingface.co/papers/2611.36361",
-      "inGlossary": false,
-      "firstSeen": "2026-W49"
-    },
-    {
-      "term": "SuperNav",
-      "hits": 1,
-      "sources": [
-        "Hugging Face 每日论文"
-      ],
-      "sampleTitle": "SuperNav-1.5: Structured Spatial Memory For Agentic Navigation Systems",
-      "sampleUrl": "https://huggingface.co/papers/2611.29912",
-      "inGlossary": false,
-      "firstSeen": "2026-W49"
-    },
-    {
-      "term": "VASP",
-      "hits": 1,
-      "sources": [
-        "Hugging Face 每日论文"
-      ],
-      "sampleTitle": "VASP: Visual-anchored Agent for Scientific Poster Generation",
-      "sampleUrl": "https://huggingface.co/papers/2611.36048",
-      "inGlossary": false,
-      "firstSeen": "2026-W49"
-    },
-    {
-      "term": "VLM",
-      "hits": 1,
-      "sources": [
-        "Hugging Face 每日论文"
-      ],
-      "sampleTitle": "RoboHarness-RL: Agentic Reinforcement Learning for VLM-Based Robot Manipulation",
-      "sampleUrl": "https://huggingface.co/papers/2611.32016",
-      "inGlossary": false,
-      "firstSeen": "2026-W43"
+      "firstSeen": "2026-W50"
     }
   ],
   "knownCandidates": [
     {
-      "term": "LLMs",
-      "hits": 5,
+      "term": "LLM",
+      "hits": 6,
       "sources": [
         "Hugging Face 每日论文",
-        "arXiv cs.AI"
-      ],
-      "sampleTitle": "ReelCodeBench: Can Frontier LLMs Edit What They Rebuild?",
-      "sampleUrl": "https://huggingface.co/papers/2611.36565",
-      "inGlossary": true,
-      "firstSeen": "2026-W41"
-    },
-    {
-      "term": "GPU",
-      "hits": 1,
-      "sources": [
+        "arXiv cs.AI",
         "Hacker News"
       ],
-      "sampleTitle": "Nvidia reportedly cuts gaming GPU supply by another 20-30% for Q4",
-      "sampleUrl": "https://videocardz.com/newz/nvidia-reportedly-cuts-gaming-gpu-supply-by-another-20-30-for-q4",
+      "sampleTitle": "NatureSwarm: Nature-Inspired Coordination for Large-Scale LLM Multi-Agent Systems",
+      "sampleUrl": "https://huggingface.co/papers/2612.06455",
       "inGlossary": true,
-      "firstSeen": "2026-W42"
+      "firstSeen": "2026-W41"
     }
   ],
   "watchlist": [
     {
-      "term": "distillation",
+      "term": "embodied",
+      "hits": 1,
+      "sources": [
+        "Hugging Face 每日论文"
+      ],
+      "samples": [
+        {
+          "title": "Xiaomi-Robotics-U1: Controllable Multi-View Generation and Editing for Embodied Intelligence",
+          "url": "https://huggingface.co/papers/2612.01730",
+          "source": "Hugging Face 每日论文"
+        }
+      ],
+      "inGlossary": false
+    },
+    {
+      "term": "world model",
+      "hits": 2,
+      "sources": [
+        "Hugging Face 每日论文"
+      ],
+      "samples": [
+        {
+          "title": "PokéWorld: Training Video World Models for an Hours-Long Role-Playing Game",
+          "url": "https://huggingface.co/papers/2612.07628",
+          "source": "Hugging Face 每日论文"
+        },
+        {
+          "title": "Denoising Predictive Coding: End-to-End Generative World Models",
+          "url": "https://huggingface.co/papers/2612.07941",
+          "source": "Hugging Face 每日论文"
+        }
+      ],
+      "inGlossary": true
+    },
+    {
+      "term": "agent memory",
+      "hits": 1,
+      "sources": [
+        "Hacker News"
+      ],
+      "samples": [
+        {
+          "title": "The bitter lesson for agent memory",
+          "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
+          "source": "Hacker News"
+        }
+      ],
+      "inGlossary": true
+    },
+    {
+      "term": "computer-use",
       "hits": 1,
       "sources": [
         "arXiv cs.AI"
       ],
       "samples": [
         {
-          "title": "Explanation-Guided Distillation for Human-Aligned LLM-Judges",
-          "url": "http://arxiv.org/abs/2611.37828v1",
+          "title": "When AI Agents Fall Short: Evaluating Computer-Use Agents for Nonvisual Interaction",
+          "url": "http://arxiv.org/abs/2612.07780v1",
           "source": "arXiv cs.AI"
+        }
+      ],
+      "inGlossary": true
+    },
+    {
+      "term": "distillation",
+      "hits": 1,
+      "sources": [
+        "Hugging Face 每日论文"
+      ],
+      "samples": [
+        {
+          "title": "WebVibe: Multimodal Interactive Website Generation via Reverse Synthesis and Visual Self-Distillation",
+          "url": "https://huggingface.co/papers/2611.34292",
+          "source": "Hugging Face 每日论文"
+        }
+      ],
+      "inGlossary": true
+    },
+    {
+      "term": "multi-agent",
+      "hits": 1,
+      "sources": [
+        "Hugging Face 每日论文"
+      ],
+      "samples": [
+        {
+          "title": "NatureSwarm: Nature-Inspired Coordination for Large-Scale LLM Multi-Agent Systems",
+          "url": "https://huggingface.co/papers/2612.06455",
+          "source": "Hugging Face 每日论文"
         }
       ],
       "inGlossary": true
@@ -392,424 +429,408 @@
   ],
   "items": [
     {
-      "title": "EponaX: Recipes for Training and Deploying World-Action Models in the Real World",
-      "url": "https://huggingface.co/papers/2611.35081",
+      "title": "ORGWorld: Benchmarking AI Agents as Collaborative Coworkers in Realistic Company Environments",
+      "url": "https://huggingface.co/papers/2612.04464",
       "source": "Hugging Face 每日论文",
-      "score": 91,
-      "keywords": [
-        "models",
-        "training"
-      ]
-    },
-    {
-      "title": "LongWM-Bench: Benchmarking Persistent and Navigable Worlds over Long-Horizon Interaction",
-      "url": "https://huggingface.co/papers/2611.36088",
-      "source": "Hugging Face 每日论文",
-      "score": 54,
-      "keywords": [
-        "benchmark",
-        "model"
-      ]
-    },
-    {
-      "title": "MediaStormBench-CameraLog: Can Multimodal Models Identify a Camera's Log Curve?",
-      "url": "https://huggingface.co/papers/2611.32172",
-      "source": "Hugging Face 每日论文",
-      "score": 44,
-      "keywords": [
-        "benchmark",
-        "models",
-        "multimodal"
-      ]
-    },
-    {
-      "title": "LightDecision-1: An Open-Vocabulary Probabilistic Multimodal Decision Model",
-      "url": "https://huggingface.co/papers/2611.37375",
-      "source": "Hugging Face 每日论文",
-      "score": 35,
+      "score": 63,
       "keywords": [
         "agent",
-        "model",
-        "models",
-        "multimodal"
+        "ai"
       ]
     },
     {
-      "title": "Maco-RL: Scaling Agent Capabilities with Mixed-Task Reinforcement Learning",
-      "url": "https://huggingface.co/papers/2611.34703",
+      "title": "CodeV: Taming Video Generation via Agentic Coding",
+      "url": "https://huggingface.co/papers/2612.07890",
       "source": "Hugging Face 每日论文",
       "score": 32,
       "keywords": [
+        "agentic",
+        "models"
+      ]
+    },
+    {
+      "title": "Copanion: Towards a Trustworthy Autonomous Research Agent",
+      "url": "https://huggingface.co/papers/2612.04936",
+      "source": "Hugging Face 每日论文",
+      "score": 26,
+      "keywords": [
         "agent",
-        "reinforcement learning",
+        "ai"
+      ]
+    },
+    {
+      "title": "PokéWorld: Training Video World Models for an Hours-Long Role-Playing Game",
+      "url": "https://huggingface.co/papers/2612.07628",
+      "source": "Hugging Face 每日论文",
+      "score": 25,
+      "keywords": [
+        "models",
         "training"
       ]
     },
     {
-      "title": "WISER-RL: A Wake-Sleep Learning Mechanism for Robot Reinforcement Learning from One Demonstration",
-      "url": "https://huggingface.co/papers/2611.34043",
+      "title": "VideoPkg: Bringing Code-as-Action to Small Video Agents",
+      "url": "https://huggingface.co/papers/2612.06392",
       "source": "Hugging Face 每日论文",
-      "score": 25,
+      "score": 15,
       "keywords": [
-        "reinforcement learning",
-        "robot"
-      ]
-    },
-    {
-      "title": "LEAP: Lean as Policy for Verifiable Robot Control",
-      "url": "https://huggingface.co/papers/2611.36564",
-      "source": "Hugging Face 每日论文",
-      "score": 22,
-      "keywords": [
-        "models",
-        "robot"
-      ]
-    },
-    {
-      "title": "SuperNav-1.5: Structured Spatial Memory For Agentic Navigation Systems",
-      "url": "https://huggingface.co/papers/2611.29912",
-      "source": "Hugging Face 每日论文",
-      "score": 22,
-      "keywords": [
-        "agentic"
-      ]
-    },
-    {
-      "title": "Agent Learning from Single-Feedback Deployment Experience",
-      "url": "https://huggingface.co/papers/2611.35765",
-      "source": "Hugging Face 每日论文",
-      "score": 16,
-      "keywords": [
-        "agent",
-        "llm",
+        "inference",
         "models"
       ]
     },
     {
-      "title": "RoboHarness-RL: Agentic Reinforcement Learning for VLM-Based Robot Manipulation",
-      "url": "https://huggingface.co/papers/2611.32016",
+      "title": "GC-Motion: Streaming Text-to-Motion with Granularity-Aware Conditioning and Contact-Guided Decoding",
+      "url": "https://huggingface.co/papers/2611.38624",
       "source": "Hugging Face 每日论文",
-      "score": 11,
-      "keywords": [
-        "agentic",
-        "models",
-        "open-weight",
-        "reinforcement learning",
-        "robot"
-      ]
-    },
-    {
-      "title": "BiSAT: Bidirectionally Aligned Semantic-Acoustic Tokenization for Speech Language Models",
-      "url": "https://huggingface.co/papers/2611.30723",
-      "source": "Hugging Face 每日论文",
-      "score": 4,
-      "keywords": [
-        "models",
-        "tokenizer"
-      ]
-    },
-    {
-      "title": "Same Seed, Different Picture? Deciding Early at Low Resolution for Seed-Faithful Few-Step Flow Sampling",
-      "url": "https://huggingface.co/papers/2611.30728",
-      "source": "Hugging Face 每日论文",
-      "score": 3,
-      "keywords": [
-        "models",
-        "text-to-image"
-      ]
-    },
-    {
-      "title": "Damped Atomic Wave Integration Neurons (DAWIN): A Universal Primitive for Continuous-Time Spatiotemporal Learning",
-      "url": "https://huggingface.co/papers/2611.30025",
-      "source": "Hugging Face 每日论文",
-      "score": 3,
+      "score": 14,
       "keywords": [
         "model",
-        "neural"
+        "training"
       ]
     },
     {
-      "title": "ReelCodeBench: Can Frontier LLMs Edit What They Rebuild?",
-      "url": "https://huggingface.co/papers/2611.36565",
+      "title": "Denoising Predictive Coding: End-to-End Generative World Models",
+      "url": "https://huggingface.co/papers/2612.07941",
       "source": "Hugging Face 每日论文",
-      "score": 2,
+      "score": 12,
       "keywords": [
-        "benchmark",
         "model",
         "models"
       ]
     },
     {
-      "title": "KVAE-3.0: Extending Tokenizers Capabilities with Latent Alignment",
-      "url": "https://huggingface.co/papers/2611.36545",
+      "title": "The True Teacher Is Data: Matching Diffusion Rollouts to Data Distributions",
+      "url": "https://huggingface.co/papers/2612.05783",
       "source": "Hugging Face 每日论文",
-      "score": 2,
+      "score": 12,
       "keywords": [
         "diffusion",
-        "models",
-        "multimodal"
-      ]
-    },
-    {
-      "title": "DSArena: Evaluating LLMs as Data Science Agents through Human Preferences",
-      "url": "https://huggingface.co/papers/2611.36888",
-      "source": "Hugging Face 每日论文",
-      "score": 2,
-      "keywords": [
-        "benchmark",
-        "llm",
         "model"
       ]
     },
     {
-      "title": "Measuring Answer-Gate Selection in Multimodal Self-Training: Held-Out Accuracy on Generated Counting Tasks",
-      "url": "https://huggingface.co/papers/2611.35051",
+      "title": "LiteCa: Memory-Efficient Feature Caching for Diffusion Acceleration",
+      "url": "https://huggingface.co/papers/2612.06318",
+      "source": "Hugging Face 每日论文",
+      "score": 12,
+      "keywords": [
+        "diffusion"
+      ]
+    },
+    {
+      "title": "NatureSwarm: Nature-Inspired Coordination for Large-Scale LLM Multi-Agent Systems",
+      "url": "https://huggingface.co/papers/2612.06455",
+      "source": "Hugging Face 每日论文",
+      "score": 11,
+      "keywords": [
+        "agent",
+        "llm"
+      ]
+    },
+    {
+      "title": "TMin: Efficiently Post-Training Terminal Agents Enables Studying Reward Hacking with Academic Compute",
+      "url": "https://huggingface.co/papers/2612.04874",
+      "source": "Hugging Face 每日论文",
+      "score": 10,
+      "keywords": [
+        "reinforcement learning"
+      ]
+    },
+    {
+      "title": "Variable-size Discovery and Representation of Atomic Propositions",
+      "url": "https://huggingface.co/papers/2612.04123",
+      "source": "Hugging Face 每日论文",
+      "score": 10,
+      "keywords": [
+        "embeddings"
+      ]
+    },
+    {
+      "title": "Projective Steering of In Situ-Identified Attention Heads Improves Directional Relation Prediction in Vision-Language Models",
+      "url": "https://huggingface.co/papers/2611.38708",
+      "source": "Hugging Face 每日论文",
+      "score": 8,
+      "keywords": [
+        "inference",
+        "model",
+        "models"
+      ]
+    },
+    {
+      "title": "Diffusion-Based View Synthesis Revisited",
+      "url": "https://huggingface.co/papers/2612.06207",
+      "source": "Hugging Face 每日论文",
+      "score": 8,
+      "keywords": [
+        "diffusion",
+        "models"
+      ]
+    },
+    {
+      "title": "NetHack+: A Configurable Environment for Long-Horizon Agent Research",
+      "url": "https://huggingface.co/papers/2612.06161",
+      "source": "Hugging Face 每日论文",
+      "score": 6,
+      "keywords": [
+        "agent",
+        "benchmark",
+        "reinforcement learning"
+      ]
+    },
+    {
+      "title": "Xiaomi-Robotics-U1: Controllable Multi-View Generation and Editing for Embodied Intelligence",
+      "url": "https://huggingface.co/papers/2612.01730",
+      "source": "Hugging Face 每日论文",
+      "score": 4,
+      "keywords": [
+        "model",
+        "robot"
+      ]
+    },
+    {
+      "title": "WebVibe: Multimodal Interactive Website Generation via Reverse Synthesis and Visual Self-Distillation",
+      "url": "https://huggingface.co/papers/2611.34292",
       "source": "Hugging Face 每日论文",
       "score": 2,
       "keywords": [
+        "models",
         "multimodal",
         "training"
       ]
     },
     {
-      "title": "LeanWAM: Learning Latent World Action Models from Frozen Video Models",
-      "url": "https://huggingface.co/papers/2611.31740",
+      "title": "SkillVec: Extracting Composable Skills via Weight-Space Editing",
+      "url": "https://huggingface.co/papers/2612.02295",
       "source": "Hugging Face 每日论文",
       "score": 2,
       "keywords": [
-        "models",
-        "robot",
-        "training"
+        "llm",
+        "lora"
       ]
     },
     {
-      "title": "G-Skill: Graph-Grounded Skill Evolution for Agentic Reinforcement Learning",
-      "url": "https://huggingface.co/papers/2611.36935",
+      "title": "From Intervention to Skill: Evolving Small--large Language Model Collaboration",
+      "url": "https://huggingface.co/papers/2612.05100",
       "source": "Hugging Face 每日论文",
-      "score": 1,
-      "keywords": [
-        "agentic",
-        "model",
-        "reinforcement learning"
-      ]
-    },
-    {
-      "title": "SAVE-WAM: Speculative Action Verification with Environment Feedback for Asynchronous World-Action Models",
-      "url": "https://huggingface.co/papers/2611.36361",
-      "source": "Hugging Face 每日论文",
-      "score": 1,
+      "score": 2,
       "keywords": [
         "inference",
-        "models",
-        "robot"
-      ]
-    },
-    {
-      "title": "VASP: Visual-anchored Agent for Scientific Poster Generation",
-      "url": "https://huggingface.co/papers/2611.36048",
-      "source": "Hugging Face 每日论文",
-      "score": 1,
-      "keywords": [
-        "agent"
-      ]
-    },
-    {
-      "title": "You CAN Teach an Old Model New Tricks: Domain Adaptation via Complementary Subspace Expansion",
-      "url": "https://huggingface.co/papers/2611.35672",
-      "source": "Hugging Face 每日论文",
-      "score": 1,
-      "keywords": [
-        "embeddings",
         "model"
       ]
     },
     {
-      "title": "Entity3R: An End-to-End Entity-Aware Geometric Foundation Model",
-      "url": "https://huggingface.co/papers/2611.35909",
+      "title": "Beyond Generative Modeling: Harnessing Visual Latent Dynamics for Action Learning",
+      "url": "https://huggingface.co/papers/2612.07087",
       "source": "Hugging Face 每日论文",
-      "score": 0,
-      "keywords": [
-        "model",
-        "models"
-      ]
-    },
-    {
-      "title": "DecisionReplay: A Corpus and Offline Simulator for Ensembling Decision Models",
-      "url": "https://huggingface.co/papers/2611.34627",
-      "source": "Hugging Face 每日论文",
-      "score": 0,
-      "keywords": [
-        "dataset",
-        "model",
-        "models"
-      ]
-    },
-    {
-      "title": "CogACT2: Pretraining Simple Vision-Language-Action Models for Strong and Generalizable Robotic Manipulation",
-      "url": "http://arxiv.org/abs/2611.37948v1",
-      "source": "arXiv cs.AI",
-      "score": 0,
+      "score": 1,
       "keywords": [
         "models",
         "robot"
       ]
     },
     {
-      "title": "PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090",
-      "url": "http://arxiv.org/abs/2611.37942v1",
-      "source": "arXiv cs.AI",
-      "score": 0,
+      "title": "ARC3D: Agentic Reconstruction of Complete and Decomposable 3D Environments",
+      "url": "https://huggingface.co/papers/2612.02599",
+      "source": "Hugging Face 每日论文",
+      "score": 1,
       "keywords": [
-        "model",
-        "models",
-        "reinforcement learning",
-        "training"
-      ]
-    },
-    {
-      "title": "COMPASS: Bridging Agentic Reasoning and Dexterous Policies via Compiled Task Fields",
-      "url": "http://arxiv.org/abs/2611.37941v1",
-      "source": "arXiv cs.AI",
-      "score": 0,
-      "keywords": [
+        "agent",
         "agentic",
+        "llm",
+        "models"
+      ]
+    },
+    {
+      "title": "SPRINT: Scalable Private Retrieval with Indexed Neighbor Trees",
+      "url": "https://huggingface.co/papers/2612.04567",
+      "source": "Hugging Face 每日论文",
+      "score": 1,
+      "keywords": [
+        "embeddings"
+      ]
+    },
+    {
+      "title": "One2multi Learning",
+      "url": "https://huggingface.co/papers/2611.35696",
+      "source": "Hugging Face 每日论文",
+      "score": 0,
+      "keywords": [
+        "models",
+        "training"
+      ]
+    },
+    {
+      "title": "BennuFork: Scaling Agent Forks at Development Time for LLM-Free Robot Policies",
+      "url": "https://huggingface.co/papers/2612.07080",
+      "source": "Hugging Face 每日论文",
+      "score": 0,
+      "keywords": [
+        "agent",
+        "inference",
         "model",
         "robot"
       ]
     },
     {
-      "title": "What Can a Time Series of Loss, Weight Norm, or Neuron Activation Reveal About a Neural Network?",
-      "url": "http://arxiv.org/abs/2611.37938v1",
-      "source": "arXiv cs.AI",
+      "title": "Multimodal Scaling Laws for Task & Data-Optimized Models of Visual Cortex",
+      "url": "https://huggingface.co/papers/2611.36740",
+      "source": "Hugging Face 每日论文",
       "score": 0,
       "keywords": [
-        "neural",
-        "neural network",
-        "training"
-      ]
-    },
-    {
-      "title": "Bench the Weights: Can AI Agents Debug Neural Networks?",
-      "url": "http://arxiv.org/abs/2611.37936v1",
-      "source": "arXiv cs.AI",
-      "score": 0,
-      "keywords": [
-        "ai",
-        "benchmark",
+        "models",
+        "multimodal",
         "neural",
         "neural network"
       ]
     },
     {
-      "title": "Training with Honeypots: Reshaping How LLMs Fail Under Adversarial Attacks",
-      "url": "http://arxiv.org/abs/2611.37917v1",
+      "title": "A possible path towards intelligence",
+      "url": "https://huggingface.co/papers/2612.02533",
+      "source": "Hugging Face 每日论文",
+      "score": 0,
+      "keywords": [
+        "neural",
+        "neural network"
+      ]
+    },
+    {
+      "title": "Predicting Final Model Behavior with Function Coordinates is Feasible",
+      "url": "http://arxiv.org/abs/2612.07984v1",
       "source": "arXiv cs.AI",
       "score": 0,
       "keywords": [
-        "models",
+        "model",
         "training"
       ]
     },
     {
-      "title": "A Proactive Longitudinal Clinical Agent for ICU Monitoring",
-      "url": "http://arxiv.org/abs/2611.37906v1",
+      "title": "AOPSI: Assisted On-Policy Self-Improvement for World Action Models",
+      "url": "http://arxiv.org/abs/2612.07980v1",
       "source": "arXiv cs.AI",
       "score": 0,
       "keywords": [
-        "agent"
-      ]
-    },
-    {
-      "title": "Generative Ising Models on a Quantum Annealer",
-      "url": "http://arxiv.org/abs/2611.37899v1",
-      "source": "arXiv cs.AI",
-      "score": 0,
-      "keywords": [
-        "model",
-        "models"
-      ]
-    },
-    {
-      "title": "Exploring the Potential of Multi-objective Optimization for Single-task Model Learning",
-      "url": "http://arxiv.org/abs/2611.37884v1",
-      "source": "arXiv cs.AI",
-      "score": 0,
-      "keywords": [
-        "model",
-        "models",
-        "neural",
-        "neural network",
-        "reinforcement learning"
-      ]
-    },
-    {
-      "title": "Argus: From Rasterized-Camera Self-Play to Real-Camera Driving",
-      "url": "http://arxiv.org/abs/2611.37876v1",
-      "source": "arXiv cs.AI",
-      "score": 0,
-      "keywords": [
-        "reinforcement learning"
-      ]
-    },
-    {
-      "title": "Parvulus: A 10M-Scale World Action Model for Robot Manipulation",
-      "url": "http://arxiv.org/abs/2611.37870v1",
-      "source": "arXiv cs.AI",
-      "score": 0,
-      "keywords": [
-        "model",
         "models",
         "robot"
       ]
     },
     {
-      "title": "CiPAL: Scaling Probabilistic Learning Under Algebraic Constraints",
-      "url": "http://arxiv.org/abs/2611.37861v1",
+      "title": "Manifold-Weighted Neural Networks",
+      "url": "http://arxiv.org/abs/2612.07950v1",
       "source": "arXiv cs.AI",
       "score": 0,
       "keywords": [
-        "machine learning",
+        "neural",
+        "neural network"
+      ]
+    },
+    {
+      "title": "PANAME: An Open-Source Library for Evaluating the Privacy of AI Models",
+      "url": "http://arxiv.org/abs/2612.07943v1",
+      "source": "arXiv cs.AI",
+      "score": 0,
+      "keywords": [
+        "ai",
+        "model",
         "models"
       ]
     },
     {
-      "title": "Monitoring Activations for Real-Time Detection of Cyber Misuse",
-      "url": "http://arxiv.org/abs/2611.37857v1",
+      "title": "UnderPar: A Budget-Capped LLM Agent Harness for Lean Proof Optimization",
+      "url": "http://arxiv.org/abs/2612.07926v1",
       "source": "arXiv cs.AI",
       "score": 0,
       "keywords": [
+        "agent",
+        "claude",
         "llm",
         "model"
       ]
     },
     {
-      "title": "ADEPT: Expert-Guided Policy Learning for Visual Game Agents via Action-Focused Step-Level Supervision",
-      "url": "http://arxiv.org/abs/2611.37849v1",
-      "source": "arXiv cs.AI",
-      "score": 0,
-      "keywords": [
-        "multimodal",
-        "training"
-      ]
-    },
-    {
-      "title": "AMBI: Anytime Model-Based $π$-Improvement",
-      "url": "http://arxiv.org/abs/2611.37844v1",
-      "source": "arXiv cs.AI",
-      "score": 0,
-      "keywords": [
-        "algorithm",
-        "model",
-        "reinforcement learning"
-      ]
-    },
-    {
-      "title": "Generalization, Explainability and Limitation of Weight-Space Programming",
-      "url": "http://arxiv.org/abs/2611.37841v1",
+      "title": "Formatting Instructions For Workshop on Neural Network Artifacts as a New Data Modality",
+      "url": "http://arxiv.org/abs/2612.07921v1",
       "source": "arXiv cs.AI",
       "score": 0,
       "keywords": [
         "models",
+        "neural",
+        "neural network"
+      ]
+    },
+    {
+      "title": "AI Agents Can Self-Govern",
+      "url": "http://arxiv.org/abs/2612.07908v1",
+      "source": "arXiv cs.AI",
+      "score": 0,
+      "keywords": [
+        "agent",
+        "ai"
+      ]
+    },
+    {
+      "title": "Context-Aware Generative Imputation for Robust Multimodal Learning in Missing Modality Scenarios",
+      "url": "http://arxiv.org/abs/2612.07894v1",
+      "source": "arXiv cs.AI",
+      "score": 0,
+      "keywords": [
+        "models",
+        "multimodal"
+      ]
+    },
+    {
+      "title": "No Silver Bullets for Top-Ranked ARC-AGI-2 & 3 Agents",
+      "url": "http://arxiv.org/abs/2612.07885v1",
+      "source": "arXiv cs.AI",
+      "score": 0,
+      "keywords": [
+        "llm"
+      ]
+    },
+    {
+      "title": "EIDORA: The Embedding Space Explorer for Collection Data",
+      "url": "http://arxiv.org/abs/2612.07877v1",
+      "source": "arXiv cs.AI",
+      "score": 0,
+      "keywords": [
+        "embedding"
+      ]
+    },
+    {
+      "title": "Evaluating AI Large Language Models for Multimodal Sentiment Analysis: A Brief Inter-Rater Reliability Study of Political Expressions in X",
+      "url": "http://arxiv.org/abs/2612.07862v1",
+      "source": "arXiv cs.AI",
+      "score": 0,
+      "keywords": [
+        "ai",
+        "models",
+        "multimodal"
+      ]
+    },
+    {
+      "title": "Learned Behavior as Ambient Authority: Confining Cross-Context Disclosure Drift in Self-Evolving LLM Agents",
+      "url": "http://arxiv.org/abs/2612.07857v1",
+      "source": "arXiv cs.AI",
+      "score": 0,
+      "keywords": [
+        "llm"
+      ]
+    },
+    {
+      "title": "Beyond Character Recognition: A Multi-Featured Handwriting Dataset for Demographic Attribute Analysis",
+      "url": "http://arxiv.org/abs/2612.07856v1",
+      "source": "arXiv cs.AI",
+      "score": 0,
+      "keywords": [
+        "dataset",
+        "inference"
+      ]
+    },
+    {
+      "title": "Lattice $φ^4$ theory from neural networks",
+      "url": "http://arxiv.org/abs/2612.07855v1",
+      "source": "arXiv cs.AI",
+      "score": 0,
+      "keywords": [
         "neural",
         "neural network"
       ]
