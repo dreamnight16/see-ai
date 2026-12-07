@@ -243,12 +243,12 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
           {/* 上一课 / 下一课 */}
           <nav
             aria-label="课程导航"
-            className="mt-10 flex items-stretch justify-between gap-3 border-t border-edge pt-8"
+            className="mt-10 flex flex-col items-stretch gap-3 border-t border-edge pt-8 sm:flex-row sm:items-stretch sm:justify-between"
           >
             {prevId ? (
               <Link
                 href={'/lesson/' + prevId}
-                className="flex min-h-[64px] items-center gap-3 border-[1.5px] border-edge-strong px-4 hover:bg-surface"
+                className="flex min-w-0 items-center gap-3 border-[1.5px] border-edge-strong px-4 hover:bg-surface sm:max-w-[48%]"
               >
                 <ChevronLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span className="min-w-0">
@@ -265,7 +265,7 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
             {nextId ? (
               <Link
                 href={'/lesson/' + nextId}
-                className="flex min-h-[64px] items-center gap-3 border-[1.5px] border-edge-strong px-4 text-right hover:bg-surface"
+                className="flex min-w-0 items-center gap-3 border-[1.5px] border-edge-strong px-4 hover:bg-surface sm:max-w-[48%] sm:text-right"
               >
                 <span className="min-w-0">
                   <span className="see-kicker block text-text-secondary">下一课</span>

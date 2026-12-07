@@ -460,6 +460,10 @@
     font-size: 0.82rem;
     line-height: 1.7;
   }
+  /* 窄屏上课程里的提示词与伪代码按段落换行，避免长行被横向裁切；桌面仍保留 pre 的等宽排版。 */
+  @media (max-width: 640px) {
+    .prose pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  }
   .prose blockquote {
     margin: 0 0 1.6em;
     padding: 1.1em 1.3em;

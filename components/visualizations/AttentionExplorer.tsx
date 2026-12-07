@@ -3,67 +3,7 @@
 import { useMemo, useState } from 'react';
 import { RotateCcw } from 'lucide-react';
 import { scaledDotProductAttention } from '@/lib/attention';
-import type { Matrix } from '@/lib/attention';
-
-interface AttentionExample {
-  id: string;
-  label: string;
-  note: string;
-  tokens: string[];
-  Q: Matrix;
-  K: Matrix;
-  V: Matrix;
-}
-
-// 手工设定的小矩阵：用来演示分数、softmax 与加权求和的数学关系，
-// 不是训练出来的模型权重，也不代表任何真实模型的行为。
-const EXAMPLES: AttentionExample[] = [
-  {
-    id: 'cat',
-    label: '猫 / 追 / 老鼠',
-    note: '查询「追」时，键「猫」和「老鼠」都会分到权重；权重由点积算出来，不是手工指定。',
-    tokens: ['猫', '追', '老鼠'],
-    Q: [
-      [1.0, 0.2],
-      [0.9, 1.1],
-      [0.2, 1.0],
-    ],
-    K: [
-      [1.0, 0.1],
-      [0.2, 1.0],
-      [0.1, 1.0],
-    ],
-    V: [
-      [1, 0],
-      [0, 1],
-      [1, 1],
-    ],
-  },
-  {
-    id: 'pronoun',
-    label: '小明 / 告诉 / 小华 / 他',
-    note: '代词「他」的查询向量与两个候选先行词都有点积分数，softmax 让它们在权重上竞争。',
-    tokens: ['小明', '告诉', '小华', '他'],
-    Q: [
-      [0.8, 0.3],
-      [0.4, 0.9],
-      [0.3, 0.8],
-      [1.5, 0.2],
-    ],
-    K: [
-      [1.0, 0.0],
-      [0.2, 1.0],
-      [0.9, 0.1],
-      [0.1, 0.2],
-    ],
-    V: [
-      [1, 0],
-      [0, 1],
-      [1, 1],
-      [0, 0],
-    ],
-  },
-];
+import { ATTENTION_EXAMPLES } from '@/lib/attention-examples';
 
 function fmt(value: number): string {
   const normalized = Math.abs(value) < 0.0005 ? 0 : value;
@@ -77,7 +17,7 @@ function vectorText(vector: number[]): string {
 const cell = 'border-b border-edge py-2 pr-3 align-top';
 
 export default function AttentionExplorer() {
-  const [exampleId, setExampleId] = useState(EXAMPLES[0].id);
+  const [exampleId, setExampleId] = useState(ATTENTION_EXAMPLES[0].id);
   const [queryIndex, setQueryIndex] = useState(1);
   const [editedQ0, setEditedQ0] = useState<{
     exampleId: string;
@@ -85,7 +25,7 @@ export default function AttentionExplorer() {
     value: number;
   } | null>(null);
 
-  const example = EXAMPLES.find((item) => item.id === exampleId) ?? EXAMPLES[0];
+  const example = ATTENTION_EXAMPLES.find((item) => item.id === exampleId) ?? ATTENTION_EXAMPLES[0];
   const activeQuery = Math.min(queryIndex, example.tokens.length - 1);
   const q0 =
     editedQ0 && editedQ0.exampleId === exampleId && editedQ0.queryIndex === activeQuery
@@ -132,14 +72,14 @@ export default function AttentionExplorer() {
               id="attention-example"
               value={exampleId}
               onChange={(event) => {
-                const next = EXAMPLES.find((item) => item.id === event.target.value) ?? EXAMPLES[0];
+                const next = ATTENTION_EXAMPLES.find((item) => item.id === event.target.value) ?? ATTENTION_EXAMPLES[0];
                 setExampleId(next.id);
                 setQueryIndex(Math.min(1, next.tokens.length - 1));
                 setEditedQ0(null);
               }}
               className="min-h-[46px] min-w-[190px] flex-1 border border-edge-strong bg-surface px-3 text-sm"
             >
-              {EXAMPLES.map((item) => (
+              {ATTENTION_EXAMPLES.map((item) => (
                 <option key={item.id} value={item.id}>
                   {item.label}
                 </option>
