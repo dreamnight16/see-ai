@@ -7,7 +7,7 @@
 [![CI](https://github.com/dreamnight16/see-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/dreamnight16/see-ai/actions/workflows/ci.yml)
 [![Try Online](https://socialistic.ai/api/embed/dreamcode-vibe-curriculum-6a796a?lang=en)](https://socialistic.ai/en/skill/dreamcode-vibe-curriculum-6a796a)
 
-一套面向非专业大学生的 AI 入门课。目标读者不是程序员，而是**手机里装着豆包、平时只会拿它闲聊**的那批人。
+一套面向非专业大学生的 AI 入门课。目标读者是**手机里装着豆包、平时只会拿它闲聊**的人。
 
 整套课不讲模型原理。它只解决一件事：让只会跟 AI 聊天的人，第一次真正用它把一件正事干完——作业、论文、汇报、简历、社团、四六级，然后知道什么时候不该用它。
 

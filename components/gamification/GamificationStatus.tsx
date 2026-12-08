@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { loadProgress, saveProgress } from '@/lib/progress';
@@ -78,8 +78,7 @@ export default function GamificationStatus({
   compact = false,
   onBadgeUnlock,
 }: GamificationStatusProps) {
-  // 初始化时先补算一次徽章，处理"上次拿了但没来得及弹"的情况。
-  // 放在惰性初始化里而不是 effect 里，是为了避免挂载后立刻又触发一轮渲染。
+  // 惰性初始化补算徽章，避免挂载后立即再触发一轮渲染。
   const [gamification, setGamification] = useState<GamificationState>(() =>
     syncBadges(loadProgress().gamification || emptyGamification()),
   );

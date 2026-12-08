@@ -7,7 +7,7 @@
 [![CI](https://github.com/dreamnight16/see-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/dreamnight16/see-ai/actions/workflows/ci.yml)
 [![線上體驗](https://socialistic.ai/api/embed/dreamcode-vibe-curriculum-6a796a?lang=en)](https://socialistic.ai/en/skill/dreamcode-vibe-curriculum-6a796a)
 
-一套面向非專業大學生的 AI 入門課。目標讀者不是程式設計師，而是**手機裡裝著豆包、平常只會拿它閒聊**的那批人。
+一套面向非專業大學生的 AI 入門課。目標讀者是**手機裡裝著豆包、平常只會拿它閒聊**的人。
 
 整套課不講模型原理。它只解決一件事：讓只會跟 AI 聊天的人，第一次真正用它把一件正事做完——作業、論文、簡報、履歷、社團、四六級，然後知道什麼時候不該用它。
 
