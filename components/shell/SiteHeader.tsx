@@ -90,7 +90,7 @@ export default function SiteHeader({ onBadgeUnlock }: SiteHeaderProps = {}) {
               <span className="font-display text-[15px] font-black leading-none sm:text-[18px]">
                 见 AI
               </span>
-              <span className="mt-1 hidden font-mono text-[9px] uppercase tracking-[0.22em] text-muted sm:block">
+              <span className="mt-1 hidden font-mono text-[10px] uppercase tracking-[0.22em] text-muted sm:block">
                 AI Literacy
               </span>
             </span>
