@@ -83,12 +83,12 @@ export default function Recommendations({ lessonId, limit = 3 }: Recommendations
               {target ? (
                 <Link
                   href={target}
-                  className=" flex min-h-[52px] items-center gap-3 py-2 hover:bg-surface-alt"
+                  className=" flex min-h-[48px] items-center gap-3 py-2 hover:bg-surface-alt"
                 >
                   {inner}
                 </Link>
               ) : (
-                <div className="flex min-h-[52px] items-center gap-3 py-2">{inner}</div>
+                <div className="flex min-h-[48px] items-center gap-3 py-2">{inner}</div>
               )}
             </li>
           );

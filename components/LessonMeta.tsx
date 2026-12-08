@@ -5,7 +5,7 @@ import { Clock, Tag } from 'lucide-react';
 
 /**
  * 难度用「形状 + 文字 + 颜色」三重表达，色觉差异下同样能读。
- * 实色块上的文字统一用 --sys-on-primary。
+ * 实色块上的文字统一用 --d3-on-signal。
  */
 const DIFFICULTY_CONFIG: Record<string, { label: string; className: string; mark: string }> = {
   beginner: { label: '入门', className: 'bg-emerald text-on-color', mark: '●' },

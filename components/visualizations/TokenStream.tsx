@@ -299,7 +299,7 @@ export default function TokenStream() {
           <button
             type="button"
             onClick={toggle}
-            className=" flex min-h-[44px] shrink-0 items-center gap-1.5 bg-teal px-4 text-xs font-semibold text-on-color"
+            className=" flex min-h-[48px] shrink-0 items-center gap-1.5 bg-teal px-4 text-xs font-semibold text-on-color"
           >
             {running ? (
               <Pause className="h-3.5 w-3.5" aria-hidden="true" />
@@ -312,7 +312,7 @@ export default function TokenStream() {
             type="button"
             onClick={reset}
             aria-label="重置生成过程"
-            className=" flex h-11 w-11 shrink-0 items-center justify-center border border-edge-strong text-text-primary hover:bg-surface-alt"
+            className=" flex h-12 w-11 shrink-0 items-center justify-center border border-edge-strong text-text-primary hover:bg-surface-alt"
           >
             <RotateCcw className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -351,7 +351,7 @@ export default function TokenStream() {
             </div>
             <pre className="see-code max-h-[350px] min-h-[120px] overflow-auto p-4 font-mono text-xs leading-relaxed">
               <code>
-                {displayCode || <span className="animate-pulse text-on-ink">等待生成...</span>}
+                {displayCode || <span className="animate-pulse text-text-secondary">等待生成...</span>}
                 {running && (
                   <span
                     aria-hidden="true"

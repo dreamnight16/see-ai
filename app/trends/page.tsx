@@ -138,7 +138,7 @@ export default function TrendsPage() {
                           href={sample.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className=" flex min-h-[44px] items-start gap-2 py-2.5 text-xs leading-relaxed text-text-primary hover:bg-surface-alt"
+                          className=" flex min-h-[48px] items-start gap-2 py-2.5 text-xs leading-relaxed text-text-primary hover:bg-surface-alt"
                         >
                           <ArrowUpRight
                             className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-ink"
@@ -188,7 +188,7 @@ export default function TrendsPage() {
                     href={c.sampleUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className=" mt-3 flex flex-1 items-start gap-1.5 border-t-2 border-[var(--sys-ink)] pt-2.5 text-[11px] leading-relaxed"
+                    className=" mt-3 flex flex-1 items-start gap-1.5 border-t-2 border-[var(--d3-ink)] pt-2.5 text-[11px] leading-relaxed"
                   >
                     <ArrowUpRight className="mt-0.5 h-3 w-3 shrink-0" aria-hidden="true" />
                     <span className="line-clamp-3">{c.sampleTitle}</span>
@@ -214,7 +214,7 @@ export default function TrendsPage() {
                 <li key={c.term}>
                   <Link
                     href="/glossary"
-                    className=" inline-flex min-h-[44px] items-center gap-2 border border-edge-strong bg-surface px-3.5 text-sm text-text-primary hover:bg-surface-alt"
+                    className=" inline-flex min-h-[48px] items-center gap-2 border border-edge-strong bg-surface px-3.5 text-sm text-text-primary hover:bg-surface-alt"
                   >
                     {c.term}
                     <span className="text-[11px] tabular-nums text-text-secondary">{c.hits}</span>
@@ -240,7 +240,7 @@ export default function TrendsPage() {
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className=" flex min-h-[52px] items-start gap-3 py-3 hover:bg-surface-alt"
+                  className=" flex min-h-[48px] items-start gap-3 py-3 hover:bg-surface-alt"
                 >
                   <span className="mt-0.5 shrink-0 bg-surface-raised px-2 py-0.5 text-[11px] text-text-primary">
                     {item.source}

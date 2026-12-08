@@ -51,7 +51,7 @@ function SectionLabel({
     <div className="flex items-start gap-3 border-b-[1.5px] border-ink pb-4">
       <span
         className={
-          'flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px_14px_14px_4px] ' +
+          'flex h-10 w-10 shrink-0 items-center justify-center ' +
           field
         }
       >

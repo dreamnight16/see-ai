@@ -19,15 +19,15 @@ const HTML_CODE = `<!DOCTYPE html>
 </body>
 </html>`;
 
-/* 三类节点各用一个品牌实色，色块上的文字统一用 --sys-on-primary */
-const ROOT_COLOR = 'var(--sys-primary)';
-const ELEMENT_COLOR = 'var(--sys-content-1)';
-const TEXT_COLOR = 'var(--sys-content-3)';
+/* 三类节点各用一个品牌实色，色块上的文字统一用 --d3-on-signal */
+const ROOT_COLOR = 'var(--d3-signal)';
+const ELEMENT_COLOR = 'var(--d3-ink)';
+const TEXT_COLOR = 'var(--d3-ink-2)';
 
 /* 还没解析到的层留虚线占位框，而不是把节点淡成看不清 */
-const PENDING_FILL = 'var(--sys-surface)';
-const LINE = 'var(--sys-line)';
-const ON_COLOR = 'var(--sys-on-primary)';
+const PENDING_FILL = 'var(--d3-surface)';
+const LINE = 'var(--d3-line)';
+const ON_COLOR = 'var(--d3-on-signal)';
 
 export default function DomTree() {
   const [activeLevel, setActiveLevel] = useState(-1);
@@ -121,7 +121,7 @@ export default function DomTree() {
           <button
             type="button"
             onClick={toggle}
-            className=" flex min-h-[44px] items-center gap-1.5 bg-teal px-4 text-xs font-semibold text-on-color"
+            className=" flex min-h-[48px] items-center gap-1.5 bg-teal px-4 text-xs font-semibold text-on-color"
           >
             {running ? (
               <Pause className="h-3.5 w-3.5" aria-hidden="true" />
@@ -134,7 +134,7 @@ export default function DomTree() {
             type="button"
             onClick={reset}
             aria-label="重置解析过程"
-            className=" flex h-11 w-11 items-center justify-center border border-edge-strong text-text-primary hover:bg-surface-alt"
+            className=" flex h-12 w-11 items-center justify-center border border-edge-strong text-text-primary hover:bg-surface-alt"
           >
             <RotateCcw className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -199,7 +199,7 @@ export default function DomTree() {
                     x={node.x}
                     y={node.y + 6}
                     textAnchor="middle"
-                    fill={visible ? ON_COLOR : 'var(--sys-muted)'}
+                    fill={visible ? ON_COLOR : 'var(--d3-ink-3)'}
                     className="text-[10px] font-mono font-semibold"
                   >
                     {node.label}

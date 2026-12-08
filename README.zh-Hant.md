@@ -15,11 +15,15 @@
 
 > 原來的「夢夜的程式課」沒有消失，它變成了其中一條軌道（AI 程式設計，22 節課），和另外九條並列。
 
-以下截圖來自 `npm run build` 後的生產服務，Chromium 1440×1000 與 390×844，資料為目前倉庫快照。
+以下截圖來自 `npm run build` 後的生產服務，1440×900 與 390×844 視口，資料為目前倉庫快照。介面依 DreamNight Design Language 3.0（Precision Paper）實作，paper 與 terminal 兩套主題共用同一套結構。
 
 ![見 AI 首頁：課程帳本與來自倉庫資料的課程數量](docs/readme/home.png)
 
 *首頁。課程帳本和每個數字都讀自倉庫資料，不是固定值。*
+
+![終端主題的首頁（1440 像素）](docs/readme/terminal.png)
+
+*終端主題。結構與資訊架構不變，只替換 Token 層。*
 
 ![課程頁：章節目錄、課程標題與正文閱讀欄](docs/readme/lesson.png)
 

@@ -88,14 +88,14 @@ export default function BadgeUnlock({ badgeId, onDismiss }: BadgeUnlockProps) {
           type="button"
           aria-label="关闭徽章提示"
           onClick={dismiss}
-          className="absolute inset-0 h-full w-full cursor-default bg-[rgba(25,26,22,0.55)]"
+          className="absolute inset-0 h-full w-full cursor-default bg-[var(--d3-overlay)]"
         />
         <div
           role="dialog"
           aria-modal="true"
           aria-labelledby="badge-unlock-title"
           className={
-            'shadow-[8px_8px_0_var(--sys-ink)] relative w-full max-w-sm border border-edge bg-surface text-center transition-opacity duration-[380ms] ease-[var(--motion-press)] ' +
+            'shadow-[var(--d3-shadow-2)] relative w-full max-w-sm border border-edge bg-surface text-center transition-opacity duration-[380ms] ease-[var(--d3-ease-standard)] ' +
             (visible ? 'opacity-100' : 'opacity-0')
           }
         >
@@ -105,7 +105,7 @@ export default function BadgeUnlock({ badgeId, onDismiss }: BadgeUnlockProps) {
               type="button"
               onClick={dismiss}
               aria-label="关闭徽章提示"
-              className=" flex h-11 w-11 items-center justify-center border border-edge-strong hover:bg-surface-alt"
+              className=" flex h-12 w-11 items-center justify-center border border-edge-strong hover:bg-surface-alt"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>

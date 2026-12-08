@@ -55,7 +55,7 @@ export default function Home() {
       <section className="relative overflow-hidden border-b-[1.5px] border-ink">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-8 -top-6 select-none font-display text-[clamp(7rem,22vw,20rem)] font-black leading-none text-[color-mix(in_srgb,var(--sys-primary)_10%,transparent)]"
+          className="pointer-events-none absolute -right-8 -top-6 select-none font-display text-[clamp(7rem,22vw,20rem)] font-black leading-none text-[color-mix(in_srgb,var(--d3-signal)_10%,transparent)]"
         >
           SEE AI
         </div>
@@ -297,7 +297,7 @@ export default function Home() {
                 <summary className="flex min-h-[78px] cursor-pointer list-none items-center gap-4 py-3 hover:bg-surface">
                   <span
                     className={
-                      'flex h-11 w-11 shrink-0 items-center justify-center font-mono text-sm ' +
+                      'flex h-12 w-11 shrink-0 items-center justify-center font-mono text-sm ' +
                       visual.field
                     }
                   >
@@ -364,14 +364,14 @@ export default function Home() {
       </section>
 
       <section className="see-wrap pt-[var(--see-section)]">
-        <div className="see-on-dark border-[1.5px] border-ink bg-ink px-6 py-10 text-[#fff9ec] sm:px-10 sm:py-12">
-          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#c6bfae]">
+        <div className="see-on-dark border-[1.5px] border-ink bg-ink px-6 py-10 text-on-ink sm:px-10 sm:py-12">
+          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-on-ink/70">
             从一件今天就要做的事开始
           </p>
           <h2 className="mt-4 max-w-[28ch] font-display text-[clamp(1.8rem,3.6vw,2.8rem)] font-black leading-[1.05]">
             学完一节就去用一次，比一口气看完十节有用得多
           </h2>
-          <p className="mt-4 max-w-[54ch] text-sm leading-[1.8] text-[#d8d1c0]">
+          <p className="mt-4 max-w-[54ch] text-sm leading-[1.8] text-on-ink/80">
             作业、通知、简历、海报，随便哪一件。{tracks.length} 条轨道里有 {quizCount} 套测验和{' '}
             {lessons.length}
             节课，但真正让问法变了的，是你自己写的那几条提示词。

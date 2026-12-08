@@ -15,11 +15,15 @@
 
 > 原来的「梦夜的编程课」没有消失，它变成了其中一条轨道（AI 编程，22 节课），和另外九条并列。
 
-以下截图来自 `npm run build` 后的生产服务，Chromium 1440×1000 与 390×844，数据为当前仓库快照。
+以下截图来自 `npm run build` 后的生产服务，1440×900 与 390×844 视口，数据为当前仓库快照。界面按 DreamNight Design Language 3.0（Precision Paper）实现，paper 与 terminal 两套主题共用同一套结构。
 
 ![见 AI 首页：课程账本与来自仓库数据的课程数量](docs/readme/home.png)
 
 *首页。课程账本和每个数字都读自仓库数据，不是写死的。*
+
+![终端主题的首页（1440 像素）](docs/readme/terminal.png)
+
+*终端主题。结构与信息架构不变，只替换 Token 层。*
 
 ![课程页：章节目录、课程标题与正文阅读列](docs/readme/lesson.png)
 

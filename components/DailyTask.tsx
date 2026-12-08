@@ -79,7 +79,7 @@ export default function DailyTask() {
         {scenario && (
           <Link
             href="/practice"
-            className=" see-link ml-auto inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold"
+            className=" see-link ml-auto inline-flex min-h-[48px] items-center gap-1.5 text-xs font-semibold"
           >
             想先练一遍？去练习场
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

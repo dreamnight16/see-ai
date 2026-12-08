@@ -15,11 +15,15 @@ Two tracks cover newer material: **AI agents** (from answering questions to carr
 
 > The earlier “DreamNight’s coding course” still exists. It is now one track (AI coding, 22 lessons) alongside nine others.
 
-Screenshots below come from the production build (`npm run build` then `npm run start`), captured in Chromium at 1440×1000 and 390×844 against the current repository data.
+Screenshots below come from the production build (`npm run build` then `npm run start`), captured at 1440×900 and 390×844 against the current repository data. The interface follows DreamNight Design Language 3.0 (Precision Paper) in both the paper and terminal themes.
 
 ![See AI home page with the course ledger and repository-backed counts](docs/readme/home.png)
 
 *The home page. The course ledger and every count are read from repository data, not hard-coded.*
+
+![Home page in the terminal theme at 1440 px](docs/readme/terminal.png)
+
+*Terminal theme. Same structure and information architecture; only the token layer changes.*
 
 ![Lesson page with the chapter rail, lesson title and reading column](docs/readme/lesson.png)
 

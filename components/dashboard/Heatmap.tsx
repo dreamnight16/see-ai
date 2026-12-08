@@ -8,7 +8,13 @@ import { useHydrated } from '@/hooks/useHydrated';
  * 0 档用 DNDL 的 Divider，保证空和有是最容易分辨的一对。
  * 每个格子都有 title 文本（日期 + XP），颜色不是唯一的信息。
  */
-const COLORS = ['#e6dcc5', '#d9e5dc', '#aecabf', '#789f93', '#2f6f63'];
+const COLORS = [
+  'var(--d3-surface-sunken)',
+  'color-mix(in srgb, var(--d3-signal) 18%, var(--d3-surface))',
+  'color-mix(in srgb, var(--d3-signal) 38%, var(--d3-surface))',
+  'color-mix(in srgb, var(--d3-signal) 62%, var(--d3-surface))',
+  'var(--d3-signal-ink)',
+];
 const LEVEL_LABELS = ['无记录', '少量', '一些', '较多', '最多'];
 
 export default function Heatmap() {
@@ -51,7 +57,7 @@ export default function Heatmap() {
               x={0}
               y={i * (CELL + GAP) + CELL - 2}
               fontSize="8"
-              fill="var(--sys-muted)"
+              fill="var(--d3-ink-3)"
               textAnchor="start"
             >
               {label}

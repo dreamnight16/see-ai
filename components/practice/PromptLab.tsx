@@ -127,9 +127,9 @@ export default function PromptLab({ initialScenarioId }: { initialScenarioId?: s
                 onClick={() => pickScenario(s)}
                 aria-pressed={active}
                 className={
-                  'see-chip h-auto min-h-[46px] justify-start gap-2 py-2 text-left leading-snug transition-colors ' +
+                  'see-chip h-auto min-h-[48px] justify-start gap-2 py-2 text-left leading-snug transition-colors ' +
                   (active
-                    ? 'border-primary bg-primary text-on-color shadow-[3px_3px_0_var(--sys-ink)]'
+                    ? 'border-primary bg-primary text-on-color'
                     : 'bg-surface hover:bg-surface-alt')
                 }
               >
@@ -187,7 +187,7 @@ export default function PromptLab({ initialScenarioId }: { initialScenarioId?: s
         </section>
 
         <section
-          className="see-panel flex flex-col p-5 shadow-[var(--see-elev)] sm:p-7"
+          className="see-panel flex flex-col p-5 sm:p-7"
           aria-labelledby="prompt-draft-label"
         >
           <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -285,7 +285,7 @@ export default function PromptLab({ initialScenarioId }: { initialScenarioId?: s
                   return (
                     <li
                       key={id}
-                      className="flex min-h-[44px] items-center gap-3 border-b border-edge text-sm"
+                      className="flex min-h-[48px] items-center gap-3 border-b border-edge text-sm"
                     >
                       {done ? (
                         <CircleCheck
@@ -376,7 +376,7 @@ export default function PromptLab({ initialScenarioId }: { initialScenarioId?: s
                 setReview(null);
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="see-link mt-4 inline-flex min-h-[44px] items-center text-xs font-bold"
+              className="see-link mt-4 inline-flex min-h-[48px] items-center text-xs font-bold"
             >
               回到上面按这几条改一遍
             </button>

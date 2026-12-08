@@ -1,4 +1,0 @@
-/* DNDL 2.0 以 layer(dndl) 加载。app/globals.css 先声明 layer 顺序，
-   产品组件与 Tailwind utilities 才能覆盖 dndl.css:204 的未分层 a/button reset。
-   vendor 文件本身不改。 */
-@import url("./dndl.css") layer(dndl);

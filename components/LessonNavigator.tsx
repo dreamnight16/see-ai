@@ -166,7 +166,7 @@ export default function LessonNavigator() {
                             aria-current={isActive ? 'page' : undefined}
                             onClick={() => setOpen(false)}
                             className={
-                              ' flex min-h-[44px] items-center gap-2.5 px-4 py-2 text-sm ' +
+                              ' flex min-h-[48px] items-center gap-2.5 px-4 py-2 text-sm ' +
                               (isActive
                                 ? 'bg-teal font-semibold text-on-color'
                                 : 'text-text-primary hover:bg-surface-alt')
@@ -202,7 +202,7 @@ export default function LessonNavigator() {
                                 className={
                                   'shrink-0 px-1.5 py-0.5 text-[10px] font-semibold ' +
                                   (isActive
-                                    ? 'bg-[var(--sys-ink)] text-on-ink'
+                                    ? 'bg-[var(--d3-ink)] text-on-ink'
                                     : 'bg-orange text-on-color')
                                 }
                               >
@@ -228,7 +228,7 @@ export default function LessonNavigator() {
             key={href}
             href={href}
             onClick={() => setOpen(false)}
-            className=" flex min-h-[44px] items-center gap-2.5 px-4 text-xs text-text-secondary hover:bg-surface-alt hover:text-text-primary"
+            className=" flex min-h-[48px] items-center gap-2.5 px-4 text-xs text-text-secondary hover:bg-surface-alt hover:text-text-primary"
           >
             <Icon className="h-3.5 w-3.5" aria-hidden="true" />
             {label}
@@ -246,7 +246,7 @@ export default function LessonNavigator() {
         onClick={() => setOpen(true)}
         aria-label="打开课程目录"
         aria-expanded={open}
-        className="see-lesson-fab fixed bottom-5 right-5 z-30 flex h-14 w-14 items-center justify-center bg-teal text-on-color lg:hidden"
+        className="see-lesson-fab fixed bottom-5 right-5 z-30 flex h-12 w-12 items-center justify-center bg-teal text-on-color lg:hidden"
       >
         <Menu className="h-5 w-5" aria-hidden="true" />
       </button>
@@ -264,7 +264,7 @@ export default function LessonNavigator() {
               setOpen(false);
               triggerRef.current?.focus();
             }}
-            className="absolute inset-0 h-full w-full cursor-default bg-[rgba(25,26,22,0.55)]"
+            className="absolute inset-0 h-full w-full cursor-default bg-[var(--d3-overlay)]"
           />
           <div
             ref={drawerRef}
@@ -272,7 +272,7 @@ export default function LessonNavigator() {
             aria-modal="true"
             aria-label="课程目录"
             tabIndex={-1}
-            className="shadow-[8px_8px_0_var(--sys-ink)] absolute inset-y-0 left-0 flex w-[88%] max-w-[340px] flex-col bg-surface outline-none"
+            className="shadow-[var(--d3-shadow-2)] absolute inset-y-0 left-0 flex w-[88%] max-w-[340px] flex-col bg-surface outline-none"
           >
             <div className="flex items-center justify-end border-b border-edge px-2 py-2">
               <button
@@ -282,7 +282,7 @@ export default function LessonNavigator() {
                   triggerRef.current?.focus();
                 }}
                 aria-label="关闭课程目录"
-                className=" flex h-11 w-11 items-center justify-center border border-edge-strong"
+                className=" flex h-12 w-11 items-center justify-center border border-edge-strong"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>

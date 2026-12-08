@@ -61,7 +61,7 @@ export default function ExportDialog({ code, title, onClose }: ExportDialogProps
   }
 
   const tabClass = (active: boolean) =>
-    ' inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 px-3 text-sm font-semibold transition-colors ' +
+    ' inline-flex min-h-[48px] flex-1 items-center justify-center gap-1.5 px-3 text-sm font-semibold transition-colors ' +
     (active ? 'bg-teal text-on-color' : 'bg-surface text-text-primary hover:bg-surface-alt');
 
   return (
@@ -70,14 +70,14 @@ export default function ExportDialog({ code, title, onClose }: ExportDialogProps
         type="button"
         aria-label="关闭导出对话框"
         onClick={onClose}
-        className="absolute inset-0 h-full w-full cursor-default bg-[rgba(25,26,22,0.55)]"
+        className="absolute inset-0 h-full w-full cursor-default bg-[var(--d3-overlay)]"
       />
       <div
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="export-dialog-title"
-        className="shadow-[8px_8px_0_var(--sys-ink)] relative flex max-h-[86vh] w-full max-w-lg flex-col overflow-y-auto border border-edge bg-surface"
+        className="shadow-[var(--d3-shadow-2)] relative flex max-h-[86vh] w-full max-w-lg flex-col overflow-y-auto border border-edge bg-surface"
       >
         <div className="flex items-start justify-between gap-3 border-b border-edge px-5 py-4">
           <div className="min-w-0">
@@ -91,7 +91,7 @@ export default function ExportDialog({ code, title, onClose }: ExportDialogProps
             type="button"
             onClick={onClose}
             aria-label="关闭导出对话框"
-            className=" flex h-11 w-11 shrink-0 items-center justify-center border border-edge-strong hover:bg-surface-alt"
+            className=" flex h-12 w-11 shrink-0 items-center justify-center border border-edge-strong hover:bg-surface-alt"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -124,7 +124,7 @@ export default function ExportDialog({ code, title, onClose }: ExportDialogProps
               <button
                 type="button"
                 onClick={handleDownload}
-                className=" flex min-h-[52px] w-full items-center justify-center gap-2 bg-teal px-4 text-sm font-semibold text-on-color"
+                className=" flex min-h-[48px] w-full items-center justify-center gap-2 bg-teal px-4 text-sm font-semibold text-on-color"
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
                 下载 HTML 文件
@@ -132,7 +132,7 @@ export default function ExportDialog({ code, title, onClose }: ExportDialogProps
               <button
                 type="button"
                 onClick={handleCopy}
-                className=" flex min-h-[52px] w-full items-center justify-center gap-2 border border-edge-strong px-4 text-sm font-semibold text-text-primary hover:bg-surface-alt"
+                className=" flex min-h-[48px] w-full items-center justify-center gap-2 border border-edge-strong px-4 text-sm font-semibold text-text-primary hover:bg-surface-alt"
               >
                 {copied ? (
                   <Check className="h-4 w-4 text-emerald-ink" aria-hidden="true" />

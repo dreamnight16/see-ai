@@ -99,7 +99,7 @@ export default function Quiz({ quizId }: { quizId: string }) {
         <button
           type="button"
           onClick={handleRetry}
-          className=" mt-6 inline-flex min-h-[48px] items-center gap-2 bg-[var(--sys-ink)] px-5 text-sm font-semibold text-on-ink"
+          className=" mt-6 inline-flex min-h-[48px] items-center gap-2 bg-[var(--d3-ink)] px-5 text-sm font-semibold text-on-ink"
         >
           <RefreshCw className="h-4 w-4" aria-hidden="true" /> 重新测验
         </button>

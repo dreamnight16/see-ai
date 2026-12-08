@@ -82,7 +82,7 @@ export default function GlossaryBrowser() {
   const groupName = (id: GlossaryGroup) => GLOSSARY_GROUPS.find((g) => g.id === id)?.name ?? id;
 
   const chip = (active: boolean) =>
-    'see-chip min-h-[44px] px-3.5 text-xs ' +
+    'see-chip min-h-[48px] px-3.5 text-xs ' +
     (active
       ? 'border-primary bg-primary text-on-color'
       : 'bg-surface hover:bg-surface-alt');
@@ -104,14 +104,14 @@ export default function GlossaryBrowser() {
             value={keyword}
             onChange={(e) => setKeyword(e.target.value)}
             placeholder="搜一个你听到过但没听懂的名词，比如：token、幻觉、RAG"
-            className="min-h-[52px] w-full border border-edge-strong bg-surface pl-11 pr-14 text-sm text-text-primary placeholder:text-text-secondary focus:border-primary"
+            className="min-h-[48px] w-full border border-edge-strong bg-surface pl-11 pr-14 text-sm text-text-primary placeholder:text-text-secondary focus:border-primary"
           />
           {keyword && (
             <button
               type="button"
               onClick={() => setKeyword('')}
               aria-label="清空搜索"
-              className=" absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center text-text-secondary hover:text-text-primary"
+              className=" absolute right-1 top-1/2 flex h-12 w-11 -translate-y-1/2 items-center justify-center text-text-secondary hover:text-text-primary"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -197,7 +197,7 @@ export default function GlossaryBrowser() {
             type="button"
             aria-label="关闭词条详情"
             onClick={close}
-            className="absolute inset-0 h-full w-full cursor-default bg-[rgba(25,26,22,0.55)]"
+            className="absolute inset-0 h-full w-full cursor-default bg-[var(--d3-overlay)]"
           />
           <div
             ref={panelRef}
@@ -205,7 +205,7 @@ export default function GlossaryBrowser() {
             aria-modal="true"
             aria-labelledby="glossary-detail-title"
             tabIndex={-1}
-            className="shadow-[8px_8px_0_var(--sys-ink)] absolute inset-y-0 right-0 flex w-full max-w-[520px] flex-col bg-surface outline-none"
+            className="shadow-[var(--d3-shadow-2)] absolute inset-y-0 right-0 flex w-full max-w-[520px] flex-col bg-surface outline-none"
           >
             <div className="flex items-center justify-between gap-3 border-b border-edge px-4 py-3">
               <span className="see-kicker text-text-secondary">{groupName(openTerm.group)}</span>
@@ -215,7 +215,7 @@ export default function GlossaryBrowser() {
                   onClick={() => move(-1)}
                   disabled={openIndex <= 0}
                   aria-label="上一个词"
-                  className=" flex h-11 w-11 items-center justify-center border border-edge-strong text-text-primary disabled:opacity-30"
+                  className=" flex h-12 w-11 items-center justify-center border border-edge-strong text-text-primary disabled:opacity-30"
                 >
                   <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -224,7 +224,7 @@ export default function GlossaryBrowser() {
                   onClick={() => move(1)}
                   disabled={openIndex < 0 || openIndex >= list.length - 1}
                   aria-label="下一个词"
-                  className=" flex h-11 w-11 items-center justify-center border border-edge-strong text-text-primary disabled:opacity-30"
+                  className=" flex h-12 w-11 items-center justify-center border border-edge-strong text-text-primary disabled:opacity-30"
                 >
                   <ChevronRight className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -233,7 +233,7 @@ export default function GlossaryBrowser() {
                   type="button"
                   onClick={close}
                   aria-label="关闭词条详情"
-                  className=" ml-1 flex h-11 items-center gap-1.5 border border-edge-strong px-3 text-xs font-semibold"
+                  className=" ml-1 flex h-12 items-center gap-1.5 border border-edge-strong px-3 text-xs font-semibold"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                   关闭

@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { loadProgress, saveProgress } from '@/lib/progress';
@@ -149,7 +149,7 @@ export default function GamificationStatus({
         aria-label={`等级 ${level}，已获得 ${view.totalXpEarned} 点经验，去学习数据页`}
         className=" group hidden items-center gap-3 sm:flex"
       >
-        <span className="flex h-11 min-w-[44px] items-center justify-center bg-teal px-2 font-display text-base text-on-color tabular-nums">
+        <span className="flex h-12 min-w-[44px] items-center justify-center bg-teal px-2 font-display text-base text-on-color tabular-nums">
           {level}
         </span>
         <span className="hidden w-20 flex-col gap-1 md:flex">
@@ -189,7 +189,7 @@ export default function GamificationStatus({
           aria-valuenow={xpPct}
           aria-label="距离下一级的进度"
         >
-          <span className="block h-full bg-[var(--sys-on-ink)]" style={{ width: xpPct + '%' }} />
+          <span className="block h-full bg-[var(--d3-on-ink)]" style={{ width: xpPct + '%' }} />
         </div>
         <p className="mt-2 text-[11px] tabular-nums opacity-80">
           本级已得 {xpProgress.current} / {xpProgress.next}，还差{' '}

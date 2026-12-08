@@ -77,7 +77,7 @@ export default function AttentionExplorer() {
                 setQueryIndex(Math.min(1, next.tokens.length - 1));
                 setEditedQ0(null);
               }}
-              className="min-h-[46px] min-w-[190px] flex-1 border border-edge-strong bg-surface px-3 text-sm"
+              className="min-h-[48px] min-w-[190px] flex-1 border border-edge-strong bg-surface px-3 text-sm"
             >
               {ATTENTION_EXAMPLES.map((item) => (
                 <option key={item.id} value={item.id}>
@@ -88,7 +88,7 @@ export default function AttentionExplorer() {
             <button
               type="button"
               onClick={() => setEditedQ0(null)}
-              className="see-action see-action-ghost min-h-[46px] gap-1.5 px-3 text-xs"
+              className="see-action see-action-ghost min-h-[48px] gap-1.5 px-3 text-xs"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               恢复示例 Q
@@ -115,7 +115,7 @@ export default function AttentionExplorer() {
                   aria-pressed={selected}
                   onClick={() => setQueryIndex(index)}
                   className={
-                    'see-chip min-h-[44px] px-3.5 text-sm ' +
+                    'see-chip min-h-[48px] px-3.5 text-sm ' +
                     (selected
                       ? 'border-primary bg-primary text-on-color'
                       : 'bg-surface hover:bg-surface-alt')
@@ -150,7 +150,7 @@ export default function AttentionExplorer() {
                 value: Number(event.target.value),
               })
             }
-            className="mt-2 h-11 w-full accent-teal"
+            className="mt-2 h-12 w-full accent-teal"
           />
           <p
             id="attention-q0-note"

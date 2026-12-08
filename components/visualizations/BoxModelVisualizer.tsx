@@ -7,7 +7,7 @@ import { Check } from 'lucide-react';
 interface Layer {
   id: string;
   label: string;
-  /** 淡底（品牌色的 tint）：大面积低对比，其上文字用 --sys-ink */
+  /** 淡底（品牌色的 tint）：大面积低对比，其上文字用 --d3-ink */
   fill: string;
   /** 品牌实色：边框、色标与选中态色块 */
   stroke: string;
@@ -24,7 +24,7 @@ export default function BoxModelVisualizer() {
       id: 'margin',
       label: 'margin',
       fill: 'var(--see-amber-tint)',
-      stroke: 'var(--sys-content-4)',
+      stroke: 'var(--d3-accent-6)',
       code: 'text-amber',
       description: '外边距 — 元素和元素之间的距离',
     },
@@ -32,7 +32,7 @@ export default function BoxModelVisualizer() {
       id: 'border',
       label: 'border',
       fill: 'var(--see-orange-tint)',
-      stroke: 'var(--sys-content-2)',
+      stroke: 'var(--d3-accent-5)',
       code: 'text-orange',
       description: '边框 — 元素的边界线',
     },
@@ -40,7 +40,7 @@ export default function BoxModelVisualizer() {
       id: 'padding',
       label: 'padding',
       fill: 'var(--see-emerald-tint)',
-      stroke: 'var(--sys-content-3)',
+      stroke: 'var(--d3-accent-3)',
       code: 'text-emerald',
       description: '内边距 — 内容和边框之间的距离',
     },
@@ -48,7 +48,7 @@ export default function BoxModelVisualizer() {
       id: 'content',
       label: '内容',
       fill: 'var(--see-cyan-tint)',
-      stroke: 'var(--sys-content-1)',
+      stroke: 'var(--d3-accent-2)',
       code: 'text-cyan',
       description: '内容区 — 文字或图片所在的地方',
     },
@@ -84,7 +84,7 @@ export default function BoxModelVisualizer() {
               onMouseEnter={() => setActiveLayer(layer.id)}
               onMouseLeave={() => setActiveLayer(null)}
               className={
-                ' flex min-h-[44px] items-center gap-2 border px-3 text-xs font-semibold ' +
+                ' flex min-h-[48px] items-center gap-2 border px-3 text-xs font-semibold ' +
                 (selected ? 'text-on-color' : 'border-edge bg-surface-alt text-text-secondary')
               }
               style={
@@ -221,28 +221,28 @@ export default function BoxModelVisualizer() {
         </div>
         <pre className="see-code overflow-x-auto p-4 font-mono text-xs leading-relaxed">
           <code>
-            <span aria-hidden="true" className="inline-block w-3 text-on-ink/60">
+            <span aria-hidden="true" className="inline-block w-3 text-text-tertiary">
               {activeLayer === 'margin' ? '▸' : ''}
             </span>
             <span className={activeLayer === 'margin' ? 'font-semibold text-amber' : ''}>
               margin: 20px;
             </span>
             {'\n'}
-            <span aria-hidden="true" className="inline-block w-3 text-on-ink/60">
+            <span aria-hidden="true" className="inline-block w-3 text-text-tertiary">
               {activeLayer === 'border' ? '▸' : ''}
             </span>
             <span className={activeLayer === 'border' ? 'font-semibold text-orange' : ''}>
               border: 2px solid #253B39;
             </span>
             {'\n'}
-            <span aria-hidden="true" className="inline-block w-3 text-on-ink/60">
+            <span aria-hidden="true" className="inline-block w-3 text-text-tertiary">
               {activeLayer === 'padding' ? '▸' : ''}
             </span>
             <span className={activeLayer === 'padding' ? 'font-semibold text-emerald' : ''}>
               padding: 16px;
             </span>
             {'\n'}
-            <span aria-hidden="true" className="inline-block w-3 text-on-ink/60">
+            <span aria-hidden="true" className="inline-block w-3 text-text-tertiary">
               {activeLayer === 'content' ? '▸' : ''}
             </span>
             <span className={activeLayer === 'content' ? 'font-semibold text-cyan' : ''}>

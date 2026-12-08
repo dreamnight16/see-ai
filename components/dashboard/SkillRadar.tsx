@@ -80,7 +80,7 @@ export default function SkillRadar() {
               key={scale}
               points={polygonPoints(skills.map(() => scale * 100))}
               fill="none"
-              stroke="var(--sys-line)"
+              stroke="var(--d3-line)"
               strokeWidth="1"
             />
           ))}
@@ -95,7 +95,7 @@ export default function SkillRadar() {
                 y1={cy}
                 x2={x}
                 y2={y}
-                stroke="var(--sys-line)"
+                stroke="var(--d3-line)"
                 strokeWidth="1"
               />
             );
@@ -103,9 +103,9 @@ export default function SkillRadar() {
 
           <polygon
             points={polygonPoints(skills.map((s) => s.value))}
-            fill="var(--sys-primary)"
+            fill="var(--d3-signal)"
             fillOpacity="0.22"
-            stroke="var(--sys-primary)"
+            stroke="var(--d3-signal)"
             strokeWidth="2"
           />
 
@@ -122,7 +122,7 @@ export default function SkillRadar() {
                 dominantBaseline="middle"
                 fontSize="10"
                 fontWeight="600"
-                fill="var(--sys-ink)"
+                fill="var(--d3-ink)"
               >
                 {skill.label}
               </text>

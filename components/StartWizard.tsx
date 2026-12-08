@@ -181,7 +181,7 @@ export default function StartWizard() {
                         <span
                           className={
                             'inline-flex min-h-[28px] items-center gap-1.5 px-2 text-xs font-semibold ' +
-                            (isFirst ? 'bg-[var(--sys-ink)] text-on-ink' : 'bg-teal text-on-color')
+                            (isFirst ? 'bg-[var(--d3-ink)] text-on-ink' : 'bg-teal text-on-color')
                           }
                         >
                           {isFirst ? '先学这个' : '接着学这个'}
@@ -201,7 +201,7 @@ export default function StartWizard() {
                         href={'/lesson/' + start}
                         className={
                           ' inline-flex min-h-[48px] shrink-0 items-center gap-2 px-5 text-sm font-semibold ' +
-                          (isFirst ? 'bg-[var(--sys-ink)] text-on-ink' : 'bg-teal text-on-color')
+                          (isFirst ? 'bg-[var(--d3-ink)] text-on-ink' : 'bg-teal text-on-color')
                         }
                       >
                         开始第一节
@@ -223,14 +223,14 @@ export default function StartWizard() {
           <div className="mt-4 flex flex-wrap gap-3">
             <Link
               href="/lesson/ai-1-1"
-              className=" inline-flex min-h-[44px] items-center border border-edge-strong px-4 text-xs font-semibold text-text-primary hover:bg-surface-alt"
+              className=" inline-flex min-h-[48px] items-center border border-edge-strong px-4 text-xs font-semibold text-text-primary hover:bg-surface-alt"
             >
               先看「认识 AI」的第一节
             </Link>
             <button
               type="button"
               onClick={reset}
-              className=" inline-flex min-h-[44px] items-center gap-1.5 border border-edge-strong px-4 text-xs font-semibold text-text-primary hover:bg-surface-alt"
+              className=" inline-flex min-h-[48px] items-center gap-1.5 border border-edge-strong px-4 text-xs font-semibold text-text-primary hover:bg-surface-alt"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               重新选一次
@@ -300,7 +300,7 @@ export default function StartWizard() {
         <button
           type="button"
           onClick={() => setStep((s) => s - 1)}
-          className=" mt-5 inline-flex min-h-[44px] items-center text-xs font-semibold text-text-primary underline underline-offset-4"
+          className=" mt-5 inline-flex min-h-[48px] items-center text-xs font-semibold text-text-primary underline underline-offset-4"
         >
           上一题
         </button>

@@ -228,13 +228,13 @@ export default function ChatInterface() {
           onChange={(e) => setInput(e.target.value)}
           placeholder="说说你卡在哪里..."
           aria-label="给学习助手发消息"
-          className=" min-h-[44px] min-w-0 flex-1 border border-edge-strong bg-surface px-4 text-sm placeholder:text-text-secondary"
+          className=" min-h-[48px] min-w-0 flex-1 border border-edge-strong bg-surface px-4 text-sm placeholder:text-text-secondary"
         />
         <button
           type="submit"
           disabled={loading || !input.trim()}
           aria-label="发送"
-          className=" flex h-11 w-11 shrink-0 items-center justify-center bg-teal text-on-color disabled:cursor-not-allowed disabled:opacity-40"
+          className=" flex h-12 w-11 shrink-0 items-center justify-center bg-teal text-on-color disabled:cursor-not-allowed disabled:opacity-40"
         >
           {loading ? (
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />

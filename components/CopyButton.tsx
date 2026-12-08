@@ -50,7 +50,7 @@ export default function CopyButton({
 
   const base =
     ' inline-flex shrink-0 items-center justify-center gap-1.5 border font-semibold ' +
-    (compact ? 'min-h-[44px] px-3 text-[11px] ' : 'min-h-[44px] px-4 text-xs ');
+    (compact ? 'min-h-[48px] px-3 text-[11px] ' : 'min-h-[48px] px-4 text-xs ');
 
   return (
     <button

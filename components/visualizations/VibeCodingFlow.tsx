@@ -21,7 +21,7 @@ const STEPS: Step[] = [
     description: '用大白话说清楚你想做什么',
     x: 50,
     y: 60,
-    color: 'var(--sys-primary)',
+    color: 'var(--d3-signal)',
     ink: 'var(--see-teal-ink)',
   },
   {
@@ -29,7 +29,7 @@ const STEPS: Step[] = [
     description: '把页面和交互拆成能动手的任务',
     x: 220,
     y: 60,
-    color: 'var(--sys-content-4)',
+    color: 'var(--d3-ink-3)',
     ink: 'var(--see-amber-ink)',
   },
   {
@@ -37,7 +37,7 @@ const STEPS: Step[] = [
     description: '先得到一份能打开、能修改的代码',
     x: 390,
     y: 60,
-    color: 'var(--sys-content-3)',
+    color: 'var(--d3-ink-2)',
     ink: 'var(--see-emerald-ink)',
   },
   {
@@ -45,7 +45,7 @@ const STEPS: Step[] = [
     description: '在浏览器中看到你的作品',
     x: 560,
     y: 60,
-    color: 'var(--sys-content-1)',
+    color: 'var(--d3-ink)',
     ink: 'var(--see-cyan-ink)',
   },
   {
@@ -53,7 +53,7 @@ const STEPS: Step[] = [
     description: '哪里不对，就指出哪里再改一轮',
     x: 475,
     y: 160,
-    color: 'var(--sys-primary)',
+    color: 'var(--d3-signal)',
     ink: 'var(--see-teal-ink)',
   },
   {
@@ -61,7 +61,7 @@ const STEPS: Step[] = [
     description: '留下一个你看得懂、改得动的版本',
     x: 305,
     y: 160,
-    color: 'var(--sys-content-3)',
+    color: 'var(--d3-ink-2)',
     ink: 'var(--see-emerald-ink)',
   },
 ];
@@ -75,9 +75,9 @@ const ARROWS = [
 ];
 
 /* SVG 里写不了 Tailwind 类，颜色一律取 DNDL 变量，避免在这里复制十六进制 */
-const LINE = 'var(--sys-line)';
-const PENDING_FILL = 'var(--sys-line)';
-const ON_COLOR = 'var(--sys-on-primary)';
+const LINE = 'var(--d3-line)';
+const PENDING_FILL = 'var(--d3-line)';
+const ON_COLOR = 'var(--d3-on-signal)';
 
 /* 节点是直角方块：品牌几何语言里没有圆形节点，方块边长也只差一档用来表达「当前」 */
 const NODE_SIZE = 48;
@@ -122,7 +122,7 @@ export default function VibeCodingFlow() {
           <button
             type="button"
             onClick={toggle}
-            className=" flex min-h-[44px] items-center gap-1.5 bg-teal px-4 text-xs font-semibold text-on-color"
+            className=" flex min-h-[48px] items-center gap-1.5 bg-teal px-4 text-xs font-semibold text-on-color"
           >
             {running ? (
               <Pause className="h-3.5 w-3.5" aria-hidden="true" />
@@ -135,7 +135,7 @@ export default function VibeCodingFlow() {
             type="button"
             onClick={reset}
             aria-label="重置流程"
-            className=" flex h-11 w-11 items-center justify-center border border-edge-strong text-text-primary hover:bg-surface-alt"
+            className=" flex h-12 w-11 items-center justify-center border border-edge-strong text-text-primary hover:bg-surface-alt"
           >
             <RotateCcw className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -168,7 +168,7 @@ export default function VibeCodingFlow() {
               refY="3"
               orient="auto"
             >
-              <polygon points="0 0, 8 3, 0 6" fill="var(--sys-primary)" />
+              <polygon points="0 0, 8 3, 0 6" fill="var(--d3-signal)" />
             </marker>
           </defs>
 
@@ -186,7 +186,7 @@ export default function VibeCodingFlow() {
                 key={i}
                 d={d}
                 fill="none"
-                stroke={isActive ? 'var(--sys-primary)' : LINE}
+                stroke={isActive ? 'var(--d3-signal)' : LINE}
                 strokeWidth={isActive ? 2.5 : 1.5}
                 strokeDasharray={isActive ? 'none' : '6,3'}
                 markerEnd={isActive ? 'url(#arrowhead-active-v2)' : 'url(#arrowhead-v2)'}
@@ -211,7 +211,7 @@ export default function VibeCodingFlow() {
                   width={box}
                   height={box}
                   fill={lit ? step.color : PENDING_FILL}
-                  stroke={isCurrent ? 'var(--sys-ink)' : lit ? step.color : LINE}
+                  stroke={isCurrent ? 'var(--d3-ink)' : lit ? step.color : LINE}
                   strokeWidth={isCurrent ? 3 : 1}
                   className="transition-[fill,stroke] duration-[380ms] ease-[var(--motion-press)]"
                 />
@@ -220,7 +220,7 @@ export default function VibeCodingFlow() {
                   y={step.y + 1}
                   textAnchor="middle"
                   dominantBaseline="middle"
-                  fill={lit ? ON_COLOR : 'var(--sys-ink)'}
+                  fill={lit ? ON_COLOR : 'var(--d3-ink)'}
                   className="text-xs font-semibold"
                 >
                   {isDone ? '✓' : i + 1}
@@ -229,7 +229,7 @@ export default function VibeCodingFlow() {
                   x={cx}
                   y={step.y + 42}
                   textAnchor="middle"
-                  fill={isCurrent ? step.ink : 'var(--sys-ink)'}
+                  fill={isCurrent ? step.ink : 'var(--d3-ink)'}
                   className="text-[11px] font-semibold"
                 >
                   {step.label}
@@ -245,7 +245,7 @@ export default function VibeCodingFlow() {
                 y={tip.y - 56}
                 width={TIP_WIDTH}
                 height={24}
-                fill="var(--sys-primary)"
+                fill="var(--d3-signal)"
               />
               <text
                 x={tipX + TIP_WIDTH / 2}

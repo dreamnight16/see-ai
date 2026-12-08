@@ -1,0 +1,4 @@
+/* Product wrapper: fixed layer stays byte-identical, placed below Tailwind
+   utilities so product markup can override component defaults. */
+@import url("./tokens.css") layer(dndl);
+@import url("./dndl.css") layer(dndl);

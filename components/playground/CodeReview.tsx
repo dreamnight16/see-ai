@@ -68,7 +68,7 @@ export default function CodeReview({ code, onClose }: CodeReviewProps) {
         </div>
         <button
           onClick={onClose}
-          className=" inline-flex min-h-[44px] items-center px-3 text-xs text-text-secondary transition-colors hover:bg-surface-alt hover:text-text-primary"
+          className=" inline-flex min-h-[48px] items-center px-3 text-xs text-text-secondary transition-colors hover:bg-surface-alt hover:text-text-primary"
         >
           关闭
         </button>
@@ -82,7 +82,7 @@ export default function CodeReview({ code, onClose }: CodeReviewProps) {
           </p>
           <button
             onClick={requestReview}
-            className=" inline-flex min-h-[44px] items-center gap-2 bg-teal px-5 text-sm font-semibold text-on-color"
+            className=" inline-flex min-h-[48px] items-center gap-2 bg-teal px-5 text-sm font-semibold text-on-color"
           >
             <Sparkles className="h-4 w-4" aria-hidden="true" />
             开始审阅

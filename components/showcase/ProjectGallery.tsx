@@ -39,7 +39,7 @@ export default function ProjectGallery() {
   if (projects.length === 0) {
     return (
       <div className="border border-edge bg-surface px-6 py-14 text-center">
-        <Code2 className="mx-auto h-11 w-11 text-text-secondary" aria-hidden="true" />
+        <Code2 className="mx-auto h-12 w-11 text-text-secondary" aria-hidden="true" />
         <h2 className="font-display mt-5 text-2xl">还没有作品</h2>
         <p className="mx-auto mt-3 max-w-[46ch] text-sm leading-relaxed text-text-secondary">
           去课程里打开「网页小工坊」，先做出你的第一个网页作品。卡住时，再叫助手帮一把。
@@ -113,7 +113,7 @@ export default function ProjectGallery() {
                 <button
                   type="button"
                   onClick={() => handlePreview(project)}
-                  className=" inline-flex min-h-[44px] items-center gap-1.5 px-2.5 text-xs font-semibold text-text-primary hover:bg-surface-alt"
+                  className=" inline-flex min-h-[48px] items-center gap-1.5 px-2.5 text-xs font-semibold text-text-primary hover:bg-surface-alt"
                 >
                   <Eye className="h-3.5 w-3.5" aria-hidden="true" /> 预览
                 </button>
@@ -123,7 +123,7 @@ export default function ProjectGallery() {
                     setExportProject(project);
                     setShowExport(true);
                   }}
-                  className=" inline-flex min-h-[44px] items-center gap-1.5 px-2.5 text-xs font-semibold text-text-primary hover:bg-surface-alt"
+                  className=" inline-flex min-h-[48px] items-center gap-1.5 px-2.5 text-xs font-semibold text-text-primary hover:bg-surface-alt"
                 >
                   <Download className="h-3.5 w-3.5" aria-hidden="true" /> 导出
                 </button>
@@ -131,7 +131,7 @@ export default function ProjectGallery() {
                   type="button"
                   onClick={() => handleDelete(project.id)}
                   aria-label={`删除作品 ${project.title || '未命名作品'}`}
-                  className=" ml-auto inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 px-2.5 text-xs font-semibold text-crimson-ink hover:bg-crimson-tint"
+                  className=" ml-auto inline-flex min-h-[48px] min-w-[44px] items-center justify-center gap-1.5 px-2.5 text-xs font-semibold text-crimson-ink hover:bg-crimson-tint"
                 >
                   <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                   删除

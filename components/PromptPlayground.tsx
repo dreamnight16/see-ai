@@ -19,7 +19,7 @@ import { emitGameEvent } from '@/lib/events';
 import Link from 'next/link';
 
 /** 工具栏按钮：直角、≥44px、图标 + 文字，每条操作都自带名字。 */
-const TOOL_BTN = ' inline-flex min-h-[44px] items-center gap-1.5 px-3 text-xs transition-colors';
+const TOOL_BTN = ' inline-flex min-h-[48px] items-center gap-1.5 px-3 text-xs transition-colors';
 const TOOL_IDLE = 'text-text-secondary hover:bg-surface-alt hover:text-text-primary';
 
 export default function PromptPlayground() {
@@ -137,7 +137,7 @@ export default function PromptPlayground() {
                 key={example}
                 type="button"
                 onClick={() => setPrompt(`帮我做一个${example}`)}
-                className=" inline-flex min-h-[44px] items-center border border-edge-strong bg-surface px-3 text-xs text-text-secondary transition-colors hover:border-teal hover:text-teal-ink"
+                className=" inline-flex min-h-[48px] items-center border border-edge-strong bg-surface px-3 text-xs text-text-secondary transition-colors hover:border-teal hover:text-teal-ink"
               >
                 &quot;{example}&quot;
               </button>
@@ -152,7 +152,7 @@ export default function PromptPlayground() {
           <button
             onClick={generate}
             disabled={loading || !prompt.trim()}
-            className=" inline-flex min-h-[44px] items-center gap-2 bg-teal px-5 text-sm font-semibold text-on-color disabled:cursor-not-allowed disabled:opacity-40"
+            className=" inline-flex min-h-[48px] items-center gap-2 bg-teal px-5 text-sm font-semibold text-on-color disabled:cursor-not-allowed disabled:opacity-40"
           >
             {loading ? (
               <>

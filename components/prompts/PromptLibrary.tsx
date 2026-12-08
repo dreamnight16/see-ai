@@ -29,7 +29,7 @@ export default function PromptLibrary() {
   }, [category, keyword]);
 
   const chip = (active: boolean) =>
-    ' inline-flex min-h-[44px] items-center border px-3.5 text-xs font-semibold transition-colors ' +
+    ' inline-flex min-h-[48px] items-center border px-3.5 text-xs font-semibold transition-colors ' +
     (active
       ? 'border-violet bg-violet text-on-color'
       : 'border-edge-strong bg-surface text-text-primary hover:bg-surface-alt');
@@ -51,14 +51,14 @@ export default function PromptLibrary() {
             value={keyword}
             onChange={(e) => setKeyword(e.target.value)}
             placeholder="搜一下你的事，比如：请假、表格、翻译、海报"
-            className="min-h-[52px] w-full border border-edge-strong bg-surface pl-11 pr-14 text-sm text-text-primary placeholder:text-text-secondary focus:border-primary"
+            className="min-h-[48px] w-full border border-edge-strong bg-surface pl-11 pr-14 text-sm text-text-primary placeholder:text-text-secondary focus:border-primary"
           />
           {keyword && (
             <button
               type="button"
               onClick={() => setKeyword('')}
               aria-label="清空搜索"
-              className=" absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center text-text-secondary hover:text-text-primary"
+              className=" absolute right-1 top-1/2 flex h-12 w-11 -translate-y-1/2 items-center justify-center text-text-secondary hover:text-text-primary"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>

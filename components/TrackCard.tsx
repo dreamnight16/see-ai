@@ -41,7 +41,7 @@ interface TrackCardProps {
 /**
  * 一条轨道 = 一块品牌实色色块。
  *
- * 文字全部用 --sys-on-primary；层级靠字号和字重拉开，不靠降低不透明度，
+ * 文字全部用 --d3-on-signal；层级靠字号和字重拉开，不靠降低不透明度，
  * 因为透明度会直接吃掉对比度。整块可点击，键盘焦点由 . 提供。
  */
 export default function TrackCard({ track, index, startLessonId }: TrackCardProps) {
