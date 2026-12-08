@@ -3,7 +3,7 @@ import { lessons } from '@/lib/lessons';
 
 export default function SiteFooter() {
   return (
-    <footer className="mt-[var(--see-section)] border-t-[1.5px] border-ink bg-ink text-[#fff9ec]">
+    <footer className="see-on-dark mt-[var(--see-section)] border-t-[1.5px] border-ink bg-ink text-[#fff9ec]">
       <div className="see-wrap grid gap-8 py-12 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr]">
         <div>
           <div className="flex items-center gap-2.5">
@@ -83,7 +83,7 @@ export default function SiteFooter() {
             </li>
           </ul>
           <p className="mt-4 border-t border-[rgba(255,249,236,0.28)] pt-3 text-[11px] leading-relaxed text-[#c6bfae]">
-            视觉遵循 DreamNight Design Language 2.0（dreamnight-design @72b8eb4）， 字体与材质 token
+            视觉遵循 DreamNight Design Language 2.0（实现 2.0.1，dreamnight-design @e5327c9）， 字体与材质 token
             原样引用。
           </p>
         </div>

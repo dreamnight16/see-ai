@@ -364,7 +364,7 @@ export default function Home() {
       </section>
 
       <section className="see-wrap pt-[var(--see-section)]">
-        <div className="border-[1.5px] border-ink bg-ink px-6 py-10 text-[#fff9ec] sm:px-10 sm:py-12">
+        <div className="see-on-dark border-[1.5px] border-ink bg-ink px-6 py-10 text-[#fff9ec] sm:px-10 sm:py-12">
           <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#c6bfae]">
             从一件今天就要做的事开始
           </p>

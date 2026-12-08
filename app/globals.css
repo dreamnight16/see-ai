@@ -25,6 +25,7 @@
   --sys-content-4: #7d5c12;
   --sys-content-5: #5a478c;
   --sys-focus: #1e4fa3;
+  --sys-focus-ring: var(--ref-ink);
   --x-procedural: 0;
 
   --see-shell: 1180px;
@@ -148,7 +149,7 @@
   }
 
   :focus-visible {
-    outline: 2.5px solid var(--sys-focus);
+    outline: 2.5px solid var(--sys-focus-ring);
     outline-offset: 3px;
   }
 
@@ -367,6 +368,7 @@
     align-items: center;
   }
   .see-footer-link:hover { text-decoration-color: #fff9ec; }
+  .see-on-dark :focus-visible { outline-color: var(--sys-on-primary); }
 
   .see-link {
     color: var(--sys-primary);
