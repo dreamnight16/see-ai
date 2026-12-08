@@ -2,7 +2,6 @@ import { NextRequest } from "next/server";
 import { SYSTEM_PROMPT, SOCRATIC_SYSTEM_PROMPT } from "@/lib/system-prompt";
 import { getAiApiAccessError } from "@/lib/api-access";
 
-// ---- 速率限制 ----
 const RATE_WINDOW_MS = 60_000; // 1 分钟窗口
 const MAX_REQUESTS_PER_WINDOW = 30;
 const rateMap = new Map<string, { count: number; resetAt: number }>();
@@ -31,7 +30,6 @@ function checkRateLimit(ip: string): boolean {
   return true;
 }
 
-// ---- 允许的 baseURL 白名单（防 SSRF） ----
 const ALLOWED_HOSTNAMES = new Set([
   "api.deepseek.com",
   "api.openai.com",
@@ -48,7 +46,6 @@ function validateBaseURL(url: string): boolean {
   }
 }
 
-// ---- 消息验证 ----
 const MAX_MESSAGES = 50;
 const MAX_CONTENT_LENGTH = 8000;
 

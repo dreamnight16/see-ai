@@ -33,7 +33,6 @@ export const PROMPT_CATEGORIES: { id: PromptCategory; name: string; hint: string
 ];
 
 export const promptTemplates: PromptTemplate[] = [
-  // ---------- 日常生活 ----------
   {
     id: 'life-1',
     category: 'life',
@@ -86,7 +85,6 @@ export const promptTemplates: PromptTemplate[] = [
     tip: '回一句「她腰不好」，它会跳过不合适的，再补两个新方向。',
   },
 
-  // ---------- 办公事务 ----------
   {
     id: 'work-1',
     category: 'work',
@@ -139,7 +137,6 @@ export const promptTemplates: PromptTemplate[] = [
     tip: '挑一个追问，回「这个问题我按这段经历答」，它会帮你把答案补完整。',
   },
 
-  // ---------- 写作表达 ----------
   {
     id: 'writing-1',
     category: 'writing',
@@ -191,7 +188,6 @@ export const promptTemplates: PromptTemplate[] = [
     tip: '让它「再写一版更正式、准备抄送给消费者的语气」，作为下一步备用。',
   },
 
-  // ---------- 表格数据 ----------
   {
     id: 'table-1',
     category: 'table',
@@ -248,7 +244,6 @@ export const promptTemplates: PromptTemplate[] = [
     tip: '回「把第三段拆成三条具体动作，每条写负责人」，就能直接安排下去。',
   },
 
-  // ---------- 翻译外文 ----------
   {
     id: 'translate-1',
     category: 'translate',
@@ -304,7 +299,6 @@ export const promptTemplates: PromptTemplate[] = [
     tip: '挑一条说「再帮我想一句能接着聊下去的话」，对话就能继续。',
   },
 
-  // ---------- 图片设计 ----------
   {
     id: 'image-1',
     category: 'image',
@@ -357,7 +351,6 @@ export const promptTemplates: PromptTemplate[] = [
     tip: '说「换成更适合发给长辈看的风格」，关键词会整体换一批。',
   },
 
-  // ---------- 音视频 ----------
   {
     id: 'video-1',
     category: 'video',
@@ -412,7 +405,6 @@ export const promptTemplates: PromptTemplate[] = [
     tip: '说「把中间那段再拆成两个小问题」，讲的时候更容易接得住提问。',
   },
 
-  // ---------- 学习辅导 ----------
   {
     id: 'study-1',
     category: 'study',
@@ -468,7 +460,6 @@ export const promptTemplates: PromptTemplate[] = [
 末尾给我 2 个可以自己去核实的办法。`,
     tip: '说「帮我把要核实的问题写成一句话」，可以直接拿去问懂行的人。',
   },
-  // ---------- 智能体 ----------
   {
     id: 'agent-1',
     category: 'agent',
