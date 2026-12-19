@@ -5,7 +5,7 @@
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Next.js](https://img.shields.io/badge/Next.js-16-black)](https://nextjs.org/)
 [![CI](https://github.com/dreamnight16/see-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/dreamnight16/see-ai/actions/workflows/ci.yml)
-[![Try Online](https://socialistic.ai/api/embed/dreamcode-vibe-curriculum-6a796a?lang=en)](https://socialistic.ai/en/skill/dreamcode-vibe-curriculum-6a796a)
+[![Online](https://img.shields.io/badge/online-learn.dreamnight.net.cn-59AAA5)](https://learn.dreamnight.net.cn)
 
 An introductory AI course for university students outside computer science. The intended reader is not a programmer; it is someone who has a chat app on their phone and has mostly used it for casual conversation.
 
@@ -63,13 +63,13 @@ The lesson table lives in `lib/lessons.ts`, tracks in `lib/tracks.ts`, and lesso
 
 ## Three features that do not need an AI provider
 
-This is the main constraint of the current version: **the course, the prompt practice, and the glossary work without an API key or a network call.**
+This is the main constraint of the current version: **the course, the prompt practice, and the glossary work without an API key or a call to an external AI service.** Learning progress, quiz results, XP, and badges are stored only in this browser’s `localStorage`; there is no account, no login, and no cloud sync.
 
 ### Prompt practice `/practice`
 
 Twelve real scenarios (a water outage notice, leave request, travel plan, homework help, Excel summary, weekly report, poster, claim verification, customer information, and three agent scenarios: research, automation, and rules for an agent that acts externally). You write your own prompt, a local rule engine scores it immediately, and it names the parts you left out.
 
-The scoring logic is in `lib/prompt-coach.ts`. It has twenty detectors: audience, length, tone, format, context, examples, variants, asking the model to ask first, asking it not to invent, private information, vague wording, and so on. It is rule-based, deterministic, and covered by tests.
+The scoring logic is in `lib/prompt-coach.ts`. It has twenty-two detectors: audience, length, tone, format, context, examples, variants, asking the model to ask first, asking it not to invent, private information, vague wording, and so on. It is rule-based, deterministic, and covered by tests.
 
 ### Prompt library `/prompts`
 
@@ -98,7 +98,7 @@ There are five sources: Hugging Face daily papers, arXiv cs.AI, Hacker News, Wei
 
 ```bash
 pip install -r scripts/trends/requirements.txt
-python -m pytest scripts/trends -q   # 20 pure-function tests, no network
+python -m pytest scripts/trends -q   # 24 pure-function tests, no network
 python scripts/trends/crawl.py       # same as npm run trends
 ```
 
@@ -112,7 +112,7 @@ It writes three files:
 
 ## What is included
 
-- **76 structured lessons** across 10 tracks; follow the order or jump around
+- **76 structured lessons** across 10 tracks (about 14 hours; estimated lesson time totals 812 minutes); follow the order or jump around
 - **22 chapter quizzes** that ask how to use a tool, not how to recite terminology
 - **Offline prompt practice** with rule-based feedback and no configuration
 - **Prompt library and glossary**, both searchable and copyable
@@ -120,8 +120,8 @@ It writes three files:
 - **Learning guide** with four questions
 - **Gamification**: XP, levels, streaks, and 14 badges
 - **Learning dashboard**: progress, activity heatmap, skill radar
-- **Optional learning assistant**: OpenAI-compatible providers such as Claude, OpenAI, and DeepSeek, with a fallback model
-- **PWA**: installable; course and exercise pages can be cached for offline use
+- **Optional learning assistant**: OpenAI-compatible or Anthropic endpoints (DeepSeek, OpenAI, Claude) with an optional fallback model
+- **PWA**: installable; visited pages and static assets are cached for offline use
 
 ### Code exercises with behaviour checks
 

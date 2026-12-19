@@ -5,7 +5,7 @@
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Next.js](https://img.shields.io/badge/Next.js-16-black)](https://nextjs.org/)
 [![CI](https://github.com/dreamnight16/see-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/dreamnight16/see-ai/actions/workflows/ci.yml)
-[![オンラインで試す](https://socialistic.ai/api/embed/dreamcode-vibe-curriculum-6a796a?lang=en)](https://socialistic.ai/en/skill/dreamcode-vibe-curriculum-6a796a)
+[![オンライン版](https://img.shields.io/badge/online-learn.dreamnight.net.cn-59AAA5)](https://learn.dreamnight.net.cn)
 
 プログラマーではない大学生向けの AI 入門コースです。対象読者はエンジニアではなく、**スマホに豆包（Doubao）を入れていて、普段はそれで雑談しかしない**ような人たちです。
 
@@ -63,13 +63,13 @@
 
 ## AI に依存しない 3 つの機能
 
-ここがこのバージョンの要点です。**API Key もインターネット接続もなしで、コースを最後まで学べて、プロンプトの練習もできます。**
+ここがこのバージョンの要点です。**API Key も外部 AI サービスへの通信もなしで、コースを最後まで学べて、プロンプトの練習もできます。** 学習の進捗、クイズの結果、XP、バッジはこのブラウザの `localStorage` にのみ保存されます。アカウントもログインもクラウド同期もありません。
 
 ### プロンプト練習場 `/practice`
 
 12 の実場面（断水のお知らせ、休暇申請、外出の段取り、宿題の手伝い、Excel 集計、週報、ポスター、情報の確認、顧客情報、さらにエージェント向けの 3 つ：調査をさせる、自動化する、外に手を出すタスクのルールを決める）。自分で書いた質問を一度入力すると、ローカルのルールエンジンがすぐに採点し、足りない要素を指摘します。
 
-採点ロジックは `lib/prompt-coach.ts` にあり、全部で 20 個の検出項目があります。読み手、長さ、トーン、形式、背景、例、複数案、先に質問させる、勝手に作らせない、プライバシー情報、あいまいな表現……。純粋なルールなので結果は安定し、テストも付いています。
+採点ロジックは `lib/prompt-coach.ts` にあり、全部で 22 個の検出項目があります。読み手、長さ、トーン、形式、背景、例、複数案、先に質問させる、勝手に作らせない、プライバシー情報、あいまいな表現……。純粋なルールなので結果は安定し、テストも付いています。
 
 ### プロンプト集 `/prompts`
 
@@ -98,7 +98,7 @@
 
 ```bash
 pip install -r scripts/trends/requirements.txt
-python -m pytest scripts/trends -q   # 純粋関数のテスト 20 件、ネットワーク不要
+python -m pytest scripts/trends -q   # 純粋関数のテスト 24 件、ネットワーク不要
 python scripts/trends/crawl.py       # npm run trends でも可
 ```
 
@@ -112,7 +112,7 @@ python scripts/trends/crawl.py       # npm run trends でも可
 
 ## 機能一覧
 
-- **76 レッスンの構造化コース**、10 つのトラック。飛ばして学んでも、順番に進んでもかまいません
+- **76 レッスンの構造化コース**、10 つのトラック（レッスン見積もり時間の合計は 812 分、約 14 時間）。飛ばして学んでも、順番に進んでもかまいません
 - **22 個の章末クイズ**。「使いこなせるか」を問い、用語の暗記は問いません
 - **オフライン練習場**。純粋なルールベースのフィードバックで、設定は不要です
 - **プロンプト集 + 用語集**。検索もコピーもできます
@@ -122,8 +122,8 @@ python scripts/trends/crawl.py       # npm run trends でも可
 - **数学の可視化**（`/visualizations`）：アテンションの重み、softmax、重み付き和を、実際の行列を使ってローカルで計算します
 - **ゲーミフィケーション**：XP、レベル、連続日数、14 個のバッジ（今は本当に解除されます）
 - **学習ダッシュボード**：進捗、ヒートマップ、能力レーダー
-- **任意の学習アシスタント**：Claude、OpenAI、DeepSeek など OpenAI 互換 API に対応し、バックアップモデルも使えます
-- **PWA**：インストールでき、コースと練習はオフラインでも使えます
+- **任意の学習アシスタント**：OpenAI 互換 API と Anthropic API（DeepSeek、OpenAI、Claude）に対応し、バックアップモデルも設定できます
+- **PWA**：インストール可能。訪問済みのページと静的アセットはキャッシュされ、オフラインで開けます
 
 ### コード演習の判定方法
 

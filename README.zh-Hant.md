@@ -5,7 +5,7 @@
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Next.js](https://img.shields.io/badge/Next.js-16-black)](https://nextjs.org/)
 [![CI](https://github.com/dreamnight16/see-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/dreamnight16/see-ai/actions/workflows/ci.yml)
-[![線上體驗](https://socialistic.ai/api/embed/dreamcode-vibe-curriculum-6a796a?lang=en)](https://socialistic.ai/en/skill/dreamcode-vibe-curriculum-6a796a)
+[![線上版](https://img.shields.io/badge/online-learn.dreamnight.net.cn-59AAA5)](https://learn.dreamnight.net.cn)
 
 一套面向非專業大學生的 AI 入門課。目標讀者是**手機裡裝著豆包、平常只會拿它閒聊**的人。
 
@@ -63,13 +63,13 @@
 
 ## 三個不依賴 AI 的功能
 
-這是這一版的重點：**沒有 API Key、不連網，也能把課學完、把提示詞練會。**
+這是這一版的重點：**沒有 API Key、也不呼叫外部 AI 服務，也能把課學完、把提示詞練會。** 學習進度、測驗結果、XP 與徽章只存在本機瀏覽器的 `localStorage`；沒有帳號、沒有登入，也沒有雲端同步。
 
 ### 提示詞練習場 `/practice`
 
 十二個真實場景（停水通知、請假、行程安排、輔導作業、Excel 彙總、週報、海報、查核說法、客戶資料，以及三個代理場景：做調研、做自動化、替會對外動手的任務訂規矩）。你寫一遍自己的提問，本地規則引擎立刻評分，並指出漏了哪幾樣。
 
-打分邏輯在 `lib/prompt-coach.ts`，一共二十條探測器：受眾、長度、語氣、格式、背景、例子、多版本、讓它先問你、要求它別亂編、隱私資料、含糊用詞……純規則，結果穩定，有測試盯著。
+打分邏輯在 `lib/prompt-coach.ts`，一共二十二條探測器：受眾、長度、語氣、格式、背景、例子、多版本、讓它先問你、要求它別亂編、隱私資料、含糊用詞……純規則，結果穩定，有測試盯著。
 
 ### 提示詞庫 `/prompts`
 
@@ -98,7 +98,7 @@
 
 ```bash
 pip install -r scripts/trends/requirements.txt
-python -m pytest scripts/trends -q   # 20 個純函式測試，不連網
+python -m pytest scripts/trends -q   # 24 個純函式測試，不連網
 python scripts/trends/crawl.py       # 也可以 npm run trends
 ```
 
@@ -112,7 +112,7 @@ python scripts/trends/crawl.py       # 也可以 npm run trends
 
 ## 功能一覽
 
-- **76 節結構化課程**，10 條軌道，可跳著學，也可以按順序走
+- **76 節結構化課程**，10 條軌道（各課預估時長合計 812 分鐘，約 14 小時），可跳著學，也可以按順序走
 - **22 個章節測驗**，考「會不會用」，不考名詞背誦
 - **離線練習場**，純規則回饋，不需要任何設定
 - **提示詞庫 + 名詞表**，可搜尋、可複製
@@ -122,8 +122,8 @@ python scripts/trends/crawl.py       # 也可以 npm run trends
 - **數學視覺化**（`/visualizations`）：注意力權重、softmax 與加權求和都在本機用真實矩陣計算
 - **遊戲化**：XP、等級、連續天數、14 個徽章（現在真的會解鎖了）
 - **學習儀表板**：進度、熱力圖、能力雷達
-- **選用學習助手**：Claude、OpenAI、DeepSeek 等 OpenAI 相容介面，支援備用模型
-- **PWA**：可安裝，課程與練習離線可用
+- **選用學習助手**：支援 OpenAI 相容介面與 Anthropic 介面（DeepSeek、OpenAI、Claude），可設定備用模型
+- **PWA**：可安裝；造訪過的頁面與靜態資源會快取，可離線開啟
 
 ### 程式練習怎樣判定通過
 

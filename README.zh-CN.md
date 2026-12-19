@@ -5,7 +5,7 @@
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Next.js](https://img.shields.io/badge/Next.js-16-black)](https://nextjs.org/)
 [![CI](https://github.com/dreamnight16/see-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/dreamnight16/see-ai/actions/workflows/ci.yml)
-[![Try Online](https://socialistic.ai/api/embed/dreamcode-vibe-curriculum-6a796a?lang=en)](https://socialistic.ai/en/skill/dreamcode-vibe-curriculum-6a796a)
+[![在线版](https://img.shields.io/badge/online-learn.dreamnight.net.cn-59AAA5)](https://learn.dreamnight.net.cn)
 
 一套面向非专业大学生的 AI 入门课。目标读者是**手机里装着豆包、平时只会拿它闲聊**的人。
 
@@ -63,13 +63,13 @@
 
 ## 三个不依赖 AI 的功能
 
-这是这一版的重点：**没有 API Key、不联网，也能把课学完、把提示词练会。**
+这是这一版的重点：**没有 API Key、也不调用外部 AI 服务，也能把课学完、把提示词练会。** 学习进度、测验结果、XP 和徽章只保存在本机浏览器的 `localStorage` 里；没有账号、没有登录，也没有云端同步。
 
 ### 提示词练习场 `/practice`
 
 十二个真实场景（停水通知、请假、出行安排、辅导作业、Excel 汇总、周报、海报、核实说法、客户信息，以及三个智能体场景：跑调研、做自动化、给会对外动手的任务立规矩）。你写一遍自己的提问，本地规则引擎立刻打分，并指出漏了哪几样。
 
-打分逻辑在 `lib/prompt-coach.ts`，一共二十条探测器：受众、长度、语气、格式、背景、例子、多版本、让它先问你、要求它别乱编、隐私信息、含糊用词……纯规则，结果稳定，有测试盯着。
+打分逻辑在 `lib/prompt-coach.ts`，一共二十二条探测器：受众、长度、语气、格式、背景、例子、多版本、让它先问你、要求它别乱编、隐私信息、含糊用词……纯规则，结果稳定，有测试盯着。
 
 ### 提示词库 `/prompts`
 
@@ -98,7 +98,7 @@
 
 ```bash
 pip install -r scripts/trends/requirements.txt
-python -m pytest scripts/trends -q   # 20 个纯函数测试，不联网
+python -m pytest scripts/trends -q   # 24 个纯函数测试，不联网
 python scripts/trends/crawl.py       # 也可以 npm run trends
 ```
 
@@ -112,7 +112,7 @@ python scripts/trends/crawl.py       # 也可以 npm run trends
 
 ## 功能一览
 
-- **76 节结构化课程**，10 条轨道，可跳着学，也可以按顺序走
+- **76 节结构化课程**，10 条轨道（各课预估时长合计 812 分钟，约 14 小时），可跳着学，也可以按顺序走
 - **22 个章节测验**，考「会不会用」，不考名词背诵
 - **离线练习场**，纯规则反馈，不需要任何配置
 - **提示词库 + 名词表**，可搜索、可复制
@@ -122,8 +122,8 @@ python scripts/trends/crawl.py       # 也可以 npm run trends
 - **数学可视化**（`/visualizations`）：注意力权重、softmax 和加权求和在本地用真实矩阵计算
 - **游戏化**：XP、等级、连续天数、14 个徽章（现在真的会解锁了）
 - **学习仪表盘**：进度、热力图、能力雷达
-- **可选学习助手**：Claude、OpenAI、DeepSeek 等 OpenAI 兼容接口，支持备用模型
-- **PWA**：可安装，课程与练习离线可用
+- **可选学习助手**：支持 OpenAI 兼容接口与 Anthropic 接口（DeepSeek、OpenAI、Claude），可配置备用模型
+- **PWA**：可安装；访问过的页面与静态资源会缓存，可离线打开
 
 ### 代码练习怎样判通过
 
