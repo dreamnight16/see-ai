@@ -1,3 +1,4 @@
+import Glyph from '../../../components/ui/Glyph';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import {
@@ -19,15 +20,6 @@ import { getQuizByLessonId, getQuizById } from '@/lib/quiz-data';
 import { trackVisual } from '@/components/track-visuals';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import {
-  ChevronLeft,
-  ChevronRight,
-  MessageCircle,
-  Wand2,
-  Sparkles,
-  Flame,
-  Eye,
-} from 'lucide-react';
 import LessonExercises from './LessonExercises';
 import LessonVisualizations from './LessonVisualizations';
 
@@ -81,11 +73,11 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
   const index = lessons.findIndex((l) => l.id === id) + 1;
 
   return (
-    <div className="flex min-h-[calc(100vh_-_var(--see-header-h))]">
+    <div className="flex min-h-[calc(100vh_-_var(--dndl-topbar))]">
       <LessonNavigator />
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <div className="mx-auto w-full max-w-[900px] flex-1 px-[var(--see-gutter)] py-8 sm:py-12">
+        <div className="mx-auto w-full max-w-[900px] flex-1 px-[var(--dndl-gutter)] py-8 sm:py-12">
           {/* 面包屑：当前位置与返回路径 */}
           <nav aria-label="面包屑" className="text-xs text-text-secondary">
             <ol className="flex flex-wrap items-center gap-1.5">
@@ -110,16 +102,13 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
           </nav>
 
           {/* 标题区：轨道色只做一条书脊，标题保持墨色可读 */}
-          <header className="see-panel relative mt-5 overflow-hidden p-6 pl-8 sm:p-8 sm:pl-10">
+          <header className="see-card relative mt-5 overflow-hidden p-6 pl-8 sm:p-8 sm:pl-10">
             <span aria-hidden="true" className={'absolute inset-y-0 left-0 w-2 ' + visual.bar} />
             <div className="flex flex-wrap items-center gap-3">
               <p className="see-kicker">
                 {track ? track.name + ' · ' : ''}
                 {lesson.module}
               </p>
-              <span className="see-chip tabular-nums">
-                第 {index} / {lessons.length} 课
-              </span>
             </div>
             <h1 className="mt-4 max-w-[24ch] font-display text-[clamp(2rem,4.4vw,3.2rem)] font-black leading-[1.1] text-ink">
               {lesson.title}
@@ -147,10 +136,10 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
           {exercises.length > 0 && (
             <section className="mt-14" aria-label="动手练习">
               <SectionLabel
-                icon={<Flame className="h-4 w-4" aria-hidden="true" />}
+                icon={<Glyph name="activity" className="h-4 w-4"  />}
                 title="动手练习"
                 note="改代码，完成练习目标。检查会在本机沙箱 iframe 里真实运行你的页面，不联网。"
-                field="bg-orange text-on-color"
+                field="bg-ink text-on-ink"
               />
               <div className="mt-5">
                 <LessonExercises exercises={exercises} />
@@ -162,10 +151,10 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
           {quiz && (
             <section className="mt-14" aria-label="课后测验">
               <SectionLabel
-                icon={<Sparkles className="h-4 w-4" aria-hidden="true" />}
+                icon={<Glyph name="activity" className="h-4 w-4"  />}
                 title="课后测验"
                 note={`${quiz.questions.length} 道题，通过线 ${quiz.passingScore} 分。`}
-                field="bg-violet text-on-color"
+                field="bg-ink text-on-ink"
               />
               <div className="mt-5">
                 <Quiz quizId={quiz.id} />
@@ -177,10 +166,10 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
           {lesson.hasChat && (
             <section className="mt-14" aria-label="学习助手">
               <SectionLabel
-                icon={<MessageCircle className="h-4 w-4" aria-hidden="true" />}
+                icon={<Glyph name="file" className="h-4 w-4"  />}
                 title="学习助手（可选）"
                 note="需要时可以提问；没配 AI 也不影响课程、练习和测验。"
-                field="bg-cyan text-on-color"
+                field="bg-ink text-on-ink"
               />
               <div className="mt-5 h-[min(520px,70vh)] min-h-[360px]">
                 <ChatInterface />
@@ -192,10 +181,10 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
           {lesson.hasPlayground && (
             <section className="mt-14" aria-label="网页小工坊">
               <SectionLabel
-                icon={<Wand2 className="h-4 w-4" aria-hidden="true" />}
+                icon={<Glyph name="edit" className="h-4 w-4"  />}
                 title="网页小工坊"
                 note="描述想法后可以选用模型生成代码；也可以直接编辑和预览。"
-                field="bg-teal text-on-color"
+                field="bg-ink text-on-ink"
               />
               <div className="mt-5 h-[min(640px,75vh)] min-h-[420px]">
                 <PromptPlayground />
@@ -208,8 +197,8 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
  课程内容没变，只是把入口说明白
  */}
           {!lesson.hasPlayground && !quiz && exercises.length === 0 && (
-            <p className="mt-14 border-l-4 border-steel bg-surface-alt p-4 text-sm leading-relaxed text-text-secondary">
-              <Eye className="mr-1.5 inline h-4 w-4 align-[-3px]" aria-hidden="true" />
+            <p className="mt-14 border-l-4 border-steel bg-surface p-4 text-sm leading-relaxed text-text-secondary">
+              <Glyph name="eye" className="mr-1.5 inline h-4 w-4 align-[-3px]"  />
               这一课以阅读为主。想看概念演示可以去{' '}
               <Link href="/visualizations" className="see-link">
                 可视化演示
@@ -227,7 +216,7 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
               <span
                 className={'flex h-10 w-10 shrink-0 items-center justify-center ' + visual.field}
               >
-                <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                <Glyph name="chevron-right" className="h-4 w-4"  />
               </span>
               <span className="min-w-0">
                 <span className="see-kicker block text-text-secondary">
@@ -250,7 +239,7 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
                 href={'/lesson/' + prevId}
                 className="flex min-w-0 items-center gap-3 border-[1.5px] border-edge-strong px-4 hover:bg-surface sm:max-w-[48%]"
               >
-                <ChevronLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <Glyph name="chevron-left" className="h-4 w-4 shrink-0"  />
                 <span className="min-w-0">
                   <span className="see-kicker block text-text-secondary">上一课</span>
                   <span className="mt-1 block truncate text-sm font-medium">
@@ -273,7 +262,7 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
                     {getLesson(nextId)?.title}
                   </span>
                 </span>
-                <ChevronRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <Glyph name="chevron-right" className="h-4 w-4 shrink-0"  />
               </Link>
             ) : (
               <Link
@@ -281,7 +270,7 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
                 className="flex min-h-[64px] items-center gap-2 border-[1.5px] border-edge-strong px-4 text-sm font-semibold hover:bg-surface"
               >
                 回到课程表
-                <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                <Glyph name="chevron-right" className="h-4 w-4"  />
               </Link>
             )}
           </nav>

@@ -1,7 +1,8 @@
 'use client';
+import Glyph from '../../components/ui/Glyph';
+
 
 import { useState, useEffect, useRef } from 'react';
-import { Play, Pause, RotateCcw } from 'lucide-react';
 import type { CSSProperties } from 'react';
 
 const HTML_CODE = `<!DOCTYPE html>
@@ -10,7 +11,7 @@ const HTML_CODE = `<!DOCTYPE html>
  <title>我的主页</title>
  <style>
  body { font-family: sans-serif; }
- h1 { color: #59AAA5; }
+ h1 { color: var(--dndl-accent); }
  </style>
 </head>
 <body>
@@ -19,15 +20,15 @@ const HTML_CODE = `<!DOCTYPE html>
 </body>
 </html>`;
 
-/* 三类节点各用一个品牌实色，色块上的文字统一用 --d3-on-signal */
-const ROOT_COLOR = 'var(--d3-signal)';
-const ELEMENT_COLOR = 'var(--d3-ink)';
-const TEXT_COLOR = 'var(--d3-ink-2)';
+/* 节点统一使用墨色实底与反白文字，靠标签和层级区分 */
+const ROOT_COLOR = 'var(--dndl-ink)';
+const ELEMENT_COLOR = 'var(--dndl-ink)';
+const TEXT_COLOR = 'var(--dndl-ink-secondary)';
 
 /* 还没解析到的层留虚线占位框，而不是把节点淡成看不清 */
-const PENDING_FILL = 'var(--d3-surface)';
-const LINE = 'var(--d3-line)';
-const ON_COLOR = 'var(--d3-on-signal)';
+const PENDING_FILL = 'var(--dndl-surface-sunken)';
+const LINE = 'var(--dndl-line)';
+const ON_COLOR = 'var(--dndl-ink-inverse)';
 
 export default function DomTree() {
   const [activeLevel, setActiveLevel] = useState(-1);
@@ -115,7 +116,7 @@ export default function DomTree() {
       <div className="mb-4 flex items-center justify-between gap-3">
         <div>
           <h3 className="font-display text-base">HTML → DOM 树</h3>
-          <p className="text-[11px] text-text-secondary">浏览器如何把代码变成树状结构</p>
+          <p className="text-xs text-text-secondary">浏览器如何把代码变成树状结构</p>
         </div>
         <div className="flex items-center gap-1.5">
           <button
@@ -124,9 +125,9 @@ export default function DomTree() {
             className=" flex min-h-[48px] items-center gap-1.5 bg-teal px-4 text-xs font-semibold text-on-color"
           >
             {running ? (
-              <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+              <Glyph name="pause" className="h-3.5 w-3.5"  />
             ) : (
-              <Play className="h-3.5 w-3.5" aria-hidden="true" />
+              <Glyph name="play" className="h-3.5 w-3.5"  />
             )}
             {running ? '暂停' : activeLevel < 0 ? '播放' : '继续'}
           </button>
@@ -136,7 +137,7 @@ export default function DomTree() {
             aria-label="重置解析过程"
             className=" flex h-12 w-11 items-center justify-center border border-edge-strong text-text-primary hover:bg-surface-alt"
           >
-            <RotateCcw className="h-4 w-4" aria-hidden="true" />
+            <Glyph name="refresh" className="h-4 w-4"  />
           </button>
         </div>
       </div>
@@ -149,7 +150,7 @@ export default function DomTree() {
             <div className="border-b border-edge bg-surface-alt px-3 py-2">
               <span className="see-kicker text-text-secondary">HTML 代码</span>
             </div>
-            <pre className="see-code max-h-[300px] overflow-auto p-3 font-mono text-[11px] leading-relaxed">
+            <pre className="see-code max-h-[300px] overflow-auto p-3 font-mono text-xs leading-relaxed">
               <code>{HTML_CODE}</code>
             </pre>
           </div>
@@ -199,8 +200,8 @@ export default function DomTree() {
                     x={node.x}
                     y={node.y + 6}
                     textAnchor="middle"
-                    fill={visible ? ON_COLOR : 'var(--d3-ink-3)'}
-                    className="text-[10px] font-mono font-semibold"
+                    fill={visible ? ON_COLOR : 'var(--dndl-ink-muted)'}
+                    className="text-xs font-mono font-semibold"
                   >
                     {node.label}
                   </text>
@@ -217,7 +218,7 @@ export default function DomTree() {
                       key={level}
                       x={10}
                       y={level === 1 ? 35 : level === 2 ? 85 : level === 3 ? 135 : 185}
-                      className="fill-text-secondary text-[9px]"
+                      className="fill-text-secondary text-xs"
                     >
                       L{level}
                     </text>

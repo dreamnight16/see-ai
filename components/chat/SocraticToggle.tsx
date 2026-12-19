@@ -1,6 +1,7 @@
 'use client';
+import Glyph from '../../components/ui/Glyph';
 
-import { MessageCircle, MessagesSquare } from 'lucide-react';
+
 
 interface SocraticToggleProps {
   value: boolean;
@@ -28,7 +29,7 @@ export default function SocraticToggle({ value, onChange }: SocraticToggleProps)
         aria-pressed={!value}
         className={`${base} ${!value ? selected : idle}`}
       >
-        <MessageCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+        <Glyph name="file" className="h-3.5 w-3.5 shrink-0"  />
         直接回答
         {!value && (
           <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[3px] bg-on-color" />
@@ -40,7 +41,7 @@ export default function SocraticToggle({ value, onChange }: SocraticToggleProps)
         aria-pressed={value}
         className={`${base} border-l border-edge-strong ${value ? selected : idle}`}
       >
-        <MessagesSquare className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+        <Glyph name="file" className="h-3.5 w-3.5 shrink-0"  />
         引导思考
         {value && (
           <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[3px] bg-on-color" />

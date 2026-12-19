@@ -1,7 +1,8 @@
 'use client';
+import Glyph from '../../components/ui/Glyph';
+
 
 import { useEffect, useRef, useState } from 'react';
-import { X, Download, Copy, Globe, Cloud, Check, ChevronDown, ChevronUp } from 'lucide-react';
 import { DEPLOY_GUIDES } from '@/lib/deploy';
 
 interface ExportDialogProps {
@@ -70,14 +71,14 @@ export default function ExportDialog({ code, title, onClose }: ExportDialogProps
         type="button"
         aria-label="关闭导出对话框"
         onClick={onClose}
-        className="absolute inset-0 h-full w-full cursor-default bg-[var(--d3-overlay)]"
+        className="absolute inset-0 h-full w-full cursor-default bg-[var(--dndl-overlay)]"
       />
       <div
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="export-dialog-title"
-        className="shadow-[var(--d3-shadow-2)] relative flex max-h-[86vh] w-full max-w-lg flex-col overflow-y-auto border border-edge bg-surface"
+        className="relative flex max-h-[86vh] w-full max-w-lg flex-col overflow-y-auto border border-ink bg-surface"
       >
         <div className="flex items-start justify-between gap-3 border-b border-edge px-5 py-4">
           <div className="min-w-0">
@@ -93,7 +94,7 @@ export default function ExportDialog({ code, title, onClose }: ExportDialogProps
             aria-label="关闭导出对话框"
             className=" flex h-12 w-11 shrink-0 items-center justify-center border border-edge-strong hover:bg-surface-alt"
           >
-            <X className="h-4 w-4" aria-hidden="true" />
+            <Glyph name="close" className="h-4 w-4"  />
           </button>
         </div>
 
@@ -104,7 +105,7 @@ export default function ExportDialog({ code, title, onClose }: ExportDialogProps
             aria-pressed={activeTab === 'download'}
             className={tabClass(activeTab === 'download')}
           >
-            <Download className="h-3.5 w-3.5" aria-hidden="true" />
+            <Glyph name="download" className="h-3.5 w-3.5"  />
             下载代码
           </button>
           <button
@@ -113,7 +114,7 @@ export default function ExportDialog({ code, title, onClose }: ExportDialogProps
             aria-pressed={activeTab === 'deploy'}
             className={tabClass(activeTab === 'deploy')}
           >
-            <Globe className="h-3.5 w-3.5" aria-hidden="true" />
+            <Glyph name="link" className="h-3.5 w-3.5"  />
             发布上网
           </button>
         </div>
@@ -126,7 +127,7 @@ export default function ExportDialog({ code, title, onClose }: ExportDialogProps
                 onClick={handleDownload}
                 className=" flex min-h-[48px] w-full items-center justify-center gap-2 bg-teal px-4 text-sm font-semibold text-on-color"
               >
-                <Download className="h-4 w-4" aria-hidden="true" />
+                <Glyph name="download" className="h-4 w-4"  />
                 下载 HTML 文件
               </button>
               <button
@@ -135,9 +136,9 @@ export default function ExportDialog({ code, title, onClose }: ExportDialogProps
                 className=" flex min-h-[48px] w-full items-center justify-center gap-2 border border-edge-strong px-4 text-sm font-semibold text-text-primary hover:bg-surface-alt"
               >
                 {copied ? (
-                  <Check className="h-4 w-4 text-emerald-ink" aria-hidden="true" />
+                  <Glyph name="check" className="h-4 w-4 text-emerald-ink"  />
                 ) : (
-                  <Copy className="h-4 w-4" aria-hidden="true" />
+                  <Glyph name="copy" className="h-4 w-4"  />
                 )}
                 {copied ? '已复制到剪贴板' : '复制代码'}
               </button>
@@ -159,11 +160,11 @@ export default function ExportDialog({ code, title, onClose }: ExportDialogProps
                       <span className="flex items-center gap-3">
                         <span className="flex h-9 w-9 items-center justify-center bg-teal-tint text-teal-ink">
                           {guide.id === 'github-pages' ? (
-                            <Globe className="h-4 w-4" aria-hidden="true" />
+                            <Glyph name="link" className="h-4 w-4"  />
                           ) : guide.id === 'download' ? (
-                            <Download className="h-4 w-4" aria-hidden="true" />
+                            <Glyph name="download" className="h-4 w-4"  />
                           ) : (
-                            <Cloud className="h-4 w-4" aria-hidden="true" />
+                            <Glyph name="layers" className="h-4 w-4"  />
                           )}
                         </span>
                         <span>
@@ -174,15 +175,11 @@ export default function ExportDialog({ code, title, onClose }: ExportDialogProps
                         </span>
                       </span>
                       {expanded ? (
-                        <ChevronUp
-                          className="h-4 w-4 shrink-0 text-text-secondary"
-                          aria-hidden="true"
-                        />
+                        <Glyph name="chevron-down" className="h-4 w-4 shrink-0 rotate-180 text-text-secondary" />
                       ) : (
-                        <ChevronDown
+                        <Glyph name="chevron-down"
                           className="h-4 w-4 shrink-0 text-text-secondary"
-                          aria-hidden="true"
-                        />
+                         />
                       )}
                     </button>
                     {expanded && (

@@ -26,10 +26,10 @@ export default function Page() {
         footnote={`分组：${groupNames.join(' / ')}。解释由人写完再上线，机器写的东西没人核对过，不放上来。`}
       />
 
-      <div className="mx-auto max-w-[var(--see-shell)] px-[var(--see-gutter)] py-10">
+      <div className="see-wrap see-page">
         <GlossaryBrowser />
 
-        <div className="mt-10 flex max-w-[68ch] items-start gap-3 border-l-4 border-cyan bg-cyan-tint p-5">
+        <div className="mt-10 flex max-w-[68ch] items-start gap-3 border border-edge border-l-4 border-l-[var(--dndl-accent)] bg-surface p-5">
           <p className="text-xs leading-relaxed text-text-primary">
             这里没收到的词，可以去{' '}
             <Link href="/trends" className="see-link">

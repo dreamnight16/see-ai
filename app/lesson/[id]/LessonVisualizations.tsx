@@ -1,10 +1,11 @@
 'use client';
+import Glyph from '../../../components/ui/Glyph';
+
 
 import VibeCodingFlow from '@/components/visualizations/VibeCodingFlow';
 import TokenStream from '@/components/visualizations/TokenStream';
 import DomTree from '@/components/visualizations/DomTree';
 import BoxModelVisualizer from '@/components/visualizations/BoxModelVisualizer';
-import { Eye } from 'lucide-react';
 
 // Map lesson IDs to their relevant visualizations
 const VIZ_MAP: Record<string, { title: string; description: string; component: React.ReactNode }> =
@@ -47,7 +48,7 @@ export default function LessonVisualizations({ lessonId }: LessonVisualizationsP
     <section className="mt-12" aria-label="概念演示">
       <div className="flex items-center gap-3">
         <span className="flex h-10 w-10 shrink-0 items-center justify-center bg-cyan text-on-color">
-          <Eye className="h-4 w-4" aria-hidden="true" />
+          <Glyph name="eye" className="h-4 w-4"  />
         </span>
         <div className="min-w-0">
           <h2 className="font-display text-xl leading-tight">{viz.title}</h2>

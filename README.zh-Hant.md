@@ -15,36 +15,31 @@
 
 > 原來的「夢夜的程式課」沒有消失，它變成了其中一條軌道（AI 程式設計，22 節課），和另外九條並列。
 
-以下截圖來自 `npm run build` 後的生產服務，1440×900 與 390×844 視口，資料為目前倉庫快照。介面依 DreamNight Design Language 3.0（Precision Paper）實作，paper 與 terminal 兩套主題共用同一套結構。
+以下截圖來自 `npm run build` 後的生產服務，1440×900 與 390×844 視口，資料為目前倉庫快照。介面依 DreamNight Design Language 4.0（明日方舟介面語言）實作：紙面淺色底、墨色頂欄與頁腳、預設直角，無投影與漸層。舊版（3.0）介面截圖保留在 `docs/archive/dndl-3-readme/`，作為遷移前基線。
 
-![見 AI 首頁：課程帳本與來自倉庫資料的課程數量](docs/readme/home.png)
+![見 AI 首頁：課程帳本與來自倉庫資料的課程數量](docs/screenshots/dndl4/home-1440.png)
 
 *首頁。課程帳本和每個數字都讀自倉庫資料，不是固定值。*
 
-![終端主題的首頁（1440 像素）](docs/readme/terminal.png)
-
-*終端主題。結構與資訊架構不變，只替換 Token 層。*
-
-![課程頁：章節目錄、課程標題與正文閱讀欄](docs/readme/lesson.png)
+![課程頁：章節目錄、課程標題與正文閱讀欄](docs/screenshots/dndl4/lesson-1440.png)
 
 *課程頁。章節目錄、課程中繼資料和正文閱讀欄；正文周圍沒有儀表板式元件。*
 
-![提示詞練習場：已選場景、寫好的提示詞與檢查按鈕](docs/readme/practice.png)
+![學習資料頁：本機等級憑證、學習統計與圖表](docs/screenshots/dndl4/dashboard-1440.png)
+
+*學習資料。等級、連續學習和徽章只存在本機 localStorage，沒有帳號，也沒有排行榜。*
+
+![提示詞練習場：場景選擇與提示詞編輯區](docs/screenshots/dndl4/practice-1440.png)
 
 *提示詞練習場。先選場景、寫下提示詞，再交給本地規則引擎檢查。*
 
-![練習結果：本地評分、必備要素清單與下一步建議](docs/readme/practice-result.png)
+![390 像素寬度的首頁版面](docs/screenshots/dndl4/home-390.png)
 
-*練習結果。規則引擎給出評分並指出還缺哪幾項；草稿只留在瀏覽器裡。*
+*390 像素版面。頂欄收進抽屜，控件都在視口內，沒有橫向捲動。*
 
-![注意力視覺化：Q/K/V 矩陣、softmax 權重與加權求和](docs/readme/attention.png)
+![390 像素寬度的課程頁版面](docs/screenshots/dndl4/lesson-390.png)
 
-*注意力視覺化。Q/K/V 點積、softmax 權重和加權求和都在瀏覽器裡計算；滑桿改變目前查詢。*
-
-![390 像素寬度的首頁版面](docs/readme/mobile.png)
-
-*390 像素版面。抽屜、閱讀欄和控件都在視口內，沒有橫向捲動。*
-
+*390 像素課程頁。章節目錄收進抽屜，正文與表格仍在視口內。*
 ---
 
 ## 十條軌道，76 節課

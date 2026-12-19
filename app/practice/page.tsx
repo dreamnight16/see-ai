@@ -26,7 +26,7 @@ export default function Page() {
         ]}
         footnote="评分完全在你的浏览器里算，输入的内容不会离开这台设备。"
       />
-      <div className="mx-auto max-w-[var(--see-shell)] px-[var(--see-gutter)] py-10">
+      <div className="see-wrap see-page">
         <PromptLab />
         <p className="mt-12 max-w-[68ch] text-sm leading-relaxed text-text-secondary">
           打分只看要素全不全，不管文笔好不好。目的就一个：让你伸手去写第二遍。

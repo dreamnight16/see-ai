@@ -1,8 +1,9 @@
 'use client';
+import Glyph from '../../components/ui/Glyph';
+
 
 import { useState, useEffect } from 'react';
 import type { CSSProperties } from 'react';
-import { Play, Pause, RotateCcw } from 'lucide-react';
 
 interface Step {
   label: string;
@@ -21,48 +22,48 @@ const STEPS: Step[] = [
     description: '用大白话说清楚你想做什么',
     x: 50,
     y: 60,
-    color: 'var(--d3-signal)',
-    ink: 'var(--see-teal-ink)',
+    color: 'var(--dndl-ink)',
+    ink: 'var(--dndl-link)',
   },
   {
     label: '拆成小步',
     description: '把页面和交互拆成能动手的任务',
     x: 220,
     y: 60,
-    color: 'var(--d3-ink-3)',
-    ink: 'var(--see-amber-ink)',
+    color: 'var(--dndl-ink)',
+    ink: 'var(--dndl-link)',
   },
   {
     label: '写出第一版',
     description: '先得到一份能打开、能修改的代码',
     x: 390,
     y: 60,
-    color: 'var(--d3-ink-2)',
-    ink: 'var(--see-emerald-ink)',
+    color: 'var(--dndl-ink)',
+    ink: 'var(--dndl-link)',
   },
   {
     label: '预览效果',
     description: '在浏览器中看到你的作品',
     x: 560,
     y: 60,
-    color: 'var(--d3-ink)',
-    ink: 'var(--see-cyan-ink)',
+    color: 'var(--dndl-ink)',
+    ink: 'var(--dndl-link)',
   },
   {
     label: '迭代修改',
     description: '哪里不对，就指出哪里再改一轮',
     x: 475,
     y: 160,
-    color: 'var(--d3-signal)',
-    ink: 'var(--see-teal-ink)',
+    color: 'var(--dndl-ink)',
+    ink: 'var(--dndl-link)',
   },
   {
     label: '完成作品',
     description: '留下一个你看得懂、改得动的版本',
     x: 305,
     y: 160,
-    color: 'var(--d3-ink-2)',
-    ink: 'var(--see-emerald-ink)',
+    color: 'var(--dndl-ink)',
+    ink: 'var(--dndl-link)',
   },
 ];
 
@@ -75,9 +76,9 @@ const ARROWS = [
 ];
 
 /* SVG 里写不了 Tailwind 类，颜色一律取 DNDL 变量，避免在这里复制十六进制 */
-const LINE = 'var(--d3-line)';
-const PENDING_FILL = 'var(--d3-line)';
-const ON_COLOR = 'var(--d3-on-signal)';
+const LINE = 'var(--dndl-line)';
+const PENDING_FILL = 'var(--dndl-surface-sunken)';
+const ON_COLOR = 'var(--dndl-ink-inverse)';
 
 /* 节点是直角方块：品牌几何语言里没有圆形节点，方块边长也只差一档用来表达「当前」 */
 const NODE_SIZE = 48;
@@ -125,9 +126,9 @@ export default function VibeCodingFlow() {
             className=" flex min-h-[48px] items-center gap-1.5 bg-teal px-4 text-xs font-semibold text-on-color"
           >
             {running ? (
-              <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+              <Glyph name="pause" className="h-3.5 w-3.5"  />
             ) : (
-              <Play className="h-3.5 w-3.5" aria-hidden="true" />
+              <Glyph name="play" className="h-3.5 w-3.5"  />
             )}
             {running ? '暂停' : '播放'}
           </button>
@@ -137,7 +138,7 @@ export default function VibeCodingFlow() {
             aria-label="重置流程"
             className=" flex h-12 w-11 items-center justify-center border border-edge-strong text-text-primary hover:bg-surface-alt"
           >
-            <RotateCcw className="h-4 w-4" aria-hidden="true" />
+            <Glyph name="refresh" className="h-4 w-4"  />
           </button>
         </div>
       </div>
@@ -168,7 +169,7 @@ export default function VibeCodingFlow() {
               refY="3"
               orient="auto"
             >
-              <polygon points="0 0, 8 3, 0 6" fill="var(--d3-signal)" />
+              <polygon points="0 0, 8 3, 0 6" fill="var(--dndl-accent)" />
             </marker>
           </defs>
 
@@ -186,7 +187,7 @@ export default function VibeCodingFlow() {
                 key={i}
                 d={d}
                 fill="none"
-                stroke={isActive ? 'var(--d3-signal)' : LINE}
+                stroke={isActive ? 'var(--dndl-accent)' : LINE}
                 strokeWidth={isActive ? 2.5 : 1.5}
                 strokeDasharray={isActive ? 'none' : '6,3'}
                 markerEnd={isActive ? 'url(#arrowhead-active-v2)' : 'url(#arrowhead-v2)'}
@@ -211,7 +212,7 @@ export default function VibeCodingFlow() {
                   width={box}
                   height={box}
                   fill={lit ? step.color : PENDING_FILL}
-                  stroke={isCurrent ? 'var(--d3-ink)' : lit ? step.color : LINE}
+                  stroke={isCurrent ? 'var(--dndl-accent)' : lit ? step.color : LINE}
                   strokeWidth={isCurrent ? 3 : 1}
                   className="transition-[fill,stroke] duration-[380ms] ease-[var(--motion-press)]"
                 />
@@ -220,7 +221,7 @@ export default function VibeCodingFlow() {
                   y={step.y + 1}
                   textAnchor="middle"
                   dominantBaseline="middle"
-                  fill={lit ? ON_COLOR : 'var(--d3-ink)'}
+                  fill={lit ? ON_COLOR : 'var(--dndl-ink)'}
                   className="text-xs font-semibold"
                 >
                   {isDone ? '✓' : i + 1}
@@ -229,8 +230,8 @@ export default function VibeCodingFlow() {
                   x={cx}
                   y={step.y + 42}
                   textAnchor="middle"
-                  fill={isCurrent ? step.ink : 'var(--d3-ink)'}
-                  className="text-[11px] font-semibold"
+                  fill={isCurrent ? step.ink : 'var(--dndl-ink)'}
+                  className="text-xs font-semibold"
                 >
                   {step.label}
                 </text>
@@ -245,14 +246,14 @@ export default function VibeCodingFlow() {
                 y={tip.y - 56}
                 width={TIP_WIDTH}
                 height={24}
-                fill="var(--d3-signal)"
+                fill="var(--dndl-ink)"
               />
               <text
                 x={tipX + TIP_WIDTH / 2}
                 y={tip.y - 41}
                 textAnchor="middle"
                 fill={ON_COLOR}
-                className="text-[10px]"
+                className="text-xs"
               >
                 {tip.description}
               </text>
@@ -263,16 +264,16 @@ export default function VibeCodingFlow() {
 
       {/* 容器窄于 500px 时图必须横滑，不给提示的话第 3 步会被从中间切断，
  看上去像渲染坏了。640px 以上容器装得下整张图，无需提示。 */}
-      <p className="mt-2 text-center text-[10px] text-text-secondary sm:hidden">
+      <p className="mt-2 text-center text-xs text-text-secondary sm:hidden">
         ← 左右滑动查看完整流程 →
       </p>
 
-      <div className="mt-3 flex items-center justify-center gap-4 text-[10px] text-text-secondary">
+      <div className="mt-3 flex items-center justify-center gap-4 text-xs text-text-secondary">
         <span className="flex items-center gap-1.5">
-          <span aria-hidden="true" className="h-2.5 w-2.5 bg-teal" /> 当前步骤
+          <span aria-hidden="true" className="h-2.5 w-2.5 bg-ink" /> 已执行步骤
         </span>
         <span className="flex items-center gap-1.5">
-          <span aria-hidden="true" className="h-2.5 w-2.5 bg-emerald" /> 已完成
+          <span aria-hidden="true" className="h-2.5 w-2.5 bg-[var(--dndl-accent)]" /> 当前步骤
         </span>
         <span className="flex items-center gap-1.5">
           <span aria-hidden="true" className="h-2.5 w-2.5 border border-edge-strong bg-surface" />{' '}

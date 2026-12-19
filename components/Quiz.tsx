@@ -1,9 +1,10 @@
 'use client';
+import Glyph from '../components/ui/Glyph';
+
 
 import { useState } from 'react';
 import { getQuizById } from '@/lib/quiz-data';
 import { saveQuizResult } from '@/lib/progress';
-import { CheckCircle2, XCircle, AlertCircle, RefreshCw, Trophy, BookOpen } from 'lucide-react';
 
 /**
  * 章节测验。
@@ -21,7 +22,7 @@ export default function Quiz({ quizId }: { quizId: string }) {
   if (!quiz) {
     return (
       <div className="flex items-center gap-2.5 border border-crimson bg-crimson-tint p-4 text-sm text-text-primary">
-        <AlertCircle className="h-4 w-4 shrink-0 text-crimson-ink" aria-hidden="true" />
+        <Glyph name="alert" className="h-4 w-4 shrink-0 text-crimson-ink"  />
         <span>测验数据未加载，请稍后重试。</span>
       </div>
     );
@@ -70,12 +71,12 @@ export default function Quiz({ quizId }: { quizId: string }) {
     const passed = score >= quiz.passingScore;
 
     return (
-      <div className={(passed ? 'bg-emerald' : 'bg-amber') + ' p-6 text-on-color sm:p-8'}>
+      <div className={(passed ? 'bg-emerald text-on-color' : 'bg-amber text-on-yellow') + ' p-6 sm:p-8'}>
         <div className="flex items-center gap-3">
           {passed ? (
-            <Trophy className="h-7 w-7" aria-hidden="true" />
+            <Glyph name="shield" className="h-7 w-7"  />
           ) : (
-            <BookOpen className="h-7 w-7" aria-hidden="true" />
+            <Glyph name="book" className="h-7 w-7"  />
           )}
           <h3 className="font-display text-2xl leading-none">
             {passed ? '通过了' : '还没到通过线'}
@@ -99,9 +100,9 @@ export default function Quiz({ quizId }: { quizId: string }) {
         <button
           type="button"
           onClick={handleRetry}
-          className=" mt-6 inline-flex min-h-[48px] items-center gap-2 bg-[var(--d3-ink)] px-5 text-sm font-semibold text-on-ink"
+          className=" mt-6 inline-flex min-h-[48px] items-center gap-2 bg-ink px-5 text-sm font-semibold text-on-ink"
         >
-          <RefreshCw className="h-4 w-4" aria-hidden="true" /> 重新测验
+          <Glyph name="refresh" className="h-4 w-4"  /> 重新测验
         </button>
       </div>
     );
@@ -178,10 +179,9 @@ export default function Quiz({ quizId }: { quizId: string }) {
                     <span className="shrink-0 text-xs font-semibold text-emerald-ink">
                       正确答案
                     </span>
-                    <CheckCircle2
+                    <Glyph name="check"
                       className="h-5 w-5 shrink-0 text-emerald-ink"
-                      aria-hidden="true"
-                    />
+                     />
                   </>
                 )}
                 {isRevealed && isPicked && !isAnswerKey && (
@@ -189,7 +189,7 @@ export default function Quiz({ quizId }: { quizId: string }) {
                     <span className="shrink-0 text-xs font-semibold text-crimson-ink">
                       你的选择
                     </span>
-                    <XCircle className="h-5 w-5 shrink-0 text-crimson-ink" aria-hidden="true" />
+                    <Glyph name="close" className="h-5 w-5 shrink-0 text-crimson-ink"  />
                   </>
                 )}
               </button>

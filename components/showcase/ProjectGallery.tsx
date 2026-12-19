@@ -1,9 +1,10 @@
 'use client';
+import Glyph from '../../components/ui/Glyph';
+
 
 import { useState } from 'react';
 import type { SavedProject } from '@/lib/projects';
 import { loadProjects, deleteProject } from '@/lib/projects';
-import { Trash2, Eye, Code2, Calendar, Download, Sparkles } from 'lucide-react';
 import ExportDialog from './ExportDialog';
 import Link from 'next/link';
 
@@ -39,16 +40,16 @@ export default function ProjectGallery() {
   if (projects.length === 0) {
     return (
       <div className="border border-edge bg-surface px-6 py-14 text-center">
-        <Code2 className="mx-auto h-12 w-11 text-text-secondary" aria-hidden="true" />
+        <Glyph name="terminal" className="mx-auto h-12 w-11 text-text-secondary"  />
         <h2 className="font-display mt-5 text-2xl">还没有作品</h2>
         <p className="mx-auto mt-3 max-w-[46ch] text-sm leading-relaxed text-text-secondary">
           去课程里打开「网页小工坊」，先做出你的第一个网页作品。卡住时，再叫助手帮一把。
         </p>
         <Link
           href="/lesson/3-1"
-          className=" mt-6 inline-flex min-h-[48px] items-center gap-2 bg-teal px-6 text-sm font-semibold text-on-color"
+          className="see-action mt-6 min-h-[48px] gap-2"
         >
-          <Sparkles className="h-4 w-4" aria-hidden="true" />
+          <Glyph name="activity" className="h-4 w-4"  />
           开始创作
         </Link>
       </div>
@@ -73,7 +74,7 @@ export default function ProjectGallery() {
                     {project.title || '未命名作品'}
                   </h3>
                   <p className="mt-1 flex items-center gap-1.5 text-xs text-text-secondary">
-                    <Calendar className="h-3 w-3" aria-hidden="true" />
+                    <Glyph name="clock" className="h-3 w-3"  />
                     <span className="tabular-nums">
                       {new Date(project.createdAt).toLocaleDateString('zh-CN')}
                     </span>
@@ -82,7 +83,7 @@ export default function ProjectGallery() {
                 {project.lessonId && (
                   <Link
                     href={`/lesson/${project.lessonId}`}
-                    className=" inline-flex min-h-[36px] shrink-0 items-center bg-violet px-2.5 text-[11px] font-semibold text-on-color"
+                    className=" inline-flex min-h-[36px] shrink-0 items-center bg-violet px-2.5 text-xs font-semibold text-on-color"
                   >
                     来自这一课
                   </Link>
@@ -95,16 +96,16 @@ export default function ProjectGallery() {
                 aria-expanded={isSelected}
                 className=" block flex-1 bg-canvas p-4 text-left hover:bg-surface-alt"
               >
-                <code className="line-clamp-3 block font-mono text-[11px] leading-relaxed text-text-primary">
+                <code className="line-clamp-3 block font-mono text-xs leading-relaxed text-text-primary">
                   {getCodePreview(project.code)}
                 </code>
-                <span className="mt-3 inline-block text-[11px] font-semibold text-teal-ink">
+                <span className="mt-3 inline-block text-xs font-semibold text-teal-ink">
                   {isSelected ? '收起代码摘要' : '展开完整代码摘要'}
                 </span>
               </button>
 
               {isSelected && (
-                <pre className="max-h-48 overflow-auto border-t border-edge bg-canvas p-4 font-mono text-[11px] leading-relaxed text-text-primary">
+                <pre className="max-h-48 overflow-auto border-t border-edge bg-canvas p-4 font-mono text-xs leading-relaxed text-text-primary">
                   <code>{project.code.slice(0, 600)}</code>
                 </pre>
               )}
@@ -115,7 +116,7 @@ export default function ProjectGallery() {
                   onClick={() => handlePreview(project)}
                   className=" inline-flex min-h-[48px] items-center gap-1.5 px-2.5 text-xs font-semibold text-text-primary hover:bg-surface-alt"
                 >
-                  <Eye className="h-3.5 w-3.5" aria-hidden="true" /> 预览
+                  <Glyph name="eye" className="h-3.5 w-3.5"  /> 预览
                 </button>
                 <button
                   type="button"
@@ -125,7 +126,7 @@ export default function ProjectGallery() {
                   }}
                   className=" inline-flex min-h-[48px] items-center gap-1.5 px-2.5 text-xs font-semibold text-text-primary hover:bg-surface-alt"
                 >
-                  <Download className="h-3.5 w-3.5" aria-hidden="true" /> 导出
+                  <Glyph name="download" className="h-3.5 w-3.5"  /> 导出
                 </button>
                 <button
                   type="button"
@@ -133,7 +134,7 @@ export default function ProjectGallery() {
                   aria-label={`删除作品 ${project.title || '未命名作品'}`}
                   className=" ml-auto inline-flex min-h-[48px] min-w-[44px] items-center justify-center gap-1.5 px-2.5 text-xs font-semibold text-crimson-ink hover:bg-crimson-tint"
                 >
-                  <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  <Glyph name="trash" className="h-3.5 w-3.5"  />
                   删除
                 </button>
               </div>

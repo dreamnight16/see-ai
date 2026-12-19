@@ -1,7 +1,8 @@
 'use client';
+import Glyph from '../../components/ui/Glyph';
+
 
 import { useMemo, useState } from 'react';
-import { RotateCcw } from 'lucide-react';
 import { scaledDotProductAttention } from '@/lib/attention';
 import { ATTENTION_EXAMPLES } from '@/lib/attention-examples';
 
@@ -44,10 +45,10 @@ export default function AttentionExplorer() {
     <div className="see-panel p-5 sm:p-6">
       <header className="flex flex-wrap items-start justify-between gap-4 border-b border-edge-strong pb-4">
         <div>
-          <p className="see-kicker text-text-secondary">ATTENTION LAB / 01</p>
+          <p className="see-kicker text-text-secondary">注意力机制</p>
           <h3 className="mt-1 font-display text-2xl leading-tight">注意力权重：一次加权求和</h3>
         </div>
-        <p className="font-mono text-[11px] leading-relaxed text-text-secondary">
+        <p className="font-mono text-xs leading-relaxed text-text-secondary">
           QKᵀ / √d<sub>k</sub>
           <br />
           softmax → V
@@ -90,7 +91,7 @@ export default function AttentionExplorer() {
               onClick={() => setEditedQ0(null)}
               className="see-action see-action-ghost min-h-[48px] gap-1.5 px-3 text-xs"
             >
-              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+              <Glyph name="refresh" className="h-3.5 w-3.5"  />
               恢复示例 Q
             </button>
           </div>
@@ -206,7 +207,7 @@ export default function AttentionExplorer() {
               );
             })}
           </ul>
-          <p className="mt-3 font-mono text-[11px] text-text-secondary">
+          <p className="mt-3 font-mono text-xs text-text-secondary">
             一行权重之和：{fmt(weights.reduce((sum, value) => sum + value, 0))}
           </p>
         </section>
@@ -222,7 +223,7 @@ export default function AttentionExplorer() {
             <p aria-live="polite" aria-atomic="true" className="font-mono text-lg tabular-nums">
               {vectorText(output)}
             </p>
-            <p className="mt-1 text-[11px] leading-relaxed text-text-secondary">
+            <p className="mt-1 text-xs leading-relaxed text-text-secondary">
               = Σ 权重<sub>j</sub> × V<sub>j</sub>，j 取遍所有键。
             </p>
           </div>
@@ -233,7 +234,7 @@ export default function AttentionExplorer() {
             tabIndex={0}
           >
             <table className="w-full border-collapse text-left text-xs">
-              <caption className="mb-1 text-left text-[11px] text-text-secondary">
+              <caption className="mb-1 text-left text-xs text-text-secondary">
                 每一项贡献相加，就是上面的输出向量
               </caption>
               <thead>
@@ -315,7 +316,7 @@ export default function AttentionExplorer() {
         </table>
       </div>
 
-      <p className="mt-4 border-t border-edge pt-3 text-[11px] leading-relaxed text-text-secondary">
+      <p className="mt-4 border-t border-edge pt-3 text-xs leading-relaxed text-text-secondary">
         示例 Q/K/V 是手工设定的小矩阵，不是模型权重；页面不请求接口，也不包含训练过程。
         矩阵乘、softmax 和加权求和由 <code className="font-mono">lib/attention.ts</code>{' '}
         在本机计算， 保留 3 位小数只影响显示。

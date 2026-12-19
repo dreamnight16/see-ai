@@ -1,15 +1,16 @@
 'use client';
+import Glyph from '../../components/ui/Glyph';
+
 
 import { useState } from 'react';
 import type { CSSProperties } from 'react';
-import { Check } from 'lucide-react';
 
 interface Layer {
   id: string;
   label: string;
-  /** 淡底（品牌色的 tint）：大面积低对比，其上文字用 --d3-ink */
+  /** 淡底：大面积低对比，其上文字用墨色 */
   fill: string;
-  /** 品牌实色：边框、色标与选中态色块 */
+  /** 实色描边：边框、色标与选中态色块 */
   stroke: string;
   /** 深色代码块里高亮这一行用的品牌色，在 Ink 底上对比度 ≥ 4.5:1 */
   code: string;
@@ -23,32 +24,32 @@ export default function BoxModelVisualizer() {
     {
       id: 'margin',
       label: 'margin',
-      fill: 'var(--see-amber-tint)',
-      stroke: 'var(--d3-accent-6)',
+      fill: 'var(--dndl-surface-sunken)',
+      stroke: 'var(--dndl-ink-muted)',
       code: 'text-amber',
       description: '外边距 — 元素和元素之间的距离',
     },
     {
       id: 'border',
       label: 'border',
-      fill: 'var(--see-orange-tint)',
-      stroke: 'var(--d3-accent-5)',
+      fill: 'var(--dndl-surface)',
+      stroke: 'var(--dndl-ink)',
       code: 'text-orange',
       description: '边框 — 元素的边界线',
     },
     {
       id: 'padding',
       label: 'padding',
-      fill: 'var(--see-emerald-tint)',
-      stroke: 'var(--d3-accent-3)',
+      fill: 'var(--dndl-accent-soft)',
+      stroke: 'var(--dndl-accent)',
       code: 'text-emerald',
       description: '内边距 — 内容和边框之间的距离',
     },
     {
       id: 'content',
       label: '内容',
-      fill: 'var(--see-cyan-tint)',
-      stroke: 'var(--d3-accent-2)',
+      fill: 'var(--dndl-surface-raised)',
+      stroke: 'var(--dndl-link)',
       code: 'text-cyan',
       description: '内容区 — 文字或图片所在的地方',
     },
@@ -68,7 +69,7 @@ export default function BoxModelVisualizer() {
     <div className="card p-5">
       <div className="mb-4">
         <h3 className="font-display text-base">CSS 盒模型</h3>
-        <p className="text-[11px] text-text-secondary">每个 HTML 元素都是一个&ldquo;盒子&rdquo;</p>
+        <p className="text-xs text-text-secondary">每个 HTML 元素都是一个&ldquo;盒子&rdquo;</p>
       </div>
 
       {/* Toggles：选中态同时有色块、勾号与 aria-pressed，不只靠颜色 */}
@@ -97,7 +98,7 @@ export default function BoxModelVisualizer() {
                 style={{ backgroundColor: layer.stroke }}
               />
               {layer.label}
-              {selected && <Check className="h-3.5 w-3.5" aria-hidden="true" />}
+              {selected && <Glyph name="check" className="h-3.5 w-3.5"  />}
             </button>
           );
         })}
@@ -232,7 +233,7 @@ export default function BoxModelVisualizer() {
               {activeLayer === 'border' ? '▸' : ''}
             </span>
             <span className={activeLayer === 'border' ? 'font-semibold text-orange' : ''}>
-              border: 2px solid #253B39;
+              border: 2px solid var(--dndl-ink);
             </span>
             {'\n'}
             <span aria-hidden="true" className="inline-block w-3 text-text-tertiary">

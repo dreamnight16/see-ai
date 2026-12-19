@@ -1,10 +1,11 @@
 'use client';
+import Glyph from '../../components/ui/Glyph';
+
 
 import { useCallback, useRef, useState } from 'react';
 import type { Exercise } from '@/lib/exercises';
 import { runExerciseChecks } from '@/lib/exercise-checks';
 import type { ExerciseCheckResult } from '@/lib/exercise-checks';
-import { Play, Eye, Lightbulb, CheckCircle2, RotateCcw, TriangleAlert } from 'lucide-react';
 
 interface CodeExerciseProps {
   exercise: Exercise;
@@ -153,7 +154,7 @@ export default function CodeExercise({ exercise, onComplete }: CodeExerciseProps
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <span className="flex h-9 w-9 shrink-0 items-center justify-center bg-teal text-on-color">
-            <Play className="h-4 w-4" aria-hidden="true" />
+            <Glyph name="play" className="h-4 w-4"  />
           </span>
           <div>
             <h4 className="font-display text-lg">{exercise.title}</h4>
@@ -162,7 +163,7 @@ export default function CodeExercise({ exercise, onComplete }: CodeExerciseProps
         </div>
         {completed && (
           <span className="inline-flex shrink-0 items-center gap-1.5 bg-emerald px-3 py-1.5 text-xs font-semibold text-on-color">
-            <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+            <Glyph name="check" className="h-3.5 w-3.5"  />
             完成
           </span>
         )}
@@ -195,7 +196,7 @@ export default function CodeExercise({ exercise, onComplete }: CodeExerciseProps
           }`}
         >
           <span className="inline-flex items-center gap-2 bg-emerald px-4 py-3 font-semibold text-on-color">
-            <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+            <Glyph name="check" className="h-4 w-4"  />
             完成！
             <span className="text-xs font-normal">所有检查点都通过了</span>
           </span>
@@ -207,7 +208,7 @@ export default function CodeExercise({ exercise, onComplete }: CodeExerciseProps
           onClick={handlePreview}
           className=" inline-flex min-h-[48px] items-center gap-1.5 bg-teal px-3.5 text-sm font-semibold text-on-color"
         >
-          <Eye className="h-4 w-4" aria-hidden="true" />
+          <Glyph name="eye" className="h-4 w-4"  />
           预览
         </button>
         <button
@@ -216,7 +217,7 @@ export default function CodeExercise({ exercise, onComplete }: CodeExerciseProps
           aria-busy={checking}
           className=" inline-flex min-h-[48px] items-center gap-1.5 border border-edge-strong px-3.5 text-sm text-text-primary transition-colors hover:bg-surface-alt disabled:cursor-wait disabled:opacity-60"
         >
-          <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+          <Glyph name="check" className="h-4 w-4"  />
           {checking ? '运行检查…' : '检查'}
         </button>
         <button
@@ -224,14 +225,14 @@ export default function CodeExercise({ exercise, onComplete }: CodeExerciseProps
           disabled={hintsRevealed >= exercise.hints.length}
           className=" inline-flex min-h-[48px] items-center gap-1.5 border border-edge-strong px-3.5 text-sm text-text-primary transition-colors hover:border-amber hover:bg-amber-tint hover:text-amber-ink disabled:cursor-not-allowed disabled:opacity-40"
         >
-          <Lightbulb className="h-4 w-4" aria-hidden="true" />
+          <Glyph name="info" className="h-4 w-4"  />
           提示 {hintsRevealed > 0 && `(${hintsRevealed}/${exercise.hints.length})`}
         </button>
         <button
           onClick={reset}
           className=" ml-auto inline-flex min-h-[48px] items-center gap-1.5 border border-edge-strong px-3.5 text-sm text-text-secondary transition-colors hover:bg-surface-alt hover:text-text-primary"
         >
-          <RotateCcw className="h-4 w-4" aria-hidden="true" />
+          <Glyph name="refresh" className="h-4 w-4"  />
           重置
         </button>
       </div>
@@ -241,7 +242,7 @@ export default function CodeExercise({ exercise, onComplete }: CodeExerciseProps
           role="alert"
           className="flex items-start gap-2.5 border-l-[3px] border-crimson bg-crimson-tint p-3 text-sm text-text-primary"
         >
-          <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-crimson-ink" aria-hidden="true" />
+          <Glyph name="alert" className="mt-0.5 h-4 w-4 shrink-0 text-crimson-ink"  />
           <span>{checkError}</span>
         </p>
       )}
@@ -252,7 +253,7 @@ export default function CodeExercise({ exercise, onComplete }: CodeExerciseProps
           aria-live="polite"
           className="flex items-start gap-2.5 border-l-[3px] border-amber bg-amber-tint p-3 text-sm text-text-primary"
         >
-          <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-ink" aria-hidden="true" />
+          <Glyph name="alert" className="mt-0.5 h-4 w-4 shrink-0 text-amber-ink"  />
           <div>
             <p className="font-semibold">
               还没通过：{passedCount}/{exercise.checks.length} 项
@@ -283,7 +284,7 @@ export default function CodeExercise({ exercise, onComplete }: CodeExerciseProps
               key={i}
               className="flex items-start gap-2.5 border-l-[3px] border-amber bg-amber-tint p-3 text-sm text-text-primary"
             >
-              <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-amber-ink" aria-hidden="true" />
+              <Glyph name="info" className="mt-0.5 h-4 w-4 shrink-0 text-amber-ink"  />
               <span>{hint}</span>
             </div>
           ))}

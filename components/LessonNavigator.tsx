@@ -1,4 +1,6 @@
 'use client';
+import Glyph, { type GlyphName } from '../components/ui/Glyph';
+
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -6,17 +8,6 @@ import { useEffect, useRef, useState } from 'react';
 import { totalLessons, getLessonsGroupedByTrack } from '@/lib/lessons';
 import { getTrack } from '@/lib/tracks';
 import { trackVisual } from '@/components/track-visuals';
-import {
-  Menu,
-  X,
-  ChevronRight,
-  FolderOpen,
-  BarChart3,
-  Library,
-  Target,
-  BookMarked,
-  Compass,
-} from 'lucide-react';
 import { loadProgress, subscribe } from '@/lib/progress';
 import { useHydrated } from '@/hooks/useHydrated';
 
@@ -32,13 +23,13 @@ function buildProgressMap(): Record<string, boolean> {
 /** 服务端与水合首帧用的"没有进度"视图：稳定引用，别每次渲染新建 */
 const EMPTY_PROGRESS: Record<string, boolean> = {};
 
-const SIDE_LINKS = [
-  { href: '/start', icon: Compass, label: '我该从哪开始' },
-  { href: '/prompts', icon: Library, label: '提示词库' },
-  { href: '/practice', icon: Target, label: '练习场' },
-  { href: '/glossary', icon: BookMarked, label: '名词表' },
-  { href: '/dashboard', icon: BarChart3, label: '学习数据' },
-  { href: '/showcase', icon: FolderOpen, label: '我的作品' },
+const SIDE_LINKS: { href: string; icon: GlyphName; label: string }[] = [
+  { href: '/start', icon: 'arrow-right', label: '我该从哪开始' },
+  { href: '/prompts', icon: 'book', label: '提示词库' },
+  { href: '/practice', icon: 'activity', label: '练习场' },
+  { href: '/glossary', icon: 'list', label: '名词表' },
+  { href: '/dashboard', icon: 'activity', label: '学习数据' },
+  { href: '/showcase', icon: 'file', label: '我的作品' },
 ];
 
 /**
@@ -127,7 +118,7 @@ export default function LessonNavigator() {
         </span>
       </div>
 
-      <nav aria-label="课程目录" className="flex-1 overflow-y-auto py-2">
+      <nav aria-label="课程目录" className="min-h-0 flex-1 overflow-y-auto py-2">
         {grouped.map(({ trackId, modules }) => {
           const track = getTrack(trackId);
           if (!track) return null;
@@ -141,7 +132,7 @@ export default function LessonNavigator() {
               <h3 className="flex items-center gap-2.5 px-4 py-2">
                 <span
                   className={
-                    'flex h-7 min-w-[28px] items-center justify-center px-1 text-[11px] font-semibold tabular-nums ' +
+                    'flex h-7 min-w-[28px] items-center justify-center px-1 text-xs font-semibold tabular-nums ' +
                     (allDone ? 'bg-emerald text-on-color' : visual.field)
                   }
                 >
@@ -154,7 +145,7 @@ export default function LessonNavigator() {
 
               {modules.map((group) => (
                 <div key={group.module} className="mb-2">
-                  <p className="px-4 py-1 text-[11px] text-text-secondary">{group.module}</p>
+                  <p className="px-4 py-1 text-xs text-text-secondary">{group.module}</p>
                   <ul>
                     {group.lessons.map((lesson) => {
                       const isActive = lesson.id === currentId;
@@ -168,7 +159,7 @@ export default function LessonNavigator() {
                             className={
                               ' flex min-h-[48px] items-center gap-2.5 px-4 py-2 text-sm ' +
                               (isActive
-                                ? 'bg-teal font-semibold text-on-color'
+                                ? 'bg-primary font-semibold text-on-primary'
                                 : 'text-text-primary hover:bg-surface-alt')
                             }
                           >
@@ -190,7 +181,7 @@ export default function LessonNavigator() {
                                   </svg>
                                 </span>
                               ) : isActive ? (
-                                <ChevronRight className="h-4 w-4" />
+                                <Glyph name="chevron-right" className="h-4 w-4"  />
                               ) : (
                                 <span className="block h-4 w-4 border border-edge-strong" />
                               )}
@@ -200,10 +191,10 @@ export default function LessonNavigator() {
                             {lesson.type === 'project' && (
                               <span
                                 className={
-                                  'shrink-0 px-1.5 py-0.5 text-[10px] font-semibold ' +
+                                  'shrink-0 px-1.5 py-0.5 text-xs font-semibold ' +
                                   (isActive
-                                    ? 'bg-[var(--d3-ink)] text-on-ink'
-                                    : 'bg-orange text-on-color')
+                                    ? 'bg-ink text-on-ink'
+                                    : 'bg-amber text-[var(--dndl-on-yellow)]')
                                 }
                               >
                                 实战
@@ -223,14 +214,14 @@ export default function LessonNavigator() {
       </nav>
 
       <div className="shrink-0 border-t border-edge py-2">
-        {SIDE_LINKS.map(({ href, icon: Icon, label }) => (
+        {SIDE_LINKS.map(({ href, icon, label }) => (
           <Link
             key={href}
             href={href}
             onClick={() => setOpen(false)}
             className=" flex min-h-[48px] items-center gap-2.5 px-4 text-xs text-text-secondary hover:bg-surface-alt hover:text-text-primary"
           >
-            <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+            <Glyph name={icon} className="h-3.5 w-3.5" aria-hidden="true" />
             {label}
           </Link>
         ))}
@@ -246,12 +237,12 @@ export default function LessonNavigator() {
         onClick={() => setOpen(true)}
         aria-label="打开课程目录"
         aria-expanded={open}
-        className="see-lesson-fab fixed bottom-5 right-5 z-30 flex h-12 w-12 items-center justify-center bg-teal text-on-color lg:hidden"
+        className="see-lesson-fab fixed right-5 z-30 flex h-12 w-12 items-center justify-center bg-teal text-on-color lg:hidden"
       >
-        <Menu className="h-5 w-5" aria-hidden="true" />
+        <Glyph name="menu" className="h-5 w-5"  />
       </button>
 
-      <aside className=" sticky top-[var(--see-header-h)] hidden h-[calc(100vh_-_var(--see-header-h))] w-[300px] shrink-0 flex-col border-r border-edge bg-surface lg:flex">
+      <aside className=" sticky top-[var(--see-header-h)] hidden h-[calc(100vh_-_var(--see-header-h))] w-[300px] shrink-0 flex-col overflow-hidden border-r border-edge bg-surface lg:flex">
         {nav}
       </aside>
 
@@ -264,7 +255,7 @@ export default function LessonNavigator() {
               setOpen(false);
               triggerRef.current?.focus();
             }}
-            className="absolute inset-0 h-full w-full cursor-default bg-[var(--d3-overlay)]"
+            className="absolute inset-0 h-full w-full cursor-default bg-[var(--dndl-overlay)]"
           />
           <div
             ref={drawerRef}
@@ -272,7 +263,7 @@ export default function LessonNavigator() {
             aria-modal="true"
             aria-label="课程目录"
             tabIndex={-1}
-            className="shadow-[var(--d3-shadow-2)] absolute inset-y-0 left-0 flex w-[88%] max-w-[340px] flex-col bg-surface outline-none"
+            className="absolute inset-y-0 left-0 flex w-[88%] max-w-[340px] flex-col border-r border-ink bg-surface outline-none"
           >
             <div className="flex items-center justify-end border-b border-edge px-2 py-2">
               <button
@@ -284,7 +275,7 @@ export default function LessonNavigator() {
                 aria-label="关闭课程目录"
                 className=" flex h-12 w-11 items-center justify-center border border-edge-strong"
               >
-                <X className="h-5 w-5" aria-hidden="true" />
+                <Glyph name="close" className="h-5 w-5"  />
               </button>
             </div>
             <div className="flex min-h-0 flex-1 flex-col">{nav}</div>

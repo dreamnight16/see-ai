@@ -1,7 +1,8 @@
 'use client';
+import Glyph from '../components/ui/Glyph';
+
 
 import { useState, useRef, useEffect, useSyncExternalStore } from 'react';
-import { Send, Bot, User, Sparkles, Loader2 } from 'lucide-react';
 import SocraticToggle from './chat/SocraticToggle';
 import { getRepository } from '@/lib/repository';
 
@@ -161,12 +162,12 @@ export default function ChatInterface() {
       {/* Header */}
       <div className="flex shrink-0 items-center gap-3 border-b border-edge bg-surface-alt px-4 py-3">
         <span className="flex h-9 w-9 shrink-0 items-center justify-center bg-teal text-on-color">
-          <Bot className="h-4 w-4" aria-hidden="true" />
+          <Glyph name="package" className="h-4 w-4"  />
         </span>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-baseline gap-x-2">
             <span className="text-sm font-semibold">学习助手</span>
-            <span className="text-[11px] text-text-secondary">需要时再用</span>
+            <span className="text-xs text-text-secondary">需要时再用</span>
           </div>
           <div className="mt-1.5">
             <SocraticToggle value={socraticMode} onChange={writeSocratic} />
@@ -195,9 +196,9 @@ export default function ChatInterface() {
               }`}
             >
               {msg.role === 'user' ? (
-                <User className="h-4 w-4" aria-hidden="true" />
+                <Glyph name="user" className="h-4 w-4"  />
               ) : (
-                <Sparkles className="h-4 w-4" aria-hidden="true" />
+                <Glyph name="activity" className="h-4 w-4"  />
               )}
             </div>
 
@@ -237,9 +238,9 @@ export default function ChatInterface() {
           className=" flex h-12 w-11 shrink-0 items-center justify-center bg-teal text-on-color disabled:cursor-not-allowed disabled:opacity-40"
         >
           {loading ? (
-            <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+            <Glyph name="refresh" className="h-4 w-4 animate-spin"  />
           ) : (
-            <Send className="h-4 w-4" aria-hidden="true" />
+            <Glyph name="arrow-up-right" className="h-4 w-4"  />
           )}
         </button>
       </form>

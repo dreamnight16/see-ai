@@ -1,8 +1,9 @@
 'use client';
+import Glyph from '../../components/ui/Glyph';
+
 
 import { useState, useEffect, useRef } from 'react';
 import type { CSSProperties } from 'react';
-import { Play, Pause, RotateCcw, Sparkles } from 'lucide-react';
 
 const DEMO_PROMPT = '帮我做一个番茄钟';
 const DEMO_TOKENS = [
@@ -73,7 +74,7 @@ const DEMO_TOKENS = [
   ' .start',
   ' { ',
   'background',
-  ': #59AAA5',
+  ': var(--dndl-accent)',
   '; ',
   'color',
   ': white',
@@ -82,7 +83,7 @@ const DEMO_TOKENS = [
   ' .reset',
   ' { ',
   'background',
-  ': #E1E9E7',
+  ': var(--dndl-surface-sunken)',
   '; }',
   '\n',
   ' </style',
@@ -288,11 +289,11 @@ export default function TokenStream() {
             aria-hidden="true"
             className="flex h-10 w-10 shrink-0 items-center justify-center bg-teal-tint"
           >
-            <Sparkles className="h-4 w-4 text-teal-ink" />
+            <Glyph name="activity" className="h-4 w-4 text-teal-ink"  />
           </span>
           <div>
             <h3 className="font-display text-base">代码是怎样一步步写出来的</h3>
-            <p className="text-[11px] text-text-secondary">看一段话怎样被拆成可以运行的网页代码</p>
+            <p className="text-xs text-text-secondary">看一段话怎样被拆成可以运行的网页代码</p>
           </div>
         </div>
         <div className="flex items-center gap-1.5">
@@ -302,9 +303,9 @@ export default function TokenStream() {
             className=" flex min-h-[48px] shrink-0 items-center gap-1.5 bg-teal px-4 text-xs font-semibold text-on-color"
           >
             {running ? (
-              <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+              <Glyph name="pause" className="h-3.5 w-3.5"  />
             ) : (
-              <Play className="h-3.5 w-3.5" aria-hidden="true" />
+              <Glyph name="play" className="h-3.5 w-3.5"  />
             )}
             {done ? '重播' : running ? '暂停' : '播放'}
           </button>
@@ -314,7 +315,7 @@ export default function TokenStream() {
             aria-label="重置生成过程"
             className=" flex h-12 w-11 shrink-0 items-center justify-center border border-edge-strong text-text-primary hover:bg-surface-alt"
           >
-            <RotateCcw className="h-4 w-4" aria-hidden="true" />
+            <Glyph name="refresh" className="h-4 w-4"  />
           </button>
         </div>
       </div>
@@ -322,7 +323,7 @@ export default function TokenStream() {
       {/* Prompt display */}
       <div className="mb-4 border border-edge bg-teal-tint p-3">
         <div className="mb-1 flex items-center gap-2">
-          <span className="see-kicker text-teal-ink">用户输入</span>
+          <span className="see-kicker text-[var(--dndl-link-hover)]">用户输入</span>
         </div>
         <p className="text-sm font-semibold">{DEMO_PROMPT}</p>
       </div>
@@ -332,12 +333,11 @@ export default function TokenStream() {
         {/* 「生成中」只用图标旋转 + 文字状态表达，不再做持续的发光脉冲 */}
         <div className="hidden shrink-0 flex-col items-center gap-2 pt-2 md:flex">
           <div className="flex h-12 w-12 items-center justify-center bg-teal-tint">
-            <Sparkles
+            <Glyph name="activity"
               className={'h-5 w-5 text-teal-ink' + (running ? ' animate-spin' : '')}
-              aria-hidden="true"
-            />
+             />
           </div>
-          <span className="text-center text-[10px] leading-tight text-text-secondary">
+          <span className="text-center text-xs leading-tight text-text-secondary">
             {running ? '生成中...' : done ? '完成' : '就绪'}
           </span>
         </div>
@@ -351,7 +351,7 @@ export default function TokenStream() {
             </div>
             <pre className="see-code max-h-[350px] min-h-[120px] overflow-auto p-4 font-mono text-xs leading-relaxed">
               <code>
-                {displayCode || <span className="animate-pulse text-text-secondary">等待生成...</span>}
+                {displayCode || <span className="text-[var(--dndl-code-comment)]">等待生成...</span>}
                 {running && (
                   <span
                     aria-hidden="true"
@@ -363,7 +363,7 @@ export default function TokenStream() {
           </div>
 
           {/* Stats */}
-          <div className="mt-3 flex items-center gap-4 text-[10px] text-text-secondary">
+          <div className="mt-3 flex items-center gap-4 text-xs text-text-secondary">
             <span className="tabular-nums">
               已生成 {displayTokens.length} / {DEMO_TOKENS.length} tokens
             </span>

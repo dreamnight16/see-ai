@@ -24,7 +24,7 @@ export default function Page() {
         ]}
         footnote="排出来的顺序只是建议，随时可以从课程表跳到任何一节课。"
       />
-      <div className="mx-auto max-w-[var(--see-shell)] px-[var(--see-gutter)] py-10">
+      <div className="see-wrap see-page">
         <StartWizard />
       </div>
     </div>

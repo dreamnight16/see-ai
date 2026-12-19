@@ -1,4 +1,6 @@
 'use client';
+import Glyph from '../../components/ui/Glyph';
+
 
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { loadProgress, saveProgress } from '@/lib/progress';
@@ -13,7 +15,6 @@ import {
 } from '@/lib/gamification';
 import { checkNewBadges } from '@/lib/achievements';
 import { useHydrated } from '@/hooks/useHydrated';
-import { Flame, Trophy, ChevronRight } from 'lucide-react';
 import Link from 'next/link';
 
 /**
@@ -141,56 +142,50 @@ export default function GamificationStatus({
   }, [gamification]);
 
   if (compact) {
-    // 顶栏里的紧凑版：等级是实色块，进度是直角条，连胜带图标 + 数字
     return (
       <Link
         href="/dashboard"
         aria-label={`等级 ${level}，已获得 ${view.totalXpEarned} 点经验，去学习数据页`}
-        className=" group hidden items-center gap-3 sm:flex"
+        className="see-topbar-stat"
       >
-        <span className="flex h-12 min-w-[44px] items-center justify-center bg-teal px-2 font-display text-base text-on-color tabular-nums">
-          {level}
-        </span>
-        <span className="hidden w-20 flex-col gap-1 md:flex">
-          <span className="text-[10px] font-semibold uppercase tracking-[2.2px] text-text-secondary">
-            EXP
-          </span>
-          <span className="h-1.5 w-full bg-surface-raised">
-            <span className="block h-full bg-teal" style={{ width: xpPct + '%' }} />
-          </span>
-        </span>
+        <span className="see-topbar-stat__level">Lv.{level}</span>
+        <span className="see-topbar-stat__label">{view.totalXpEarned} XP</span>
         {view.currentStreak > 0 && (
-          <span className="flex items-center gap-1 text-sm font-semibold tabular-nums text-text-primary">
-            <Flame className="h-4 w-4 text-amber-ink" aria-hidden="true" />
+          <span className="flex items-center gap-1 tabular-nums text-[var(--dndl-header-ink)]">
+            <Glyph name="activity" className="h-3.5 w-3.5" />
             {view.currentStreak}
             <span className="sr-only">天连续学习</span>
           </span>
         )}
-        <ChevronRight className="h-4 w-4 text-text-secondary" aria-hidden="true" />
       </Link>
     );
   }
 
-  // 完整版：一张等级凭证 + 两行记录，数字是主体，装饰让位
+  // 完整版：一张等级凭证 + 两行记录，数字是主体
   return (
     <div className="grid border border-edge-strong bg-surface sm:grid-cols-[1.15fr_0.85fr]">
-      <div className="bg-ink p-5 text-on-ink">
-        <p className="font-mono text-[10px] font-bold tracking-[2.4px] opacity-70">
-          LEVEL / LOCAL ONLY
+      <div className="bg-[var(--dndl-header-bg)] p-5 text-[var(--dndl-header-ink)]">
+        <p className="font-mono text-[12px] font-bold tracking-[0.02em] text-[var(--dndl-header-muted)]">
+          等级 · 仅存本地
         </p>
         <p className="mt-2 font-display text-5xl leading-none tabular-nums">Lv.{level}</p>
-        <p className="mt-2 text-xs tabular-nums opacity-80">累计 {view.totalXpEarned} XP</p>
+        <p className="mt-2 text-xs tabular-nums text-[var(--dndl-header-muted)]">
+          累计 {view.totalXpEarned} XP
+        </p>
         <div
-          className="mt-5 h-2 w-full bg-[rgba(255,249,236,0.22)]"
+          className="mt-5 h-2 w-full border border-[var(--dndl-header-line)]"
           role="progressbar"
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={xpPct}
           aria-label="距离下一级的进度"
         >
-          <span className="block h-full bg-[var(--d3-on-ink)]" style={{ width: xpPct + '%' }} />
+          <span
+            className="block h-full bg-[var(--dndl-header-blue)]"
+            style={{ width: xpPct + '%' }}
+          />
         </div>
-        <p className="mt-2 text-[11px] tabular-nums opacity-80">
+        <p className="mt-2 text-[12px] tabular-nums text-[var(--dndl-header-muted)]">
           本级已得 {xpProgress.current} / {xpProgress.next}，还差{' '}
           {Math.max(0, xpProgress.next - xpProgress.current)} XP
         </p>
@@ -198,14 +193,14 @@ export default function GamificationStatus({
 
       <div className="grid grid-rows-2">
         <div className="flex items-center gap-3 border-b border-edge p-4">
-          <Flame className="h-5 w-5 shrink-0 text-amber-ink" aria-hidden="true" />
+          <Glyph name="activity" className="h-5 w-5 shrink-0 text-link" />
           <span className="font-display text-3xl leading-none tabular-nums">
             {view.currentStreak}
           </span>
           <span className="text-xs font-bold text-text-secondary">天连续学习</span>
         </div>
         <div className="flex items-center gap-3 p-4">
-          <Trophy className="h-5 w-5 shrink-0 text-violet-ink" aria-hidden="true" />
+          <Glyph name="shield" className="h-5 w-5 shrink-0 text-text-secondary" />
           <span className="font-display text-3xl leading-none tabular-nums">
             {view.badges.length}
           </span>

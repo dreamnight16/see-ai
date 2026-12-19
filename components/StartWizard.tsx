@@ -1,8 +1,9 @@
 'use client';
+import Glyph from '../components/ui/Glyph';
+
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, RotateCcw } from 'lucide-react';
 import { tracks, type TrackId } from '@/lib/tracks';
 import { getTrackStart, getLessonsByTrack } from '@/lib/lessons';
 import { trackVisual } from '@/components/track-visuals';
@@ -181,7 +182,7 @@ export default function StartWizard() {
                         <span
                           className={
                             'inline-flex min-h-[28px] items-center gap-1.5 px-2 text-xs font-semibold ' +
-                            (isFirst ? 'bg-[var(--d3-ink)] text-on-ink' : 'bg-teal text-on-color')
+                            (isFirst ? 'bg-ink text-on-ink' : 'bg-teal text-on-color')
                           }
                         >
                           {isFirst ? '先学这个' : '接着学这个'}
@@ -201,11 +202,11 @@ export default function StartWizard() {
                         href={'/lesson/' + start}
                         className={
                           ' inline-flex min-h-[48px] shrink-0 items-center gap-2 px-5 text-sm font-semibold ' +
-                          (isFirst ? 'bg-[var(--d3-ink)] text-on-ink' : 'bg-teal text-on-color')
+                          (isFirst ? 'bg-ink text-on-ink' : 'bg-primary text-on-primary')
                         }
                       >
                         开始第一节
-                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                        <Glyph name="arrow-right" className="h-4 w-4"  />
                       </Link>
                     )}
                   </li>
@@ -232,7 +233,7 @@ export default function StartWizard() {
               onClick={reset}
               className=" inline-flex min-h-[48px] items-center gap-1.5 border border-edge-strong px-4 text-xs font-semibold text-text-primary hover:bg-surface-alt"
             >
-              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+              <Glyph name="refresh" className="h-3.5 w-3.5"  />
               重新选一次
             </button>
           </div>
@@ -290,7 +291,7 @@ export default function StartWizard() {
                   <span className="mt-1 block text-xs text-text-secondary">{opt.hint}</span>
                 )}
               </span>
-              <ArrowRight className="h-4 w-4 shrink-0 text-text-secondary" aria-hidden="true" />
+              <Glyph name="arrow-right" className="h-4 w-4 shrink-0 text-text-secondary"  />
             </button>
           </li>
         ))}

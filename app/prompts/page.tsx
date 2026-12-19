@@ -22,7 +22,7 @@ export default function Page() {
         ]}
         footnote="每一条都写在源码里（lib/prompt-library.ts），页面不请求任何接口。"
       />
-      <div className="mx-auto max-w-[var(--see-shell)] px-[var(--see-gutter)] py-10">
+      <div className="see-wrap see-page">
         <PromptLibrary />
       </div>
     </div>

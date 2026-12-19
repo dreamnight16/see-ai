@@ -1,7 +1,8 @@
 'use client';
+import Glyph from '../components/ui/Glyph';
+
 
 import { useState } from 'react';
-import { Check, Copy } from 'lucide-react';
 
 interface CopyButtonProps {
   text: string;
@@ -50,7 +51,7 @@ export default function CopyButton({
 
   const base =
     ' inline-flex shrink-0 items-center justify-center gap-1.5 border font-semibold ' +
-    (compact ? 'min-h-[48px] px-3 text-[11px] ' : 'min-h-[48px] px-4 text-xs ');
+    (compact ? 'min-h-[48px] px-3 text-xs ' : 'min-h-[48px] px-4 text-xs ');
 
   return (
     <button
@@ -67,9 +68,9 @@ export default function CopyButton({
       }
     >
       {copied ? (
-        <Check className="h-3.5 w-3.5" aria-hidden="true" />
+        <Glyph name="check" className="h-3.5 w-3.5"  />
       ) : (
-        <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+        <Glyph name="copy" className="h-3.5 w-3.5"  />
       )}
       {copied ? copiedLabel : label}
     </button>

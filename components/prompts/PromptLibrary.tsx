@@ -1,7 +1,8 @@
 'use client';
+import Glyph from '../../components/ui/Glyph';
+
 
 import { useMemo, useState } from 'react';
-import { Search, X } from 'lucide-react';
 import { promptTemplates, PROMPT_CATEGORIES, type PromptCategory } from '@/lib/prompt-library';
 import CopyButton from '@/components/CopyButton';
 
@@ -41,10 +42,9 @@ export default function PromptLibrary() {
           搜索
         </label>
         <div className="relative mt-2">
-          <Search
+          <Glyph name="search"
             className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-text-secondary"
-            aria-hidden="true"
-          />
+           />
           <input
             id="prompt-search"
             type="search"
@@ -60,7 +60,7 @@ export default function PromptLibrary() {
               aria-label="清空搜索"
               className=" absolute right-1 top-1/2 flex h-12 w-11 -translate-y-1/2 items-center justify-center text-text-secondary hover:text-text-primary"
             >
-              <X className="h-4 w-4" aria-hidden="true" />
+              <Glyph name="close" className="h-4 w-4"  />
             </button>
           )}
         </div>

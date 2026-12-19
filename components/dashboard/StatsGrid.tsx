@@ -54,7 +54,7 @@ export default function StatsGrid() {
           className="flex min-h-[98px] items-end justify-between gap-4 border-b border-edge px-1 py-4 sm:odd:pr-6 sm:even:border-l sm:even:pl-6"
         >
           <dt className="flex items-baseline gap-2 text-xs font-bold text-text-secondary">
-            <span className="font-mono text-[10px]">{String(i + 1).padStart(2, '0')}</span>
+            <span className="font-mono text-xs">{String(i + 1).padStart(2, '0')}</span>
             {stat.label}
           </dt>
           <dd className="font-display text-3xl leading-none tabular-nums">

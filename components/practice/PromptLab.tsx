@@ -1,23 +1,9 @@
 'use client';
+import Glyph, { type GlyphName } from '../../components/ui/Glyph';
+
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import {
-  Coffee,
-  Briefcase,
-  Palette,
-  ShieldCheck,
-  GraduationCap,
-  Table,
-  Lock,
-  Bot,
-  CircleCheck,
-  Circle,
-  TriangleAlert,
-  Sparkles,
-  RotateCcw,
-  Eye,
-} from 'lucide-react';
 import {
   practiceScenarios,
   missingMustHaves,
@@ -28,17 +14,16 @@ import { reviewPrompt, getChecklistLabel, type PromptReview } from '@/lib/prompt
 import { getTrack } from '@/lib/tracks';
 import { trackVisual } from '@/components/track-visuals';
 import CopyButton from '@/components/CopyButton';
-import type { ComponentType } from 'react';
 
-const ICONS: Record<string, ComponentType<{ className?: string }>> = {
-  Coffee,
-  Briefcase,
-  Palette,
-  ShieldCheck,
-  GraduationCap,
-  Table,
-  Lock,
-  Bot,
+const ICONS: Record<string, GlyphName> = {
+  Coffee: 'clock',
+  Briefcase: 'package',
+  Palette: 'edit',
+  ShieldCheck: 'shield',
+  GraduationCap: 'book',
+  Table: 'grid',
+  Lock: 'lock',
+  Bot: 'package',
 };
 
 function ScoreBar({ score }: { score: number }) {
@@ -104,9 +89,9 @@ export default function PromptLab({ initialScenarioId }: { initialScenarioId?: s
       <section aria-labelledby="scenario-picker">
         <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-edge-strong pb-3">
           <h2 id="scenario-picker" className="see-kicker text-text-secondary">
-            挑一个场景 / SCENARIO
+            挑一个场景
           </h2>
-          <p className="font-mono text-[11px] text-text-secondary">
+          <p className="font-mono text-xs text-text-secondary">
             {String(scenarioIndex + 1).padStart(2, '0')} /{' '}
             {String(practiceScenarios.length).padStart(2, '0')}
             <span className="ml-3">全部在本地评分</span>
@@ -118,7 +103,7 @@ export default function PromptLab({ initialScenarioId }: { initialScenarioId?: s
           aria-label="选择练习场景"
         >
           {practiceScenarios.map((s) => {
-            const Icon = ICONS[s.icon] ?? Sparkles;
+            const iconName = ICONS[s.icon] ?? 'info';
             const active = s.id === scenario.id;
             return (
               <button
@@ -133,7 +118,7 @@ export default function PromptLab({ initialScenarioId }: { initialScenarioId?: s
                     : 'bg-surface hover:bg-surface-alt')
                 }
               >
-                <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <Glyph name={iconName} className="h-4 w-4 shrink-0" />
                 {s.title}
               </button>
             );
@@ -144,7 +129,7 @@ export default function PromptLab({ initialScenarioId }: { initialScenarioId?: s
       <div className="grid gap-6 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)]">
         <section className="see-card p-5 sm:p-7" aria-labelledby="scenario-title">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="inline-flex min-h-[30px] items-center bg-orange px-2.5 text-xs font-bold text-on-color">
+            <span className="inline-flex min-h-[30px] items-center bg-ink px-2.5 text-xs font-bold text-on-ink">
               {scenario.tag}
             </span>
             {track && visual && (
@@ -166,10 +151,9 @@ export default function PromptLab({ initialScenarioId }: { initialScenarioId?: s
 
           {scenario.warning && (
             <div className="mt-4 flex items-start gap-2.5 border-l-[5px] border-amber bg-amber-tint px-4 py-3.5">
-              <TriangleAlert
+              <Glyph name="alert"
                 className="mt-0.5 h-4 w-4 shrink-0 text-amber-ink"
-                aria-hidden="true"
-              />
+               />
               <p className="text-xs leading-relaxed text-text-primary">
                 <span className="font-bold text-amber-ink">注意：</span>
                 {scenario.warning}
@@ -194,8 +178,8 @@ export default function PromptLab({ initialScenarioId }: { initialScenarioId?: s
             <h2 id="prompt-draft-label" className="font-display text-2xl">
               你的提问
             </h2>
-            <span className="font-mono text-[11px] text-text-secondary">
-              DRAFT / {String(draft.trim().length).padStart(3, '0')} 字
+            <span className="font-mono text-xs text-text-secondary">
+              草稿 · {String(draft.trim().length).padStart(3, '0')} 字
             </span>
           </div>
           <p className="mt-2 text-xs leading-relaxed text-text-secondary">
@@ -225,7 +209,7 @@ export default function PromptLab({ initialScenarioId }: { initialScenarioId?: s
                   : 'cursor-not-allowed border-dashed bg-surface text-text-secondary shadow-none')
               }
             >
-              <Sparkles className="h-4 w-4" aria-hidden="true" />
+              <Glyph name="activity" className="h-4 w-4"  />
               检查这句话
             </button>
             <button
@@ -244,7 +228,7 @@ export default function PromptLab({ initialScenarioId }: { initialScenarioId?: s
               }}
               className="see-action see-action-ghost min-h-[48px] gap-1.5 px-4 text-xs"
             >
-              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+              <Glyph name="refresh" className="h-3.5 w-3.5"  />
               清空重写
             </button>
           </div>
@@ -255,7 +239,7 @@ export default function PromptLab({ initialScenarioId }: { initialScenarioId?: s
         <section className="see-card p-5 sm:p-7" aria-labelledby="review-title">
           <div className="grid gap-6 border-b border-edge-strong pb-6 md:grid-cols-[auto_minmax(0,1fr)] md:items-end">
             <div>
-              <p className="see-kicker text-text-secondary">本地评分 / LOCAL SCORE</p>
+              <p className="see-kicker text-text-secondary">本地评分</p>
               <p className="mt-1 font-display text-[4.2rem] leading-none tabular-nums">
                 {review.score}
                 <span className="ml-2 font-sans text-base font-normal text-text-secondary">
@@ -288,20 +272,18 @@ export default function PromptLab({ initialScenarioId }: { initialScenarioId?: s
                       className="flex min-h-[48px] items-center gap-3 border-b border-edge text-sm"
                     >
                       {done ? (
-                        <CircleCheck
+                        <Glyph name="check"
                           className="h-4 w-4 shrink-0 text-emerald-ink"
-                          aria-hidden="true"
-                        />
+                         />
                       ) : (
-                        <Circle
+                        <Glyph name="activity"
                           className="h-4 w-4 shrink-0 text-text-tertiary"
-                          aria-hidden="true"
-                        />
+                         />
                       )}
                       <span className={done ? '' : 'text-text-secondary'}>
                         {getChecklistLabel(id)}
                       </span>
-                      <span className="ml-auto font-mono text-[11px] font-bold text-text-secondary">
+                      <span className="ml-auto font-mono text-xs font-bold text-text-secondary">
                         {done ? '已写到' : '还没写'}
                       </span>
                     </li>
@@ -325,7 +307,7 @@ export default function PromptLab({ initialScenarioId }: { initialScenarioId?: s
                         key={s.id}
                         className="inline-flex min-h-[36px] items-center gap-1.5 border border-emerald bg-emerald-tint px-3 text-xs font-bold text-text-primary"
                       >
-                        <CircleCheck className="h-3.5 w-3.5 text-emerald-ink" aria-hidden="true" />
+                        <Glyph name="check" className="h-3.5 w-3.5 text-emerald-ink"  />
                         {s.label}
                       </li>
                     ))}
@@ -343,7 +325,7 @@ export default function PromptLab({ initialScenarioId }: { initialScenarioId?: s
                         className="border-l-[5px] border-amber bg-amber-tint px-4 py-3.5"
                       >
                         <p className="flex items-center gap-2 text-sm font-bold text-amber-ink">
-                          <TriangleAlert className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                          <Glyph name="alert" className="h-3.5 w-3.5 shrink-0"  />
                           {issue.label}
                         </p>
                         <p className="mt-1.5 text-xs leading-relaxed text-text-primary">
@@ -362,7 +344,7 @@ export default function PromptLab({ initialScenarioId }: { initialScenarioId?: s
             <ol className="mt-3 space-y-2.5">
               {review.nextSteps.map((step, i) => (
                 <li key={i} className="flex gap-3 text-sm">
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center bg-teal font-mono text-[11px] font-bold text-on-color tabular-nums">
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center bg-ink font-mono text-xs font-bold text-on-ink tabular-nums">
                     {i + 1}
                   </span>
                   <span className="leading-relaxed text-text-primary">{step}</span>
@@ -395,7 +377,7 @@ export default function PromptLab({ initialScenarioId }: { initialScenarioId?: s
             aria-expanded={showSample}
             className="see-chip gap-1.5 hover:bg-surface-alt"
           >
-            <Eye className="h-4 w-4" aria-hidden="true" />
+            <Glyph name="eye" className="h-4 w-4"  />
             {showSample ? '收起参考版本' : '看参考版本'}
           </button>
         </div>
@@ -407,7 +389,7 @@ export default function PromptLab({ initialScenarioId }: { initialScenarioId?: s
           <div className="mt-5 space-y-4">
             <div className="border border-edge-strong bg-surface">
               <div className="flex items-center justify-between gap-3 border-b border-edge bg-surface-alt px-3 py-2">
-                <span className="see-kicker text-text-secondary">参考版本 / SAMPLE</span>
+                <span className="see-kicker text-text-secondary">参考版本</span>
                 <CopyButton text={scenario.samplePrompt} compact />
               </div>
               <pre className="whitespace-pre-wrap bg-canvas p-4 font-sans text-[13px] leading-relaxed text-text-primary">

@@ -1,18 +1,8 @@
 'use client';
+import Glyph from '../components/ui/Glyph';
+
 
 import { useState } from 'react';
-import {
-  Wand2,
-  Copy,
-  Check,
-  Code2,
-  Play,
-  Sparkles,
-  Save,
-  FolderOpen,
-  AlertTriangle,
-  Loader2,
-} from 'lucide-react';
 import CodeReview from './playground/CodeReview';
 import { saveProject } from '@/lib/projects';
 import { emitGameEvent } from '@/lib/events';
@@ -111,11 +101,11 @@ export default function PromptPlayground() {
       {/* Header */}
       <div className="flex shrink-0 items-center gap-3 border-b border-edge bg-surface-alt px-4 py-3">
         <span className="flex h-9 w-9 shrink-0 items-center justify-center bg-teal text-on-color">
-          <Wand2 className="h-4 w-4" aria-hidden="true" />
+          <Glyph name="edit" className="h-4 w-4"  />
         </span>
         <div className="flex flex-wrap items-baseline gap-x-2">
           <span className="text-sm font-semibold">网页小工坊</span>
-          <span className="text-[11px] text-text-secondary">把想法做出来</span>
+          <span className="text-xs text-text-secondary">把想法做出来</span>
         </div>
       </div>
 
@@ -156,12 +146,12 @@ export default function PromptPlayground() {
           >
             {loading ? (
               <>
-                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                <Glyph name="refresh" className="h-4 w-4 animate-spin"  />
                 生成中...
               </>
             ) : (
               <>
-                <Play className="h-4 w-4" aria-hidden="true" />
+                <Glyph name="play" className="h-4 w-4"  />
                 生成代码
               </>
             )}
@@ -174,7 +164,7 @@ export default function PromptPlayground() {
           role="alert"
           className="flex items-start gap-2.5 border-b border-edge bg-amber-tint px-4 py-3 text-sm text-text-primary"
         >
-          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-ink" aria-hidden="true" />
+          <Glyph name="alert" className="mt-0.5 h-4 w-4 shrink-0 text-amber-ink"  />
           <span>{error} 课程和练习不需要模型，可以先继续学习。</span>
         </div>
       )}
@@ -184,7 +174,7 @@ export default function PromptPlayground() {
         <div className="flex min-h-[200px] flex-1 flex-col">
           <div className="flex shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-edge bg-surface-alt px-4 py-1.5">
             <div className="flex items-center gap-2 text-xs text-text-secondary">
-              <Code2 className="h-4 w-4" aria-hidden="true" />
+              <Glyph name="terminal" className="h-4 w-4"  />
               生成的代码
             </div>
             <div className="flex flex-wrap items-center gap-1">
@@ -198,7 +188,7 @@ export default function PromptPlayground() {
                 }}
                 className={`${TOOL_BTN} ${TOOL_IDLE}`}
               >
-                <Play className="h-4 w-4" aria-hidden="true" />
+                <Glyph name="play" className="h-4 w-4"  />
                 预览
               </button>
               <button
@@ -206,14 +196,14 @@ export default function PromptPlayground() {
                 className={`${TOOL_BTN} ${saved ? 'text-emerald-ink' : TOOL_IDLE}`}
               >
                 {saved ? (
-                  <Check className="h-4 w-4" aria-hidden="true" />
+                  <Glyph name="check" className="h-4 w-4"  />
                 ) : (
-                  <Save className="h-4 w-4" aria-hidden="true" />
+                  <Glyph name="download" className="h-4 w-4"  />
                 )}
                 {saved ? '已保存' : '保存'}
               </button>
               <Link href="/showcase" className={`${TOOL_BTN} ${TOOL_IDLE}`}>
-                <FolderOpen className="h-4 w-4" aria-hidden="true" />
+                <Glyph name="file" className="h-4 w-4"  />
                 作品集
               </Link>
               <button
@@ -221,14 +211,14 @@ export default function PromptPlayground() {
                 aria-expanded={showReview}
                 className={`${TOOL_BTN} ${showReview ? 'text-teal-ink' : TOOL_IDLE}`}
               >
-                <Sparkles className="h-4 w-4" aria-hidden="true" />
+                <Glyph name="activity" className="h-4 w-4"  />
                 请助手看一眼
               </button>
               <button onClick={copyCode} className={`${TOOL_BTN} ${TOOL_IDLE}`}>
                 {copied ? (
-                  <Check className="h-4 w-4 text-emerald-ink" aria-hidden="true" />
+                  <Glyph name="check" className="h-4 w-4 text-emerald-ink"  />
                 ) : (
-                  <Copy className="h-4 w-4" aria-hidden="true" />
+                  <Glyph name="copy" className="h-4 w-4"  />
                 )}
                 {copied ? '已复制' : '复制'}
               </button>

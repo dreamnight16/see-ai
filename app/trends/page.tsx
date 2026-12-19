@@ -1,6 +1,6 @@
+import Glyph from '../../components/ui/Glyph';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { TriangleAlert, ArrowUpRight, BookMarked, Info } from 'lucide-react';
 import { loadTrendReport, getSourceNames, isStale } from '@/lib/trends';
 import ToolHeader from '@/components/shell/ToolHeader';
 
@@ -27,14 +27,14 @@ export default function TrendsPage() {
           kicker="每周热词 · 由定时任务生成"
           title="还没有可读的报告"
           lead="这个页面读的是仓库里的 data/trends/latest.json。那份文件由每周定时任务生成并提交回仓库，此刻还没有。"
-          field="bg-amber text-on-color"
+          field="bg-ink text-on-ink"
           facts={[
             { value: '—', label: '本周条目：无数据' },
             { value: '—', label: '候选词：无数据' },
           ]}
           footnote="没有数据时页面就明说没有，不显示任何占位统计或示例数字。"
         />
-        <div className="mx-auto max-w-[var(--see-shell)] px-[var(--see-gutter)] py-10">
+        <div className="see-wrap see-page">
           <div className="border border-edge bg-surface p-6">
             <h2 className="font-display text-xl">在项目根目录跑一次下面的命令就有了</h2>
             <pre className="see-code mt-4 overflow-x-auto p-4 font-mono text-xs">
@@ -72,14 +72,14 @@ export default function TrendsPage() {
         footnote={`报告生成于 ${formatTime(report.generatedAt)}，共扫描 ${report.stats.totalItems} 条。这些都是机器统计，不是人确认过的事实。`}
       />
 
-      <div className="mx-auto max-w-[var(--see-shell)] px-[var(--see-gutter)] py-8">
+      <div className="see-wrap see-page">
         {/* 数据来源与健康度 */}
         <section className="card p-5">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
             <h2 className="see-kicker text-text-secondary">这一轮的数据源</h2>
             {stale && (
               <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-ink">
-                <TriangleAlert className="h-3.5 w-3.5" aria-hidden="true" />
+                <Glyph name="alert" className="h-3.5 w-3.5"  />
                 这份报告超过两周了，定时任务可能没跑
               </p>
             )}
@@ -110,7 +110,7 @@ export default function TrendsPage() {
 
         {/* 该写解释了 */}
         {needWriting.length > 0 && (
-          <section className="mt-[var(--see-section)]">
+          <section className="mt-12">
             <header className="max-w-[62ch]">
               <p className="see-kicker text-amber-ink">待办</p>
               <h2 className="font-display mt-3 text-[clamp(1.5rem,3vw,2.1rem)] leading-tight">
@@ -123,7 +123,7 @@ export default function TrendsPage() {
 
             <ul className="mt-6 grid gap-[3px] md:grid-cols-2">
               {needWriting.map((entry, i) => (
-                <li key={entry.term} className=" card p-5">
+                <li key={entry.term} className="see-card p-5">
                   <div className="flex items-baseline justify-between gap-3">
                     <h3 className="font-display text-xl leading-tight">{entry.term}</h3>
                     <span className="shrink-0 text-xs tabular-nums text-text-secondary">
@@ -140,10 +140,9 @@ export default function TrendsPage() {
                           rel="noopener noreferrer"
                           className=" flex min-h-[48px] items-start gap-2 py-2.5 text-xs leading-relaxed text-text-primary hover:bg-surface-alt"
                         >
-                          <ArrowUpRight
+                          <Glyph name="arrow-up-right"
                             className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-ink"
-                            aria-hidden="true"
-                          />
+                           />
                           <span>{sample.title}</span>
                           <span className="sr-only">（在新标签页打开原文）</span>
                         </a>
@@ -157,7 +156,7 @@ export default function TrendsPage() {
         )}
 
         {/* 机器抽出来的新词 */}
-        <section className="mt-[var(--see-section)]">
+        <section className="mt-12">
           <header className="max-w-[62ch]">
             <p className="see-kicker text-amber-ink">机器抽的</p>
             <h2 className="font-display mt-3 text-[clamp(1.5rem,3vw,2.1rem)] leading-tight">
@@ -176,21 +175,21 @@ export default function TrendsPage() {
           ) : (
             <ul className="mt-6 grid gap-[3px] sm:grid-cols-2 lg:grid-cols-3">
               {report.candidates.map((c, i) => (
-                <li key={c.term} className=" flex flex-col bg-amber p-4 text-on-color">
+                <li key={c.term} className="see-card flex flex-col border-t-4 border-t-[var(--dndl-yellow)] p-4">
                   <div className="flex items-baseline justify-between gap-3">
                     <h3 className="font-display text-xl leading-tight">{c.term}</h3>
                     <span className="shrink-0 text-xs tabular-nums">{c.hits} 次</span>
                   </div>
-                  <p className="mt-2 text-[11px]">
+                  <p className="mt-2 text-xs">
                     {c.sources.join('、')} · 首次 {c.firstSeen}
                   </p>
                   <a
                     href={c.sampleUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className=" mt-3 flex flex-1 items-start gap-1.5 border-t-2 border-[var(--d3-ink)] pt-2.5 text-[11px] leading-relaxed"
+                    className=" mt-3 flex flex-1 items-start gap-1.5 border-t border-edge pt-2.5 text-xs leading-relaxed"
                   >
-                    <ArrowUpRight className="mt-0.5 h-3 w-3 shrink-0" aria-hidden="true" />
+                    <Glyph name="arrow-up-right" className="mt-0.5 h-3 w-3 shrink-0"  />
                     <span className="line-clamp-3">{c.sampleTitle}</span>
                     <span className="sr-only">（在新标签页打开原文）</span>
                   </a>
@@ -202,7 +201,7 @@ export default function TrendsPage() {
 
         {/* 名词表里已有但很热 */}
         {report.knownCandidates.length > 0 && (
-          <section className="mt-[var(--see-section)]">
+          <section className="mt-12">
             <h2 className="font-display text-[clamp(1.5rem,3vw,2.1rem)] leading-tight">
               名词表里已经有了，但这周很热
             </h2>
@@ -217,7 +216,7 @@ export default function TrendsPage() {
                     className=" inline-flex min-h-[48px] items-center gap-2 border border-edge-strong bg-surface px-3.5 text-sm text-text-primary hover:bg-surface-alt"
                   >
                     {c.term}
-                    <span className="text-[11px] tabular-nums text-text-secondary">{c.hits}</span>
+                    <span className="text-xs tabular-nums text-text-secondary">{c.hits}</span>
                   </Link>
                 </li>
               ))}
@@ -226,7 +225,7 @@ export default function TrendsPage() {
         )}
 
         {/* 条目 */}
-        <section className="mt-[var(--see-section)]">
+        <section className="mt-12">
           <h2 className="font-display text-[clamp(1.5rem,3vw,2.1rem)] leading-tight">
             这周筛出来的 AI 条目
           </h2>
@@ -242,7 +241,7 @@ export default function TrendsPage() {
                   rel="noopener noreferrer"
                   className=" flex min-h-[48px] items-start gap-3 py-3 hover:bg-surface-alt"
                 >
-                  <span className="mt-0.5 shrink-0 bg-surface-raised px-2 py-0.5 text-[11px] text-text-primary">
+                  <span className="mt-0.5 shrink-0 bg-surface-raised px-2 py-0.5 text-xs text-text-primary">
                     {item.source}
                   </span>
                   <span className="min-w-0 flex-1 text-sm leading-relaxed text-text-primary">
@@ -255,13 +254,12 @@ export default function TrendsPage() {
           </ul>
         </section>
 
-        <div className="mt-[var(--see-section)] flex max-w-[68ch] items-start gap-3 border-l-4 border-cyan bg-cyan-tint p-5">
-          <Info className="mt-0.5 h-4 w-4 shrink-0 text-cyan-ink" aria-hidden="true" />
+        <div className="mt-12 flex max-w-[68ch] items-start gap-3 border border-edge border-l-4 border-l-[var(--dndl-accent)] bg-surface p-5">
+          <Glyph name="info" className="mt-0.5 h-4 w-4 shrink-0 text-cyan-ink"  />
           <p className="text-xs leading-relaxed text-text-primary">
-            <BookMarked
+            <Glyph name="book"
               className="mr-1 inline h-3.5 w-3.5 align-[-2px] text-cyan-ink"
-              aria-hidden="true"
-            />
+             />
             这是个信号板，不是课程。候选词只代表「这周有人在说」，不代表「它是个值得学的东西」。
             真正沉淀下来的解释在{' '}
             <Link href="/glossary" className="see-link">

@@ -1,8 +1,9 @@
 'use client';
+import Glyph from '../components/ui/Glyph';
+
 
 import { useSyncExternalStore } from 'react';
 import Link from 'next/link';
-import { ArrowRight, CalendarDays } from 'lucide-react';
 import { promptTemplates } from '@/lib/prompt-library';
 import { practiceScenarios } from '@/lib/practice-scenarios';
 import CopyButton from '@/components/CopyButton';
@@ -38,10 +39,10 @@ export default function DailyTask() {
   const scenario = practiceScenarios[index % practiceScenarios.length];
 
   return (
-    <section className="card flex h-full flex-col p-5 sm:p-6">
+    <section className="see-card flex h-full flex-col p-5 sm:p-6">
       <div className="flex items-center gap-3">
-        <span className="flex h-9 w-9 items-center justify-center bg-amber text-on-color">
-          <CalendarDays className="h-4 w-4" aria-hidden="true" />
+        <span className="flex h-9 w-9 items-center justify-center bg-ink text-on-ink">
+          <Glyph name="clock" className="h-4 w-4"  />
         </span>
         <div>
           <h2 className="font-display text-lg leading-tight">今天就试这一件</h2>
@@ -82,7 +83,7 @@ export default function DailyTask() {
             className=" see-link ml-auto inline-flex min-h-[48px] items-center gap-1.5 text-xs font-semibold"
           >
             想先练一遍？去练习场
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            <Glyph name="arrow-right" className="h-3.5 w-3.5"  />
           </Link>
         )}
       </div>

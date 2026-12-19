@@ -1,44 +1,31 @@
+import Glyph from '../components/ui/Glyph';
 import Link from 'next/link';
-import { Compass, Home, BookOpen } from 'lucide-react';
 
 export default function NotFound() {
   return (
-    <main className="mx-auto max-w-[var(--see-shell)] px-[var(--see-gutter)] py-[var(--see-section)]">
-      <div className="grid gap-[3px] lg:grid-cols-12">
-        <section className="bg-teal p-6 text-on-color sm:p-10 lg:col-span-5">
-          <p className="font-display text-[5rem] leading-none tabular-nums">404</p>
-          <h1 className="font-display mt-4 text-[clamp(1.75rem,3.4vw,2.5rem)] leading-tight">
-            这个页面不存在
-          </h1>
-          <p className="mt-4 max-w-[42ch] text-sm leading-relaxed">
-            地址可能拼错了，也可能是课程调整过编号。课程表里所有课都还在。
-          </p>
-        </section>
+    <div className="see-wrap see-page">
+      <p className="see-kicker">404 · 页面不存在</p>
+      <h1 className="mt-4 font-display text-[clamp(2.2rem,5vw,3.8rem)] font-black leading-[1.05]">
+        这个页面不存在
+      </h1>
+      <p className="mt-4 max-w-[52ch] text-[15px] leading-[1.85] text-text-secondary">
+        地址可能拼错了，也可能是课程调整过编号。课程表里所有课都还在。
+      </p>
 
-        <section className="card flex flex-col justify-center gap-3 p-6 sm:p-8 lg:col-span-7">
-          <Link
-            href="/"
-            className=" inline-flex min-h-[48px] items-center gap-2 bg-teal px-6 text-sm font-semibold text-on-color"
-          >
-            <Home className="h-4 w-4" aria-hidden="true" />
-            回课程表
-          </Link>
-          <Link
-            href="/start"
-            className=" inline-flex min-h-[48px] items-center gap-2 border border-edge-strong px-6 text-sm font-semibold text-text-primary hover:bg-surface-alt"
-          >
-            <Compass className="h-4 w-4" aria-hidden="true" />
-            我该从哪开始
-          </Link>
-          <Link
-            href="/lesson/ai-1-1"
-            className=" inline-flex min-h-[48px] items-center gap-2 border border-edge-strong px-6 text-sm font-semibold text-text-primary hover:bg-surface-alt"
-          >
-            <BookOpen className="h-4 w-4" aria-hidden="true" />
-            从第一课开始
-          </Link>
-        </section>
+      <div className="mt-8 flex max-w-2xl flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <Link href="/" className="see-action">
+          <Glyph name="grid" className="h-4 w-4" />
+          回课程表
+        </Link>
+        <Link href="/start" className="see-action see-action-ghost">
+          <Glyph name="arrow-right" className="h-4 w-4" />
+          我该从哪开始
+        </Link>
+        <Link href="/lesson/ai-1-1" className="see-action see-action-ghost">
+          <Glyph name="book" className="h-4 w-4" />
+          从第一课开始
+        </Link>
       </div>
-    </main>
+    </div>
   );
 }

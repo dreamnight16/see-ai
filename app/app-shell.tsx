@@ -5,7 +5,6 @@ import BadgeUnlock from '@/components/gamification/BadgeUnlock';
 import PWAPrompt from '@/components/ui/PWAPrompt';
 import SiteHeader from '@/components/shell/SiteHeader';
 import SiteFooter from '@/components/shell/SiteFooter';
-import SiteRail from '@/components/shell/SiteRail';
 import { usePWA } from '@/hooks/usePWA';
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
@@ -25,19 +24,14 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <>
-      <div className="d3-app">
-        <a href="#main" className="d3-skip-link">
-          跳到主内容
-        </a>
-        <SiteRail />
-        <div className="d3-frame">
-          <SiteHeader onBadgeUnlock={handleBadgeUnlock} />
-          <main id="main" tabIndex={-1}>
-            <div className="d3-page">{children}</div>
-          </main>
-          <SiteFooter />
-        </div>
-      </div>
+      <a href="#main" className="dndl-skip-link">
+        跳到主要内容
+      </a>
+      <SiteHeader onBadgeUnlock={handleBadgeUnlock} />
+      <main id="main" tabIndex={-1}>
+        {children}
+      </main>
+      <SiteFooter />
       {currentBadge && <BadgeUnlock badgeId={currentBadge} onDismiss={handleDismissBadge} />}
       {installPrompt && !isInstalled && !pwaDismissed && (
         <PWAPrompt

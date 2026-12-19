@@ -1,7 +1,8 @@
 'use client';
+import Glyph from '../../components/ui/Glyph';
+
 
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
 import StatsGrid from '@/components/dashboard/StatsGrid';
 import Heatmap from '@/components/dashboard/Heatmap';
 import SkillRadar from '@/components/dashboard/SkillRadar';
@@ -17,7 +18,7 @@ export default function DashboardClient() {
       <section aria-label="学习统计" className="mt-12">
         <div className="flex flex-wrap items-end justify-between gap-3 border-b border-edge-strong pb-3">
           <div>
-            <h2 className="see-kicker text-text-secondary">统计 / LEDGER</h2>
+            <h2 className="see-kicker">学习记录</h2>
             <p className="mt-2 font-display text-2xl">八项学习记录</p>
           </div>
           <p className="max-w-[42ch] text-xs leading-relaxed text-text-secondary">
@@ -40,7 +41,7 @@ export default function DashboardClient() {
         </p>
         <Link href="/showcase" className="see-action gap-2">
           查看我的作品
-          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          <Glyph name="arrow-up-right" className="h-4 w-4"  />
         </Link>
       </div>
     </div>

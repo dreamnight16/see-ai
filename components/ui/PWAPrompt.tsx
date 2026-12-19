@@ -1,7 +1,8 @@
 'use client';
+import Glyph from '../../components/ui/Glyph';
+
 
 import { useEffect, useRef } from 'react';
-import { Download, X } from 'lucide-react';
 
 interface PWAPromptProps {
   onInstall: () => void;
@@ -9,8 +10,7 @@ interface PWAPromptProps {
 }
 
 /**
- * 安装提示是覆盖层：用 DNDL 的 Acrylic（自带不透明回退、reduced-transparency
- * 与强制颜色处理），并用 Level 3 阴影解释它浮在页面之上。
+ * 安装提示是覆盖层：DNDL 4.0 用 1px 墨色描边与表面层级解释它浮在页面之上，不用阴影。
  *
  * 它浮在右下角，而课程目录按钮（移动端 FAB）也在右下角，层级还更低——
  * 390×844 实测两者矩形完全重叠，点按钮只会关掉提示。所以这里把自身高度
@@ -44,7 +44,7 @@ export default function PWAPrompt({ onInstall, onDismiss }: PWAPromptProps) {
     <div className="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-md">
       <div
         ref={bannerRef}
-        className="bg-surface shadow-[var(--d3-shadow-2)] flex items-center gap-3 p-4"
+        className="flex items-center gap-3 border border-ink bg-surface p-4"
         onKeyDown={(event) => {
           // Escape 只在焦点位于浮层内部时生效，避免误关页面其它内容
           if (event.key === 'Escape') onDismiss();
@@ -52,7 +52,7 @@ export default function PWAPrompt({ onInstall, onDismiss }: PWAPromptProps) {
       >
         {/* Icon */}
         <div className="flex h-12 w-11 shrink-0 items-center justify-center bg-teal text-on-color">
-          <Download className="h-5 w-5" aria-hidden="true" />
+          <Glyph name="download" className="h-5 w-5"  />
         </div>
 
         {/* Text */}
@@ -65,7 +65,7 @@ export default function PWAPrompt({ onInstall, onDismiss }: PWAPromptProps) {
         <button
           type="button"
           onClick={onInstall}
-          className=" flex min-h-[48px] shrink-0 items-center bg-teal px-4 text-sm font-semibold text-on-color"
+          className=" flex min-h-[44px] shrink-0 items-center bg-teal px-4 text-sm font-semibold text-on-color"
         >
           安装
         </button>
@@ -75,7 +75,7 @@ export default function PWAPrompt({ onInstall, onDismiss }: PWAPromptProps) {
           aria-label="关闭安装提示"
           className=" flex h-12 w-11 shrink-0 items-center justify-center border border-edge-strong text-text-primary hover:bg-surface-alt"
         >
-          <X className="h-4 w-4" aria-hidden="true" />
+          <Glyph name="close" className="h-4 w-4"  />
         </button>
       </div>
     </div>

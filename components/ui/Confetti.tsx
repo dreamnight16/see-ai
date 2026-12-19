@@ -21,16 +21,14 @@ interface ConfettiProps {
   particleCount?: number;
 }
 
-/* DNDL 品牌八色的原始值：canvas 读不到 CSS 变量，只能在这里写字面量 */
-const COLORS = [
-  '#59AAA5',
-  '#70B2D1',
-  '#72AD8C',
-  '#A18BC8',
-  '#D4AC65',
-  '#D78E74',
-  '#829BA9',
-  '#C98292',
+/* canvas 读不到 CSS 变量，运行时从根元素解析 DNDL 语义令牌 */
+const COLOR_TOKENS = [
+  '--dndl-accent',
+  '--dndl-link',
+  '--dndl-success',
+  '--dndl-yellow',
+  '--dndl-ink',
+  '--dndl-ink-muted',
 ];
 
 export default function Confetti({ active, duration = 3000, particleCount = 100 }: ConfettiProps) {
@@ -63,6 +61,10 @@ export default function Confetti({ active, duration = 3000, particleCount = 100 
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
 
+    const styles = getComputedStyle(document.documentElement);
+    const colors = COLOR_TOKENS.map((name) => styles.getPropertyValue(name).trim()).filter(Boolean);
+    if (colors.length === 0) return;
+
     const particles: Particle[] = [];
     for (let i = 0; i < particleCount; i++) {
       particles.push({
@@ -70,7 +72,7 @@ export default function Confetti({ active, duration = 3000, particleCount = 100 
         y: canvas.height / 3,
         vx: (Math.random() - 0.5) * 12,
         vy: -Math.random() * 10 - 4,
-        color: COLORS[Math.floor(Math.random() * COLORS.length)],
+        color: colors[Math.floor(Math.random() * colors.length)],
         size: Math.random() * 8 + 4,
         rotation: Math.random() * 360,
         rotationSpeed: (Math.random() - 0.5) * 10,

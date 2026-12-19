@@ -15,36 +15,31 @@
 
 > 原来的「梦夜的编程课」没有消失，它变成了其中一条轨道（AI 编程，22 节课），和另外九条并列。
 
-以下截图来自 `npm run build` 后的生产服务，1440×900 与 390×844 视口，数据为当前仓库快照。界面按 DreamNight Design Language 3.0（Precision Paper）实现，paper 与 terminal 两套主题共用同一套结构。
+以下截图来自 `npm run build` 后的生产服务，1440×900 与 390×844 视口，数据为当前仓库快照。界面按 DreamNight Design Language 4.0（明日方舟界面语言）实现：纸面浅色底、墨色顶栏与页脚、默认直角，无投影与渐变。旧版（3.0）界面截图保留在 `docs/archive/dndl-3-readme/`，作为迁移前基线。
 
-![见 AI 首页：课程账本与来自仓库数据的课程数量](docs/readme/home.png)
+![见 AI 首页：课程账本与来自仓库数据的课程数量](docs/screenshots/dndl4/home-1440.png)
 
 *首页。课程账本和每个数字都读自仓库数据，不是写死的。*
 
-![终端主题的首页（1440 像素）](docs/readme/terminal.png)
+![课程页：章节目录、课程标题与正文阅读列](docs/screenshots/dndl4/lesson-1440.png)
 
-*终端主题。结构与信息架构不变，只替换 Token 层。*
+*课程页。章节目录、课程元信息和正文阅读列；正文四周没有仪表盘式组件。*
 
-![课程页：章节目录、课程标题与正文阅读列](docs/readme/lesson.png)
+![学习数据页：本机等级凭证、学习统计与图表](docs/screenshots/dndl4/dashboard-1440.png)
 
-*课程页。章节目录、课程元信息和正文阅读列；正文周围没有仪表盘式组件。*
+*学习数据。等级、连续学习和徽章只存在本机 localStorage，没有账号，也没有排行榜。*
 
-![提示词练习场：已选场景、写好的提示词与检查按钮](docs/readme/practice.png)
+![提示词练习场：场景选择与提示词编辑区](docs/screenshots/dndl4/practice-1440.png)
 
 *提示词练习场。先选场景、写下提示词，再交给本地规则引擎检查。*
 
-![练习结果：本地评分、必需要素清单和下一步建议](docs/readme/practice-result.png)
+![390 像素宽度的首页布局](docs/screenshots/dndl4/home-390.png)
 
-*练习结果。规则引擎给出评分并指出还缺哪几项；草稿只留在浏览器里。*
+*390 像素布局。顶栏收进抽屉，控件都在视口内，没有横向滚动。*
 
-![注意力可视化：Q/K/V 矩阵、softmax 权重与加权求和](docs/readme/attention.png)
+![390 像素宽度的课程页布局](docs/screenshots/dndl4/lesson-390.png)
 
-*注意力可视化。Q/K/V 点积、softmax 权重和加权求和都在浏览器里计算；滑块改变当前查询。*
-
-![390 像素宽度的首页布局](docs/readme/mobile.png)
-
-*390 像素布局。抽屉、阅读列和控件都在视口内，没有横向滚动。*
-
+*390 像素课程页。章节目录收进抽屉，正文与表格仍在视口内。*
 ---
 
 ## 十条轨道，76 节课

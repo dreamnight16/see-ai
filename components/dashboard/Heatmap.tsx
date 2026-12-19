@@ -4,16 +4,16 @@ import { useHeatmap } from '@/hooks/useHeatmap';
 import { useHydrated } from '@/hooks/useHydrated';
 
 /**
- * 五档强度全部取自品牌 Teal 的同色阶梯，而不是另一套暖色；
- * 0 档用 DNDL 的 Divider，保证空和有是最容易分辨的一对。
+ * 五档强度只用 DNDL 的 accent 与 surface-sunken 混色，不引入第二套色相；
+ * 0 档用 surface-sunken，保证空和有是最容易分辨的一对。
  * 每个格子都有 title 文本（日期 + XP），颜色不是唯一的信息。
  */
 const COLORS = [
-  'var(--d3-surface-sunken)',
-  'color-mix(in srgb, var(--d3-signal) 18%, var(--d3-surface))',
-  'color-mix(in srgb, var(--d3-signal) 38%, var(--d3-surface))',
-  'color-mix(in srgb, var(--d3-signal) 62%, var(--d3-surface))',
-  'var(--d3-signal-ink)',
+  'var(--dndl-surface-sunken)',
+  'color-mix(in srgb, var(--dndl-accent) 18%, var(--dndl-surface))',
+  'color-mix(in srgb, var(--dndl-accent) 38%, var(--dndl-surface))',
+  'color-mix(in srgb, var(--dndl-accent) 62%, var(--dndl-surface))',
+  'var(--dndl-accent)',
 ];
 const LEVEL_LABELS = ['无记录', '少量', '一些', '较多', '最多'];
 
@@ -35,7 +35,7 @@ export default function Heatmap() {
   const activeDays = data.filter((day) => day.xp > 0).length;
 
   return (
-    <section className="card p-5">
+    <section className="see-card p-5">
       <h3 className="font-display text-lg">学习热力图</h3>
       <p className="mt-1 text-xs text-text-secondary">
         最近 52 周。有记录的{' '}
@@ -56,8 +56,8 @@ export default function Heatmap() {
               key={i}
               x={0}
               y={i * (CELL + GAP) + CELL - 2}
-              fontSize="8"
-              fill="var(--d3-ink-3)"
+              fontSize="12"
+              fill="var(--dndl-ink-muted)"
               textAnchor="start"
             >
               {label}
@@ -82,16 +82,17 @@ export default function Heatmap() {
           </g>
         </svg>
       </div>
+      <p className="mt-1 text-xs text-text-secondary sm:hidden">左右滑动查看全年</p>
 
-      <ul className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5">
-        <li className="text-[11px] text-text-secondary">少</li>
+            <ul className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+        <li className="text-xs text-text-secondary">少</li>
         {COLORS.map((color, i) => (
-          <li key={i} className="flex items-center gap-1.5 text-[11px] text-text-secondary">
+          <li key={i} className="flex items-center gap-1.5 text-xs text-text-secondary">
             <span className="h-2.5 w-2.5" style={{ backgroundColor: color }} aria-hidden="true" />
             {LEVEL_LABELS[i]}
           </li>
         ))}
-        <li className="text-[11px] text-text-secondary">多</li>
+        <li className="text-xs text-text-secondary">多</li>
       </ul>
     </section>
   );

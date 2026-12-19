@@ -1,7 +1,8 @@
 'use client';
+import Glyph from '../../components/ui/Glyph';
+
 
 import { useState } from 'react';
-import { Sparkles, Loader2, Code2, Lightbulb, ListChecks, AlertTriangle } from 'lucide-react';
 
 interface CodeReviewProps {
   code: string;
@@ -62,7 +63,7 @@ export default function CodeReview({ code, onClose }: CodeReviewProps) {
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <span className="flex h-9 w-9 shrink-0 items-center justify-center bg-teal text-on-color">
-            <Sparkles className="h-4 w-4" aria-hidden="true" />
+            <Glyph name="activity" className="h-4 w-4"  />
           </span>
           <span className="font-display text-lg">请助手看一眼（可选）</span>
         </div>
@@ -76,7 +77,7 @@ export default function CodeReview({ code, onClose }: CodeReviewProps) {
 
       {!result && !loading && !error && (
         <div className="space-y-3 py-8 text-center">
-          <Code2 className="mx-auto h-12 w-12 text-text-secondary" aria-hidden="true" />
+          <Glyph name="terminal" className="mx-auto h-12 w-12 text-text-secondary"  />
           <p className="text-sm text-text-secondary">
             它会先说清楚代码现在做了什么，再指出一两个值得动手改的地方。
           </p>
@@ -84,7 +85,7 @@ export default function CodeReview({ code, onClose }: CodeReviewProps) {
             onClick={requestReview}
             className=" inline-flex min-h-[48px] items-center gap-2 bg-teal px-5 text-sm font-semibold text-on-color"
           >
-            <Sparkles className="h-4 w-4" aria-hidden="true" />
+            <Glyph name="activity" className="h-4 w-4"  />
             开始审阅
           </button>
         </div>
@@ -92,14 +93,14 @@ export default function CodeReview({ code, onClose }: CodeReviewProps) {
 
       {loading && (
         <div className="space-y-3 py-8 text-center">
-          <Loader2 className="mx-auto h-8 w-8 animate-spin text-teal-ink" aria-hidden="true" />
+          <Glyph name="refresh" className="mx-auto h-8 w-8 animate-spin text-teal-ink"  />
           <p className="text-sm text-text-secondary">正在逐行看这段代码...</p>
         </div>
       )}
 
       {error && (
         <div className="flex items-start gap-2.5 border-l-[3px] border-amber bg-amber-tint p-4 text-sm text-text-primary">
-          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-ink" aria-hidden="true" />
+          <Glyph name="alert" className="mt-0.5 h-4 w-4 shrink-0 text-amber-ink"  />
           <span>{error}</span>
         </div>
       )}
@@ -109,7 +110,7 @@ export default function CodeReview({ code, onClose }: CodeReviewProps) {
           {/* Simple explanation */}
           <div className="border-l-[3px] border-teal bg-teal-tint p-4">
             <div className="mb-2 flex items-center gap-2">
-              <Lightbulb className="h-4 w-4 text-teal-ink" aria-hidden="true" />
+              <Glyph name="info" className="h-4 w-4 text-teal-ink"  />
               <span className="text-sm font-semibold text-teal-ink">先说人话</span>
             </div>
             <p className="text-sm leading-relaxed text-text-primary">{result.simpleExplanation}</p>
@@ -118,7 +119,7 @@ export default function CodeReview({ code, onClose }: CodeReviewProps) {
           {/* Strengths */}
           <div className="border-l-[3px] border-emerald bg-emerald-tint p-4">
             <div className="mb-2 flex items-center gap-2">
-              <ListChecks className="h-4 w-4 text-emerald-ink" aria-hidden="true" />
+              <Glyph name="list" className="h-4 w-4 text-emerald-ink"  />
               <span className="text-sm font-semibold text-emerald-ink">做得好的地方</span>
             </div>
             <ul className="space-y-1.5">
@@ -136,7 +137,7 @@ export default function CodeReview({ code, onClose }: CodeReviewProps) {
           {/* Suggestions */}
           <div className="border-l-[3px] border-amber bg-amber-tint p-4">
             <div className="mb-2 flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-amber-ink" aria-hidden="true" />
+              <Glyph name="activity" className="h-4 w-4 text-amber-ink"  />
               <span className="text-sm font-semibold text-amber-ink">可以改进的地方</span>
             </div>
             <ul className="space-y-1.5">

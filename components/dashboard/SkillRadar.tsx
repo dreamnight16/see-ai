@@ -13,7 +13,7 @@ interface Skill {
 /**
  * 能力雷达。
  *
- * 图形用品牌色，轴线用 DNDL 的 Divider；同时把每个轴的数值
+ * 图形用语义强调色，轴线用 DNDL 的细分隔线；同时把每个轴的数值
  * 以文本形式列在下方——图形本身对读屏软件没有意义，数值才是信息。
  */
 export default function SkillRadar() {
@@ -69,7 +69,7 @@ export default function SkillRadar() {
   }
 
   return (
-    <section className="card p-5">
+    <section className="see-card p-5">
       <h3 className="font-display text-lg">能力雷达</h3>
       <p className="mt-1 text-xs text-text-secondary">按课程标签统计的完成比例，不是能力测评。</p>
 
@@ -80,7 +80,7 @@ export default function SkillRadar() {
               key={scale}
               points={polygonPoints(skills.map(() => scale * 100))}
               fill="none"
-              stroke="var(--d3-line)"
+              stroke="var(--dndl-line)"
               strokeWidth="1"
             />
           ))}
@@ -95,7 +95,7 @@ export default function SkillRadar() {
                 y1={cy}
                 x2={x}
                 y2={y}
-                stroke="var(--d3-line)"
+                stroke="var(--dndl-line)"
                 strokeWidth="1"
               />
             );
@@ -103,9 +103,9 @@ export default function SkillRadar() {
 
           <polygon
             points={polygonPoints(skills.map((s) => s.value))}
-            fill="var(--d3-signal)"
+            fill="var(--dndl-accent)"
             fillOpacity="0.22"
-            stroke="var(--d3-signal)"
+            stroke="var(--dndl-accent)"
             strokeWidth="2"
           />
 
@@ -120,9 +120,9 @@ export default function SkillRadar() {
                 y={y}
                 textAnchor="middle"
                 dominantBaseline="middle"
-                fontSize="10"
+                fontSize="12"
                 fontWeight="600"
-                fill="var(--d3-ink)"
+                fill="var(--dndl-ink)"
               >
                 {skill.label}
               </text>

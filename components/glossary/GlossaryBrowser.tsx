@@ -1,7 +1,8 @@
 'use client';
+import Glyph from '../../components/ui/Glyph';
+
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Search, X, Lightbulb, TriangleAlert, ChevronLeft, ChevronRight } from 'lucide-react';
 import {
   glossaryTerms,
   GLOSSARY_GROUPS,
@@ -94,10 +95,9 @@ export default function GlossaryBrowser() {
           搜索
         </label>
         <div className="relative mt-2">
-          <Search
+          <Glyph name="search"
             className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-text-secondary"
-            aria-hidden="true"
-          />
+           />
           <input
             id="glossary-search"
             type="search"
@@ -113,7 +113,7 @@ export default function GlossaryBrowser() {
               aria-label="清空搜索"
               className=" absolute right-1 top-1/2 flex h-12 w-11 -translate-y-1/2 items-center justify-center text-text-secondary hover:text-text-primary"
             >
-              <X className="h-4 w-4" aria-hidden="true" />
+              <Glyph name="close" className="h-4 w-4"  />
             </button>
           )}
         </div>
@@ -174,17 +174,17 @@ export default function GlossaryBrowser() {
                   <span className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
                     <span className="font-display text-lg leading-none">{t.term}</span>
                     {t.en && (
-                      <span className="font-mono text-[11px] text-text-secondary">{t.en}</span>
+                      <span className="font-mono text-xs text-text-secondary">{t.en}</span>
                     )}
                   </span>
                   <span className="mt-1.5 block truncate text-xs text-text-secondary">
                     {t.plain}
                   </span>
                 </span>
-                <span className="hidden shrink-0 bg-surface-raised px-2 py-1 text-[11px] text-text-primary sm:block">
+                <span className="hidden shrink-0 bg-surface-raised px-2 py-1 text-xs text-text-primary sm:block">
                   {groupName(t.group)}
                 </span>
-                <ChevronRight className="h-4 w-4 shrink-0 text-text-secondary" aria-hidden="true" />
+                <Glyph name="chevron-right" className="h-4 w-4 shrink-0 text-text-secondary"  />
               </button>
             </li>
           ))}
@@ -197,7 +197,7 @@ export default function GlossaryBrowser() {
             type="button"
             aria-label="关闭词条详情"
             onClick={close}
-            className="absolute inset-0 h-full w-full cursor-default bg-[var(--d3-overlay)]"
+            className="absolute inset-0 h-full w-full cursor-default bg-[var(--dndl-overlay)]"
           />
           <div
             ref={panelRef}
@@ -205,7 +205,7 @@ export default function GlossaryBrowser() {
             aria-modal="true"
             aria-labelledby="glossary-detail-title"
             tabIndex={-1}
-            className="shadow-[var(--d3-shadow-2)] absolute inset-y-0 right-0 flex w-full max-w-[520px] flex-col bg-surface outline-none"
+            className="absolute inset-y-0 right-0 flex w-full max-w-[520px] flex-col border-l border-ink bg-surface outline-none"
           >
             <div className="flex items-center justify-between gap-3 border-b border-edge px-4 py-3">
               <span className="see-kicker text-text-secondary">{groupName(openTerm.group)}</span>
@@ -217,7 +217,7 @@ export default function GlossaryBrowser() {
                   aria-label="上一个词"
                   className=" flex h-12 w-11 items-center justify-center border border-edge-strong text-text-primary disabled:opacity-30"
                 >
-                  <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                  <Glyph name="chevron-left" className="h-4 w-4"  />
                 </button>
                 <button
                   type="button"
@@ -226,7 +226,7 @@ export default function GlossaryBrowser() {
                   aria-label="下一个词"
                   className=" flex h-12 w-11 items-center justify-center border border-edge-strong text-text-primary disabled:opacity-30"
                 >
-                  <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                  <Glyph name="chevron-right" className="h-4 w-4"  />
                 </button>
                 <button
                   ref={closeButtonRef}
@@ -235,7 +235,7 @@ export default function GlossaryBrowser() {
                   aria-label="关闭词条详情"
                   className=" ml-1 flex h-12 items-center gap-1.5 border border-edge-strong px-3 text-xs font-semibold"
                 >
-                  <X className="h-4 w-4" aria-hidden="true" />
+                  <Glyph name="close" className="h-4 w-4"  />
                   关闭
                 </button>
               </div>
@@ -252,7 +252,7 @@ export default function GlossaryBrowser() {
               <p className="mt-5 text-[15px] leading-relaxed">{openTerm.plain}</p>
 
               <div className="mt-5 flex gap-3 bg-teal-tint p-4">
-                <Lightbulb className="h-4 w-4 shrink-0 text-teal-ink" aria-hidden="true" />
+                <Glyph name="info" className="h-4 w-4 shrink-0 text-teal-ink"  />
                 <div>
                   <p className="text-xs font-semibold text-teal-ink">生活里的比方</p>
                   <p className="mt-1.5 text-sm leading-relaxed text-text-primary">
@@ -263,7 +263,7 @@ export default function GlossaryBrowser() {
 
               {openTerm.watchOut && (
                 <div className="mt-3 flex gap-3 bg-amber-tint p-4">
-                  <TriangleAlert className="h-4 w-4 shrink-0 text-amber-ink" aria-hidden="true" />
+                  <Glyph name="alert" className="h-4 w-4 shrink-0 text-amber-ink"  />
                   <div>
                     <p className="text-xs font-semibold text-amber-ink">最容易踩的坑</p>
                     <p className="mt-1.5 text-sm leading-relaxed text-text-primary">

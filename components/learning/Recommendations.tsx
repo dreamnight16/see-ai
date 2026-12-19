@@ -1,4 +1,6 @@
 'use client';
+import Glyph, { type GlyphName } from '../ui/Glyph';
+
 
 import { useMemo } from 'react';
 import type { AdaptiveRecommendation } from '@/lib/adaptive';
@@ -6,28 +8,17 @@ import { getRecommendations } from '@/lib/adaptive';
 import { emptyProgress } from '@/lib/progress';
 import { useHydrated } from '@/hooks/useHydrated';
 import Link from 'next/link';
-import {
-  ChevronRight,
-  Lightbulb,
-  BookOpen,
-  ArrowRight,
-  RotateCcw,
-  Wand,
-  Trophy,
-  Target,
-  Library,
-} from 'lucide-react';
 
-const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
-  BookOpen,
-  ArrowRight,
-  RotateCcw,
-  Wand,
-  Trophy,
-  Target,
-  Library,
-  Lightbulb,
-  ChevronRight,
+const ICON_MAP: Record<string, GlyphName> = {
+  BookOpen: 'book',
+  ArrowRight: 'arrow-right',
+  RotateCcw: 'refresh',
+  Wand: 'edit',
+  Trophy: 'shield',
+  Target: 'activity',
+  Library: 'book',
+  Lightbulb: 'info',
+  ChevronRight: 'chevron-right',
 };
 
 interface RecommendationsProps {
@@ -54,23 +45,23 @@ export default function Recommendations({ lessonId, limit = 3 }: Recommendations
   return (
     <div>
       <h2 className="flex items-center gap-2 text-sm font-semibold">
-        <Lightbulb className="h-4 w-4 text-amber-ink" aria-hidden="true" />
+        <Glyph name="info" className="h-4 w-4 text-amber-ink"  />
         接下来可以看
       </h2>
       <ul className="mt-3 border-t border-edge">
         {recs.map((rec) => {
-          const IconComponent = ICON_MAP[rec.icon] || ChevronRight;
+          const iconName = ICON_MAP[rec.icon] || 'chevron-right';
           // 建议可能指向某一课，也可能指向提示词库、练习场这类页面
           const target = rec.lessonId ? `/lesson/${rec.lessonId}` : rec.href;
 
           const inner = (
             <>
               <span className="flex h-9 w-9 shrink-0 items-center justify-center bg-teal-tint text-teal-ink">
-                <IconComponent className="h-4 w-4" aria-hidden="true" />
+                <Glyph name={iconName} className="h-4 w-4" />
               </span>
               <span className="min-w-0 flex-1 text-sm">{rec.reason}</span>
               {target && (
-                <ChevronRight className="h-4 w-4 shrink-0 text-text-secondary" aria-hidden="true" />
+                <Glyph name="chevron-right" className="h-4 w-4 shrink-0 text-text-secondary"  />
               )}
             </>
           );

@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#ECECE6',
+  themeColor: '#f5f5f5',
 };
 
 export default function RootLayout({
@@ -25,13 +25,17 @@ export default function RootLayout({
 }>) {
   return (
     /* eslint-disable @next/next/no-css-tags --
- dndl 3.0 的 tokens.css / dndl.css / js/dndl.js 逐字节取自 dreamnight-design，
- 以独立静态资源原样加载（dndl.layer.css 只声明 @import 与层序），字体由固定层自托管。 */
-    <html lang="zh-CN" className="antialiased">
-      <link rel="stylesheet" href="/vendor/dndl3/dndl.layer.css" precedence="dndl" />
+       DNDL 4.0 固定层逐字节取自 dreamnight-design（44ae52b），
+       tokens.css 与 dndl.css 按原样作为静态资源加载，字体由固定层自托管。 */
+    <html lang="zh-CN">
+      <head>
+        <link rel="icon" href="/vendor/dndl4/assets/favicon.svg" type="image/svg+xml" />
+        <link rel="stylesheet" href="/vendor/dndl4/tokens.css" />
+        <link rel="stylesheet" href="/vendor/dndl4/dndl.css" />
+      </head>
       <body>
         <AppShell>{children}</AppShell>
-        <script src="/vendor/dndl3/js/dndl.js" defer />
+        <script src="/vendor/dndl4/js/dndl.js" defer />
       </body>
     </html>
   );

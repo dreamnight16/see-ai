@@ -64,7 +64,7 @@ export default function VisualizationsClient() {
                   href={'#demo-' + demo.id}
                   className="flex min-h-[64px] items-baseline gap-2 px-3 py-3 text-xs font-bold hover:bg-surface-alt"
                 >
-                  <span className="font-mono text-[11px] text-text-secondary">
+                  <span className="font-mono text-xs text-text-secondary">
                     {String(i + 1).padStart(2, '0')}
                   </span>
                   <span>{demo.title}</span>
@@ -83,7 +83,7 @@ export default function VisualizationsClient() {
             >
               <div className="grid gap-4 border-t border-edge-strong pt-5 lg:grid-cols-[220px_minmax(0,1fr)]">
                 <div>
-                  <p className="font-mono text-[11px] font-bold text-text-secondary">
+                  <p className="font-mono text-xs font-bold text-text-secondary">
                     DEMO {String(i + 1).padStart(2, '0')} / 05
                   </p>
                   <h2

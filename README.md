@@ -15,36 +15,31 @@ Two tracks cover newer material: **AI agents** (from answering questions to carr
 
 > The earlier “DreamNight’s coding course” still exists. It is now one track (AI coding, 22 lessons) alongside nine others.
 
-Screenshots below come from the production build (`npm run build` then `npm run start`), captured at 1440×900 and 390×844 against the current repository data. The interface follows DreamNight Design Language 3.0 (Precision Paper) in both the paper and terminal themes.
+Screenshots below come from the production build (`npm run build` then `npm run start`), captured at 1440×900 and 390×844 against the current repository data. The interface follows DreamNight Design Language 4.0 (Arknights interface language): paper light surface, ink top bar and footer, square geometry, no shadows or gradients. The earlier 3.0 screenshots are kept under `docs/archive/dndl-3-readme/` as the before baseline.
 
-![See AI home page with the course ledger and repository-backed counts](docs/readme/home.png)
+![See AI home page with the course ledger and repository-backed counts](docs/screenshots/dndl4/home-1440.png)
 
 *The home page. The course ledger and every count are read from repository data, not hard-coded.*
 
-![Home page in the terminal theme at 1440 px](docs/readme/terminal.png)
+![Lesson page with the chapter rail, lesson title and reading column](docs/screenshots/dndl4/lesson-1440.png)
 
-*Terminal theme. Same structure and information architecture; only the token layer changes.*
+*Lesson page. Chapter rail, lesson metadata and the reading column; the archive-style reading column has no dashboard chrome around the text.*
 
-![Lesson page with the chapter rail, lesson title and reading column](docs/readme/lesson.png)
+![Dashboard page with the local level card, statistics and charts](docs/screenshots/dndl4/dashboard-1440.png)
 
-*Lesson page. Chapter navigation, lesson metadata and the reading column; no dashboard chrome around the text.*
+*Dashboard. Level, streak and badges come from localStorage on this device; there is no account and no leaderboard.*
 
-![Prompt practice page with a selected scenario, the filled draft and the check button](docs/readme/practice.png)
+![Prompt practice page with the scenario picker and prompt editor](docs/screenshots/dndl4/practice-1440.png)
 
 *Prompt practice. Pick a scenario, write the prompt, then run the local rule check.*
 
-![Practice result with a local score, the checklist of required elements and the next step](docs/readme/practice-result.png)
+![390 px mobile layout of the home page](docs/screenshots/dndl4/home-390.png)
 
-*Practice result. The rule engine scores the draft and names what is missing; the draft stays in the browser.*
+*390 px layout. The top bar collapses into a drawer; controls stay inside the viewport, with no horizontal scrolling.*
 
-![Attention visualisation with Q/K/V matrices, softmax weights and the weighted sum](docs/readme/attention.png)
+![390 px mobile layout of the lesson page](docs/screenshots/dndl4/lesson-390.png)
 
-*Attention visualisation. Q/K/V dot products, softmax weights and the weighted sum are computed in the browser; the slider changes the selected query.*
-
-![390 px mobile layout of the home page](docs/readme/mobile.png)
-
-*390 px layout. The drawer, reading column and controls stay inside the viewport, with no horizontal scrolling.*
-
+*390 px lesson layout. The chapter rail becomes a drawer; the reading column and tables remain inside the viewport.*
 ---
 
 ## Ten tracks, 76 lessons
